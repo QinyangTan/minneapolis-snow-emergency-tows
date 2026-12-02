@@ -148,7 +148,7 @@
 
 <div class="shell" class:focus-view={!storyMode}>
   <header class="topbar">
-    <a href="#home" class="brand">❄ MINNEAPOLIS <span>/ DATA STORIES</span></a>
+    <a href="#home" class="brand"><span class="brand-flake" aria-hidden="true">❄︎</span> MINNEAPOLIS <span>/ DATA STORIES</span></a>
     <nav aria-label="Main navigation">
       <a href="#story">Story</a>
       <a href={`${base}/fp2/`}>FP2 · Neighborhoods</a>
@@ -159,7 +159,6 @@
       <a href="#comparison" onclick={showFullStory}>Compare</a>
       <a href="#methods" onclick={showFullStory}>Methods</a>
     </nav>
-    <span class="tag">CSCI 5609 · 2026</span>
   </header>
 
   <main id="home">
