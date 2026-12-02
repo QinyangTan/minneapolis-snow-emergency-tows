@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { steps, stormLayout, scatterLayout, topMovers, gapCategory, diverging } from '../src/lib/story/storyModel.mjs';
+import { steps, stormLayout, scatterLayout, topMovers, gapCategory, diverging, firstHoursShare, pieSlices, starPoints, HOUR_ORDER, TYPE_ORDER } from '../src/lib/story/storyModel.mjs';
 
 const story = JSON.parse(readFileSync(new URL('../static/data/story.json', import.meta.url)));
 
@@ -44,7 +44,35 @@ test('movers, categories and colors follow the share gap', () => {
 });
 
 test('every step names a known view and each scene starts with a title', () => {
-  const views = new Set(['year', 'year-slice', 'storms', 'storms-avg', 'storms-snow', 'map-snow', 'map-ordinary', 'map-gap', 'dumbbell', 'scatter', 'scatter-notes', 'groups', 'phillips', 'explore']);
+  const views = new Set(['year', 'year-slice', 'storms', 'storms-avg', 'storms-snow', 'map-snow', 'map-ordinary', 'map-gap', 'dumbbell', 'scatter', 'scatter-notes', 'groups', 'phillips', 'explore', 'hours', 'glyphmap', 'types']);
   assert.ok(steps.every(s => views.has(s.view)));
   for (const scene of [1, 2, 3, 4, 5]) assert.ok(steps.find(s => s.scene === scene).sceneTitle);
+});
+
+test('hour profile covers timed storms and peaks right after each rule starts', () => {
+  const byDay = story.hours.byDay;
+  assert.equal([1, 2, 3].reduce((n, d) => n + byDay[d].reduce((a, b) => a + b, 0), 0), story.hours.tows);
+  assert.equal(story.hours.storms.length, 19);
+  const peak = (d) => byDay[d].indexOf(Math.max(...byDay[d]));
+  assert.ok([22, 23, 0, 1].includes(peak(1)));
+  assert.ok(peak(2) >= 9 && peak(2) <= 14 && peak(3) >= 9 && peak(3) <= 14);
+  assert.ok(firstHoursShare(byDay[1], 1) > 50);
+  assert.equal(new Set(HOUR_ORDER).size, 24);
+});
+
+test('neighborhood types partition the city and keep the headline contrast', () => {
+  const types = story.neighborhoodTypes;
+  assert.deepEqual(types.map(t => t.type), TYPE_ORDER);
+  assert.equal(types.reduce((n, t) => n + t.neighborhoods, 0), 86);
+  const renter = types.find(t => t.type === 'Young renter area');
+  const home = types.find(t => t.type === 'Homeowner / family area');
+  assert.ok(renter.snowShare > 2 * renter.streetShare);
+  assert.ok(home.streetShare > 40 && home.snowShare < 12);
+});
+
+test('glyph helpers produce one slice per value and spokes inside the radius', () => {
+  const slices = pieSlices([1, 2, 1], 0, 0, 10);
+  assert.equal(slices.length, 3);
+  assert.equal(pieSlices([0, 0, 0], 0, 0, 10).length, 0);
+  for (const p of starPoints({ renters: 200, noVehicle: 20 }, 0, 0, 30)) assert.ok(Math.hypot(p.x, p.y) <= 30.0001);
 });

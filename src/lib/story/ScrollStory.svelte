@@ -29,13 +29,15 @@
   <div class="scrolly-intro">
     <p class="eyebrow">THE STORY · SCROLL TO ADVANCE</p>
     <h2 id="story-title">The snow rule is the same on every street.<br /><em>The tows are not.</em></h2>
-    <p>Five short scenes: how big storm towing is, when it happens, where it lands, and who carries it. Scroll slowly; the chart on the right changes one thing at a time.</p>
+    <p>Three questions, answered one step at a time: <strong>When</strong> do snow tows happen? <strong>Where</strong> do they land? <strong>Why</strong> there? Scroll slowly; the chart changes one thing at a time.</p>
   </div>
   <div class="scrolly-body">
     <div class="scrolly-steps">
       {#each steps as step, i (step.id)}
-        <article class="step" class:active={i === active} data-step={i} bind:this={stepNodes[i]}>
+        <article class="step" class:active={i === active} class:answer={step.answer} data-step={i} bind:this={stepNodes[i]}>
           {#if step.sceneTitle}<p class="scene-label">SCENE {step.scene} · {step.sceneTitle.toUpperCase()}</p>{/if}
+          {#if step.question}<p class="question">{step.question}</p>{/if}
+          {#if step.answer}<p class="answer-label">THE ANSWER</p>{/if}
           <h3>{step.title}</h3>
           <p>{step.body}</p>
           {#if step.id === 'explore'}<a class="step-link" href="#focus-dashboard">Open the dashboard ↓</a>{/if}
@@ -54,6 +56,9 @@
 </section>
 
 <style>
+  .question { font: 700 22px/1.25 'Space Grotesk', sans-serif !important; color: #a8343e !important; margin: 2px 0 8px !important; }
+  .answer-label { font: 700 12px 'Space Grotesk', sans-serif !important; letter-spacing: 0.14em; color: #ffffff !important; background: #1f5a8a; display: inline-block; padding: 3px 8px; border-radius: 4px; margin: 0 0 6px !important; width: fit-content; }
+  .step.answer h3 { color: #1f5a8a; }
   .scrolly { background: #f4f8fb; padding: 90px max(5%, calc((100vw - 1240px) / 2)) 40px; border-top: 1px solid #dde7ef; }
   .scrolly-intro { max-width: 760px; margin-bottom: 30px; }
   .scrolly-intro .eyebrow { color: #3c5e78; }

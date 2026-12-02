@@ -6,6 +6,9 @@
   let { story, geography, selected = null, onselect = () => {} }: Props = $props();
 
   const views = [
+    { id: 'hours', label: 'By hour', finding: 'Finding 1 · When',
+      how: 'Each row is a rule day and each column is one clock hour. Hover a cell for its count. The red line marks when that day’s rule starts.',
+      takeaway: 'Most tows come in the first hours after a rule starts: 10 pm–2 am on Day 1, late morning on Days 2 and 3.' },
     { id: 'storms-snow', label: 'Storm timeline', finding: 'Finding 1 · When',
       how: 'Hover or tab to a column to see the storm, its date, tows per rule day and snowfall.',
       takeaway: 'Average tows per storm fell 46% from 2015–20 to 2022–25, and snowfall barely tracks tows (ρ = −0.21).' },
@@ -18,14 +21,20 @@
     { id: 'map-gap', label: 'Gap map', finding: 'Finding 2 · Where',
       how: 'Blue gains share in storms, orange loses it. Hover for exact values.',
       takeaway: 'Only 3 neighborhoods sit in both top-10 lists; compare where, not how many.' },
+    { id: 'glyphmap', label: 'Types map', finding: 'Finding 2 · Where',
+      how: 'Background color is the neighborhood type. Pie size is snow tows; slices are Day 1, 2 and 3. Click a pie to select that neighborhood.',
+      takeaway: 'The biggest pies sit in student and young-renter areas around the University, Uptown, Loring Park and Powderhorn.' },
     { id: 'dumbbell', label: 'Biggest swings', finding: 'Finding 2 · Where',
       how: 'Each row joins a neighborhood’s ordinary share (gray) and snow share (blue). Click a row to select it.',
       takeaway: 'Marcy Holmes gains 9.6 points in storms; Jordan loses 5.9.' },
+    { id: 'types', label: 'Neighborhood types', finding: 'Finding 3 · Why',
+      how: 'Each star glyph shows a type’s profile: renters, no car, poverty, age 18–24 and tows per km. Bars compare its share of streets with its share of tows.',
+      takeaway: 'Young renter areas have 11% of streets but 28% of snow tows; homeowner and family areas have 46% of streets but 11%.' },
     { id: 'map-street', label: 'Per street-km', finding: 'Finding 3 · Why',
       how: 'Color shows snow tows per kilometer of public street, a fairer yardstick than residents.',
       takeaway: 'Steven’s Square, East Bde Maka Ska, South Uptown and Marcy Holmes lead; tiny-population artifacts disappear.' },
     { id: 'scatter-notes', label: 'Who carries it', finding: 'Finding 3 · Why',
-      how: 'Choose the x-axis trait. Each dot is a neighborhood; size is residents; color is the storm share gap.',
+      how: 'Choose the x-axis trait and the color. Each dot is a neighborhood; size is residents.',
       takeaway: 'Car-free households show the strongest link with snow tows per street-km (ρ 0.47); street length alone shows none.' },
     { id: 'groups', label: 'Income groups', finding: 'Finding 3 · Why',
       how: 'Compare each group’s share of streets with its share of snow tows and of ordinary tows.',
@@ -34,6 +43,7 @@
 
   let current = $state('storms-snow');
   let xKey = $state('noVehicle');
+  let colorBy = $state<'type' | 'gap'>('type');
   const info = $derived(views.find((v) => v.id === current) ?? views[0]);
 </script>
 
@@ -55,11 +65,17 @@
           {#each Object.entries(X_ATTRIBUTES) as [key, label]}<option value={key}>{label}</option>{/each}
         </select>
       </label>
+          <label class="x-select">Color
+        <select bind:value={colorBy}>
+          <option value="type">Neighborhood type</option>
+          <option value="gap">Storm share gap</option>
+        </select>
+      </label>
     {/if}
   </div>
   <div class="explorer-layout">
     <div class="explorer-chart">
-      <StoryGraphic {story} {geography} view={current} {xKey} {selected} {onselect} />
+      <StoryGraphic {story} {geography} view={current} {xKey} {colorBy} {selected} {onselect} />
     </div>
     <aside class="explorer-notes">
       <p class="finding-tag">{info.finding}</p>
