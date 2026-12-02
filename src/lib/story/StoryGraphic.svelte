@@ -2,7 +2,8 @@
   import { geoMercator, geoPath } from 'd3-geo';
   import {
     W, H, DAY_COLORS, PHILLIPS, stormLayout, mean, snowColor, gapCategory, ramp, diverging,
-    scatterLayout, topMovers, linear, fmt, fmt0, X_ATTRIBUTES
+    scatterLayout, topMovers, linear, fmt, fmt0, X_ATTRIBUTES,
+    TYPE_ORDER, TYPE_COLORS, HOUR_ORDER, hourLabel, firstHoursShare, pieSlices, STAR_AXES, starPoints
   } from './storyModel.mjs';
 
   type Props = {
@@ -10,10 +11,11 @@
     geography: any;
     view: string;
     xKey?: string;
+    colorBy?: 'type' | 'gap';
     selected?: string | null;
     onselect?: (name: string) => void;
   };
-  let { story, geography, view, xKey = 'noVehicle', selected = null, onselect = () => {} }: Props = $props();
+  let { story, geography, view, xKey = 'noVehicle', colorBy = 'type', selected = null, onselect = () => {} }: Props = $props();
 
   let hover = $state('');
   const dayColor = DAY_COLORS as Record<number, string>;
@@ -30,6 +32,16 @@
   const isDumbbell = $derived(view === 'dumbbell');
   const isScatter = $derived(view.startsWith('scatter'));
   const isGroups = $derived(view === 'groups');
+  const isHours = $derived(view === 'hours');
+  const isTypes = $derived(view === 'types');
+  const isGlyph = $derived(view === 'glyphmap');
+  const typeColor = TYPE_COLORS as Record<string, string>;
+  function tint(hex: string, t = 0.45) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = [n >> 16, (n >> 8) & 255, n & 255].map((v) => Math.round(255 - (255 - v) * t));
+    return `rgb(${c.join(',')})`;
+  }
+  const dotColor = (row: any) => colorBy === 'type' ? (typeColor[row.type] ?? '#c9d3dd') : GAP_COLORS[gapCategory(row.gap) as 'gain' | 'loss' | 'flat'];
 
   const byName = $derived(new Map(story.neighborhoods.map((h: any) => [h.name, h])));
 
@@ -54,7 +66,7 @@
   const areas = $derived(geography.features.map((f: any) => {
     const name = f.properties.name;
     const [cx, cy] = path.centroid(f);
-    return { name, d: path(f) ?? '', cx, cy, row: byName.get(name) };
+    return { name, d: path(f) ?? '', cx, cy, row: byName.get(name) as any, props: f.properties };
   }));
   const maxSnow = $derived(Math.max(...story.neighborhoods.map((h: any) => h.snowShare)));
   const maxOrd = $derived(Math.max(...story.neighborhoods.map((h: any) => h.ordinaryShare)));
@@ -96,10 +108,15 @@
   const gy = linear(0, 45, 450, 100);
   const groupNames = ['Richest fifth', 'Second', 'Middle', 'Fourth', 'Poorest fifth'];
 
+  const hourMax = $derived(Math.max(...Object.values(story.hours.byDay as Record<string, number[]>).flat()));
+  const tx = linear(0, 50, 330, 690);
+  function typeReadout(t: any) {
+    return `${t.type} · ${t.neighborhoods} neighborhoods · ${fmt.format(t.streetShare)}% of streets · ${fmt.format(t.snowShare)}% of snow tows · ${fmt.format(t.ordinaryShare)}% of everyday tows · renters ${fmt0.format(t.renters)}%, no car ${fmt0.format(t.noVehicle)}%, poverty ${fmt0.format(t.poverty)}%, age 18–24 ${fmt0.format(t.age1824)}%`;
+  }
   function readoutFor(name: string) {
     const h: any = byName.get(name);
     if (!h) return name;
-    return `${name} · snow share ${fmt.format(h.snowShare)}% · ordinary share ${fmt.format(h.ordinaryShare)}% · gap ${signed(h.gap)} pp · ${fmt.format(h.perStreetKm ?? 0)} snow tows per street-km`;
+    return `${name}${h.type ? ' (' + h.type.toLowerCase() + ')' : ''} · snow share ${fmt.format(h.snowShare)}% · ordinary share ${fmt.format(h.ordinaryShare)}% · gap ${signed(h.gap)} pp · ${fmt.format(h.perStreetKm ?? 0)} snow tows per street-km`;
   }
   function stormReadout(c: any) {
     return `${c.name} · ${monthFmt.format(new Date(c.start))} · ${fmt0.format(c.tows)} tows (Day 1 ${c.day1}, Day 2 ${c.day2}, Day 3 ${c.day3}) · ${fmt.format(c.snowMm / 10)} cm of snow`;
@@ -168,15 +185,49 @@
     </g>
 
     <!-- MAP -->
-    <g class="layer" class:on={isMap} aria-hidden={!isMap}>
+    <g class="layer" class:on={isMap || isGlyph} aria-hidden={!(isMap || isGlyph)}>
       {#each areas as a (a.name)}
-        <path class="area" d={a.d} fill={fillFor(a.row)}
+        <path class="area" d={a.d} fill={isGlyph ? (a.row?.type ? tint(typeColor[a.row.type], 0.42) : '#eef2f6') : fillFor(a.row)}
           stroke={selected === a.name || (view === 'phillips' && (PHILLIPS.includes(a.name) || a.name === 'South Uptown')) ? '#cc5a61' : '#ffffff'}
           stroke-width={selected === a.name || (view === 'phillips' && (PHILLIPS.includes(a.name) || a.name === 'South Uptown')) ? 3 : 0.8}
-          role="button" tabindex={isMap ? 0 : -1} aria-label={readoutFor(a.name)}
+          role="button" tabindex={isMap || isGlyph ? 0 : -1} aria-label={readoutFor(a.name)}
           onmouseenter={() => hover = readoutFor(a.name)} onfocus={() => hover = readoutFor(a.name)}
           onclick={() => pick(a.name)} onkeydown={(e) => keyPick(e, a.name)} />
       {/each}
+      <g class="fade" class:shown={isGlyph}>
+        {#each areas as a (a.name)}
+          {@const days = a.props?.days}
+          {#if days && a.row?.snowTows}
+            {@const r = 2.5 + 15.5 * Math.sqrt(a.row.snowTows / 577)}
+            <g class="pie" role="button" tabindex={isGlyph ? 0 : -1} aria-label={readoutFor(a.name)}
+              onmouseenter={() => hover = readoutFor(a.name)} onfocus={() => hover = readoutFor(a.name)}
+              onclick={() => pick(a.name)} onkeydown={(e) => keyPick(e, a.name)}>
+              {#each pieSlices([days['1'] ?? 0, days['2'] ?? 0, days['3'] ?? 0], a.cx, a.cy, r) as sl}{#if sl.d}<path d={sl.d} fill={dayColor[sl.i + 1]} stroke="#ffffff" stroke-width="0.8" />{/if}{/each}
+              {#if selected === a.name}<circle cx={a.cx} cy={a.cy} r={r + 3} fill="none" stroke="#cc5a61" stroke-width="2.5" />{/if}
+            </g>
+          {/if}
+        {/each}
+        <text x="500" y="70" class="chart-title">Neighborhood types and snow tows</text>
+        <text x="500" y="90" class="note">Color = neighborhood type · pie = snow tows</text>
+        {#each TYPE_ORDER as t, i}
+          <rect x="500" y={112 + i * 24} width="14" height="14" fill={tint(typeColor[t], 0.42)} stroke={typeColor[t]} />
+          <text x="522" y={124 + i * 24} class="list-name">{t}</text>
+          <text x="740" y={124 + i * 24} text-anchor="end" class="list-val">{fmt0.format(story.neighborhoodTypes.find((x: any) => x.type === t)?.snowShare ?? 0)}%</text>
+        {/each}
+        <text x="740" y="104" text-anchor="end" class="note">share of snow tows</text>
+        {#each [[50, 'less'], [250, ''], [577, 'Marcy Holmes 577']] as [v, lbl], i}
+          {@const r = 2.5 + 15.5 * Math.sqrt(Number(v) / 577)}
+          <circle cx={520 + i * 44} cy="268" r={r} fill="#ffffff" stroke="#4a6178" />
+          <text x={520 + i * 44} y="300" text-anchor="middle" class="note">{v}</text>
+        {/each}
+        <text x="500" y="324" class="note">pie size = snow tows (9 storms)</text>
+        {#each [1, 2, 3] as d}<rect x="500" y={340 + (d - 1) * 20} width="12" height="12" fill={dayColor[d]} /><text x="518" y={350 + (d - 1) * 20} class="note">{['Day 1 · routes', 'Day 2 · even side', 'Day 3 · odd side'][d - 1]}</text>{/each}
+        <text x="500" y="424" class="note">Types use City ACS data; rules:</text>
+        <text x="500" y="440" class="note">student = 25%+ aged 18–24; young renter</text>
+        <text x="500" y="456" class="note">= 60%+ renters, &lt;20% poverty; lower-income</text>
+        <text x="500" y="472" class="note">= 20%+ poverty; homeowner = &lt;40% renters.</text>
+      </g>
+      <g class="fade" class:shown={isMap}>
       <text x="500" y="70" class="chart-title">{view === 'phillips' ? 'Snow tows per street-km' : metricInfo.title}</text>
       <foreignObject x="500" y="80" width="240" height="40">
         <div class="legend-bar" style={`background:${legendGradient}`}></div>
@@ -193,6 +244,62 @@
       <text x="500" y="370" class="note wrap">
         {#if view === 'phillips'}Similar density and renter share,<tspan x="500" dy="16">very different snow-tow counts.</tspan>{:else if metric === 'gap'}Snow share minus ordinary share.<tspan x="500" dy="16">Compare where, not how many.</tspan>{:else}Click a neighborhood to follow it<tspan x="500" dy="16">through the story and dashboard.</tspan>{/if}
       </text>
+      </g>
+    </g>
+
+    <!-- HOURS: 3 rule days x 24 clock hours -->
+    <g class="layer" class:on={isHours} aria-hidden={!isHours}>
+      <text x="40" y="70" class="chart-title">Snow tows by hour of the day, {fmt0.format(story.hours.tows)} tows from {story.hours.storms.length} storms</text>
+      <text x="40" y="90" class="note">Darker = more tows in that hour. Red line = when that day’s parking rule starts.</text>
+      {#each [1, 2, 3] as d}
+        {@const counts = story.hours.byDay[String(d)]}
+        {@const rowY = 120 + (d - 1) * 104}
+        <text x="96" y={rowY + 30} text-anchor="end" class="axis-label big">Day {d}</text>
+        <text x="96" y={rowY + 50} text-anchor="end" class="note">{['routes', 'even side', 'odd side'][d - 1]}</text>
+        {#each HOUR_ORDER as h, j}
+          <rect class="cell" x={110 + j * 25} y={rowY} width="24" height="72" fill={ramp(Math.sqrt(counts[h] / hourMax), [22, 62, 104])}
+            role="button" tabindex={isHours ? 0 : -1} aria-label={`Day ${d}, ${hourLabel(h)}: ${fmt0.format(counts[h])} tows`}
+            onmouseenter={() => hover = `Day ${d} · ${hourLabel(h)}–${hourLabel((h + 1) % 24)} · ${fmt0.format(counts[h])} tows (${fmt.format(100 * counts[h] / counts.reduce((a: number, b: number) => a + b, 0))}% of Day ${d})`}
+            onfocus={() => hover = `Day ${d} · ${hourLabel(h)} · ${fmt0.format(counts[h])} tows`} />
+        {/each}
+        {@const startCol = HOUR_ORDER.indexOf(d === 1 ? 21 : 8)}
+        <line x1={110 + startCol * 25 - 1} x2={110 + startCol * 25 - 1} y1={rowY - 6} y2={rowY + 78} stroke="#cc5a61" stroke-width="3" />
+        <text x={110 + startCol * 25 + 3} y={rowY - 9} class="note" fill="#a8343e">{d === 1 ? '9 pm start' : '8 am start'}</text>
+        <text x="712" y={rowY + 30} class="list-val">{fmt0.format(firstHoursShare(counts, d))}%</text>
+        <text x="712" y={rowY + 48} class="note">in first</text>
+        <text x="712" y={rowY + 62} class="note">4 hours</text>
+      {/each}
+      {#each HOUR_ORDER as h, j}{#if j % 3 === 0}<text x={110 + j * 25 + 12} y="448" text-anchor="middle" class="axis-label">{hourLabel(h)}</text>{/if}{/each}
+      <text x="410" y="472" text-anchor="middle" class="note">clock hour (6 am → 5 am the next morning)</text>
+      <text x="40" y="508" class="note">Only older storm layers keep the time of day ({story.hours.storms.length} of 29 storms). Day 1 runs overnight, so its 10 pm–2 am peak sits on the right.</text>
+    </g>
+
+    <!-- TYPES: star glyph + street share vs tow shares -->
+    <g class="layer" class:on={isTypes} aria-hidden={!isTypes}>
+      <text x="40" y="70" class="chart-title">Five neighborhood types: share of streets vs share of tows</text>
+      <rect x="330" y="82" width="12" height="12" fill="#c9d3dd" /><text x="348" y="93" class="note">streets</text>
+      <rect x="410" y="82" width="12" height="12" fill="#2f7db8" /><text x="428" y="93" class="note">snow tows</text>
+      <rect x="506" y="82" width="12" height="12" fill="#8a9bad" /><text x="524" y="93" class="note">everyday tows</text>
+      {#each [0, 25, 50] as t}<line x1={tx(t)} x2={tx(t)} y1="104" y2="504" class="grid" /><text x={tx(t)} y="516" text-anchor="middle" class="axis-label">{t}%</text>{/each}
+      {#each story.neighborhoodTypes as t, i (t.type)}
+        {@const rowY = 112 + i * 80}
+        {@const pts = starPoints(t, 64, rowY + 34, 30)}
+        <g role="button" tabindex={isTypes ? 0 : -1} aria-label={typeReadout(t)}
+          onmouseenter={() => hover = typeReadout(t)} onfocus={() => hover = typeReadout(t)}>
+          <rect x="30" y={rowY - 4} width="710" height="76" fill="transparent" />
+          {#each pts as p}<line x1="64" y1={rowY + 34} x2={p.ax} y2={p.ay} stroke="#dbe6ee" />{/each}
+          <polygon points={pts.map((p) => `${p.x},${p.y}`).join(' ')} fill={tint(typeColor[t.type], 0.55)} stroke={typeColor[t.type]} stroke-width="2" />
+          <text x="108" y={rowY + 24} class="list-name" font-weight="700" fill={typeColor[t.type]}>{t.type}</text>
+          <text x="108" y={rowY + 42} class="note">{t.neighborhoods} areas · e.g. {t.examples.slice(0, 2).join(', ').replace("Steven's Square - Loring Heights", 'Steven’s Square')}</text>
+          <text x="108" y={rowY + 58} class="note">{fmt.format(t.perStreetKm)} snow tows per street-km</text>
+          {#each [['streetShare', '#c9d3dd'], ['snowShare', '#2f7db8'], ['ordinaryShare', '#8a9bad']] as [key, color], j}
+            <rect class="grow-x-left" class:shown={isTypes} style={`transition-delay:${isTypes ? (i * 3 + j) * 40 : 0}ms`}
+              x={tx(0)} y={rowY + 8 + j * 19} width={tx(t[key]) - tx(0)} height="15" fill={color} />
+            <text x={tx(t[key]) + 5} y={rowY + 20 + j * 19} class="note" font-weight={key === 'snowShare' ? 700 : 400} fill={key === 'snowShare' ? '#0b1d32' : '#5a6f86'}>{fmt0.format(t[key])}%</text>
+          {/each}
+        </g>
+      {/each}
+      <text x="40" y="536" class="note">Star spokes (clockwise from top): {STAR_AXES.map((a) => a.label).join(' · ')}</text>
     </g>
 
     <!-- DUMBBELL -->
@@ -224,12 +331,12 @@
         {#each yTicks as t}<line x1="80" x2="560" y1={scatter.y(t)} y2={scatter.y(t)} class="grid" /><text x="72" y={scatter.y(t) + 4} text-anchor="end" class="axis-label">{t}</text>{/each}
         {#each scatter.xTicks as t}<text x={scatter.x(t)} y="490" text-anchor="middle" class="axis-label">{t}%</text>{/each}
         <text x="320" y="514" text-anchor="middle" class="axis-label strong">{xAttr[xKey]}</text>
-        <text x="80" y="88" class="note">y: square-root scale · size = residents · color = storm share gap</text>
+        <text x="80" y="88" class="note">y: square-root scale · size = residents · color = {colorBy === 'type' ? 'neighborhood type' : 'storm share gap'}</text>
       </g>
       {#each areas as a (a.name)}
         {@const p = scatterByName.get(a.name)}
         {#if p}
-          <circle class="dot" r={p.r} fill={GAP_COLORS[gapCategory(p.row.gap)]}
+          <circle class="dot" r={p.r} fill={dotColor(p.row)}
             stroke={selected === a.name ? '#cc5a61' : '#ffffff'} stroke-width={selected === a.name ? 3 : 1}
             style={`transform:translate(${isScatter ? p.x : a.cx}px, ${isScatter ? p.y : a.cy}px);opacity:${isScatter ? 0.88 : 0};pointer-events:${isScatter ? 'auto' : 'none'}`}
             role="button" tabindex={isScatter ? 0 : -1} aria-label={readoutFor(a.name)}
@@ -253,11 +360,13 @@
           <text x="740" y={164 + i * 44} text-anchor="end" class="list-val">{rho(a.rho)}</text>
         {/each}
         <line x1={linear(-0.4, 0.8, 590, 740)(0)} x2={linear(-0.4, 0.8, 590, 740)(0)} y1="140" y2="420" class="dash" />
-        <g>
+        {#if colorBy === 'type'}
+          {#each TYPE_ORDER as t, i}<circle cx="596" cy={436 + i * 18} r="6" fill={typeColor[t]} /><text x="608" y={440 + i * 18} class="note">{t.replace(' / family', '')}</text>{/each}
+        {:else}
           <circle cx="596" cy="452" r="6" fill={GAP_COLORS.gain} /><text x="608" y="456" class="note">gains ≥ 2 pp in storms</text>
           <circle cx="596" cy="474" r="6" fill={GAP_COLORS.loss} /><text x="608" y="478" class="note">loses ≥ 2 pp</text>
           <circle cx="596" cy="496" r="6" fill={GAP_COLORS.flat} /><text x="608" y="500" class="note">within 2 pp</text>
-        </g>
+        {/if}
       </g>
     </g>
 
@@ -306,6 +415,12 @@
   .grow-x.shown { transform: scaleX(1); }
   .grow-y { transform-box: fill-box; transform-origin: center bottom; transform: scaleY(0); transition: transform 650ms ease; }
   .grow-y.shown { transform: scaleY(1); }
+  .grow-x-left { transform-box: fill-box; transform-origin: left center; transform: scaleX(0); transition: transform 650ms ease; }
+  .grow-x-left.shown { transform: scaleX(1); }
+  .cell { cursor: pointer; outline: none; }
+  .cell:hover, .cell:focus-visible { stroke: #cc5a61; stroke-width: 2; }
+  .pie { cursor: pointer; outline: none; }
+  .pie:hover path, .pie:focus-visible path { stroke: #0b1d32; }
   .column { transform-box: view-box; transform-origin: 0 430px; transform: scaleY(0); transition: transform 650ms cubic-bezier(.2,.7,.2,1); cursor: pointer; outline: none; }
   .column.grown { transform: scaleY(1); }
   .column:hover rect:not(.hit), .column:focus-visible rect:not(.hit) { filter: brightness(1.15); }
@@ -336,6 +451,6 @@
   .legend-bar { height: 14px; border-radius: 3px; border: 1px solid #d5e2ec; margin-top: 8px; }
   .readout { min-height: 22px; margin-top: 6px; font-size: 13px; color: #2b3f55; }
   @media (prefers-reduced-motion: reduce) {
-    .layer, .fade, .grow-x, .grow-y, .column, .area, .dot { transition: none !important; }
+    .layer, .fade, .grow-x, .grow-y, .grow-x-left, .column, .area, .dot { transition: none !important; }
   }
 </style>
