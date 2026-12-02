@@ -128,3 +128,15 @@ footer span:first-child{color:white;font-weight:700;letter-spacing:.09em}
 /* Explicit WCAG AA contrast for the compact dashboard eyebrow on pale blue. */
 .focus-dashboard .focus-heading .eyebrow{color:#2a526c}
 .anchor-target{scroll-margin-top:10px}
+/* Light snow header: topbar and hero match the white-blue sections below. */
+.topbar{background:#f4f8fb;color:#0b1d32;border-bottom:1px solid #d5e2ec}
+.brand span{color:#4a6178}
+.topbar nav a{color:#2b3f55}.topbar nav a:hover{color:#0b1d32}
+.topbar .tag{border-color:#b9d3e6;color:#2b3f55}
+.hero{background:#f4f8fb;color:#0b1d32;border-bottom:1px solid #dde7ef}
+.hero:before{content:none}
+.hero .eyebrow{color:#2f7db8}
+.hero .lead{color:#2b3f55}.hero .lead strong{color:#0b1d32}
+.hero-meta{border-top-color:#c8d8e4}.hero-meta span{color:#4a6178}.hero-meta strong{color:#0b1d32}
+.scroll-link{color:#a8343e}
+.brand .brand-flake{color:#2f7db8;font-weight:400}
