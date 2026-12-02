@@ -17,7 +17,7 @@
 
 <div class="fingerprint-key" aria-label="Legend for day segments">
   <span><i class="day-1"></i>Day 1</span><span><i class="day-2"></i>Day 2</span><span><i class="day-3"></i>Day 3</span>
-  <small>Card bars show within-event shares — select any card to filter linked views</small>
+  <small>Card bars show within-event shares. Select any card to filter linked views.</small>
 </div>
 <div class="fingerprint-gallery">
 {#each events as event (event.id)}

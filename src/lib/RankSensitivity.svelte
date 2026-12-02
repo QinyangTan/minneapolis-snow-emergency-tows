@@ -30,11 +30,11 @@
       onclick={()=>dispatch('select',name)}>
       <span class="sensitivity-name">{name}</span>
       <svg viewBox="0 0 202 87" role="img" aria-label={`Top 5 ${vals[0]}, top 10 ${vals[1]}, top 15 ${vals[2]}`}>
-        <path d="M17 15 V73 M101 15 V73 M185 15 V73" stroke="#d6e1e9" fill="none"/>
-        <polyline points={points(vals)} stroke={selectedNeighborhood===name?'#ad3f57':'#287b90'} fill="none" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M17 15 V73 M101 15 V73 M185 15 V73" stroke="#d6e2ec" stroke-dasharray="2 4" fill="none"/>
+        <polyline points={points(vals)} stroke={selectedNeighborhood===name?'#0b1d32':'#2c78b2'} fill="none" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
         {#each vals as val,i}
-          <circle cx={xs[i]} cy={y(val)} r="5.5" stroke="white" stroke-width="1.5" fill={selectedNeighborhood===name?'#ad3f57':'#287b90'}/>
-          <text x={xs[i]} y={Math.max(11,y(val)-9)} text-anchor="middle" font-size="12" font-weight="700" fill="#183950">{val}</text>
+          <circle cx={xs[i]} cy={y(val)} r="4" stroke="white" stroke-width="1.5" fill={selectedNeighborhood===name?'#0b1d32':'#2c78b2'}/>
+          <text x={xs[i]} y={Math.max(11,y(val)-9)} text-anchor="middle" font-size="12" font-weight="800" fill="#0b1d32">{val}</text>
         {/each}
       </svg>
       <span class="sensitivity-delta">+{vals[2]-vals[0]}<small>events</small></span>
