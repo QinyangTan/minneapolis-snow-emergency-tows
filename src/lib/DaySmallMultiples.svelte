@@ -1,6 +1,6 @@
 <script lang="ts">
   import { createEventDispatcher } from 'svelte';
-  import NeighborhoodMap from './NeighborhoodMap.svelte';
+  import NeighborhoodMap, { MAP_GRADIENT } from './NeighborhoodMap.svelte';
   import { commonDayDomain, mappedCount, type NeighborhoodGeoJSON } from './analytics';
 
   export let geography: NeighborhoodGeoJSON;
@@ -36,7 +36,7 @@
   {/each}
 </div>
 <div class="map-key scale-common">
-  <span>0</span><div class="map-gradient" aria-hidden="true"></div>
+  <span>0</span><div class="map-gradient" style:background={MAP_GRADIENT} aria-hidden="true"></div>
   <span>{domain} tows / neighborhood</span>
 </div>
 <p class="mini-note">All three maps use one shared count scale for the selected event. Counts exclude unmatched points; citywide totals include them. Select a neighborhood on any map to link it to the explorer.</p>

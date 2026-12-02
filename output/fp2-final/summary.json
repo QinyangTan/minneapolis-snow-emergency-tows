@@ -1,101 +1,98 @@
 {
-  "police_stop_tows_downloaded": 3640,
-  "police_stop_tows_with_date_xy": 3640,
-  "police_unmatched_neighborhood": 28,
-  "ordinary_winter_police_tows": 1332,
+  "police_stop_tows_downloaded": 3395,
+  "police_stop_tows_with_date_xy": 3373,
+  "police_stop_problem_counts": {
+    "Suspicious Vehicle (P)": 3030,
+    "Traffic Law Enforcement (P)": 295,
+    "Suspicious Person (P)": 63,
+    "Attempt Pick-Up (P)": 7
+  },
+  "police_unmatched_neighborhood": 5,
+  "winter_police_stop_tows": 1262,
   "snow_tows_9_events_mapped": 5355,
   "street_segments": 13021,
-  "street_km_total": 1947.5,
-  "street_km_unmatched": 51.1,
+  "street_segments_skipped": {
+    "not a public parking street": 533
+  },
+  "street_km_total": 1752.6,
+  "street_km_unmatched": 26.4,
   "historical_layers": 34,
   "clean_dated_events": 29,
   "event_tows_vs_snow_spearman": [
     -0.21,
     29
   ],
+  "event_tows_vs_snow_bootstrap_95ci": [
+    -0.49,
+    0.12
+  ],
   "associations_spearman_rho_n": {
-    "share_change_pp": {
-      "age_18_24_pct": [
-        -0.01,
-        86
-      ],
-      "renter_pct": [
-        0.0,
-        86
-      ],
-      "no_vehicle_pct": [
-        -0.18,
-        86
-      ],
-      "poverty_pct": [
-        -0.23,
-        86
-      ],
-      "pop_density_per_km2": [
-        -0.03,
-        86
-      ],
-      "street_km": [
-        -0.09,
-        87
-      ]
-    },
     "snow_tows_per_street_km": {
       "age_18_24_pct": [
-        0.29,
+        0.31,
         86
       ],
       "renter_pct": [
-        0.35,
+        0.37,
         86
       ],
       "no_vehicle_pct": [
-        0.47,
+        0.49,
         86
       ],
       "poverty_pct": [
-        0.32,
+        0.34,
         86
       ],
       "pop_density_per_km2": [
-        0.36,
+        0.38,
         86
       ],
       "street_km": [
-        -0.04,
+        -0.02,
         87
       ]
     }
   },
   "per_street_km_bootstrap_95ci": {
     "age_18_24_pct": [
-      0.07,
-      0.48
-    ],
-    "renter_pct": [
-      0.13,
-      0.54
-    ],
-    "no_vehicle_pct": [
-      0.28,
-      0.65
-    ],
-    "poverty_pct": [
-      0.12,
+      0.09,
       0.5
     ],
-    "pop_density_per_km2": [
+    "renter_pct": [
       0.15,
-      0.55
+      0.56
+    ],
+    "no_vehicle_pct": [
+      0.3,
+      0.66
+    ],
+    "poverty_pct": [
+      0.13,
+      0.51
+    ],
+    "pop_density_per_km2": [
+      0.16,
+      0.56
     ],
     "street_km": [
-      -0.26,
-      0.17
+      -0.25,
+      0.2
     ]
   },
+  "emergency_calendar": {
+    "layer_day1_dates": 34,
+    "extra_day1_without_layer": {
+      "2022-01-22": "ArcGIS item Snow_Emergency_Xerxes_Tows_2022 (tiles only): \"1/22/22 thru 1/24/22\"",
+      "2022-03-06": "ArcGIS item Snow_Emergency_Zenith_Tows_2022 (tiles only): \"3/6/22 thru 3/8/22\"",
+      "2025-03-05": "City bulletin \"Snow Emergency Declared March 5th 2025\" (content.govdelivery.com/accounts/MPLS/bulletins/3d566e6)"
+    },
+    "police_cutoff_exclusive": "2026-01-01"
+  },
   "definitions": {
-    "ordinary": "Police-stop calls with TOW disposition, Nov-Mar, excluding day before through Day 3 of every stored event layer. Police-initiated tows only; not parking-enforcement tows.",
-    "share_change_pp": "Neighborhood share of nine-event snow tows minus its share of ordinary winter police-stop tows. Different tow definitions: compare geography, not volume.",
+    "police_stop_tows": "Police Stop Data calls with a TOW disposition, Nov-Mar, Nov 2016 through 2025-12-31, excluding the day before through Day 3 of every known Snow Emergency. Mostly suspicious-vehicle calls; not parking-enforcement tows and not an ordinary-day baseline.",
+    "share_diff_pp": "Neighborhood share of nine-event snow tows minus its share of winter police-stop tows. Different tow types: describes where each kind of tow lands, not a storm effect.",
+    "street_km": "Public Works centerline km of City, County, Park Board and State surface streets (no freeways, ramps, University, private or Navy roads); each segment is split between the neighborhoods 12 m to either side of its length midpoint. Not parkable curb length.",
     "snow_3day_mm": "MSP airport snowfall on the Day 1 date and two prior days."
   }
 }

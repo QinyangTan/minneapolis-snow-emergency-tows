@@ -30,10 +30,10 @@
   $: ceiling = Math.max(1, ...areas.flatMap((p) => events.map((e) => countInScope(p, e.id, selectedDay))));
 
   function tint(count: number): string {
-    if (count === 0) return '#eef2f5';
+    if (count === 0) return '#f3f7fb';
     const t = Math.sqrt(count / ceiling);
     // Keep even the highest-intensity cells light enough for navy numerals (WCAG AA).
-    return `rgb(${Math.round(225-75*t)},${Math.round(237-87*t)},${Math.round(246-66*t)})`;
+    return `rgb(${Math.round(232-112*t)},${Math.round(241-76*t)},${Math.round(248-48*t)})`;
   }
   function select(area: AreaProperties, event: string) {
     dispatch('select', { neighborhood: area.name, event });

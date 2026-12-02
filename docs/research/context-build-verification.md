@@ -4,7 +4,7 @@ Date: November 10, 2026. Branch: `research/professor-feedback`. Source-data comm
 
 ## Implemented
 
-- Published a 42,681-byte neighborhood context JSON and a 24,352-byte aggregate CSV. The site does not load the 1.32 GB research package or raw vehicle/property records.
+- Published a neighborhood context JSON (42,681 bytes at this checkpoint; 44,143 bytes on November 30 after FP3 added `streetKm` and the writers were given one shared format) and a 24,352-byte aggregate CSV. The site does not load the 1.32 GB research package or raw vehicle/property records.
 - Added a shared Count / records per 1,000 residents / records per gross km² selector to the existing dashboard map and new context scatterplot.
 - Connected event/day/neighborhood selection across the map, scatterplot, native neighborhood selector and exact-value table. Added renters, no-vehicle household and poverty context with indicator-specific ACS periods, MOE and reliability.
 - Preserved all 87 map neighborhoods. Population data are available for 86; unknown ratios are hatched and unavailable rather than zero. Hollow scatterplot points denote low ACS reliability; the selected percentage shows its 90% MOE.
@@ -48,7 +48,7 @@ Screenshots: [desktop](../screenshots/context/desktop.jpg) and [mobile](../scree
 
 Current built-site preview: http://127.0.0.1:5177/
 
-To develop from the repository root, run `npm run dev`. The context public assets are already generated. To regenerate them, install `requirements-research.txt` in the research Python environment and run `python scripts/audit_professor_feedback.py`.
+To develop from the repository root, run `npm run dev`. The context public assets are already generated. To regenerate them, install `requirements-research.txt` in the research Python environment and run `python scripts/audit_professor_feedback.py`, then `scripts/fp2_final_data.py` and `scripts/fp3_export_web_data.py` (see the run order in [professor-feedback-response.md](professor-feedback-response.md#reproduce-the-local-audit)).
 
 The site is still a selected-snow descriptive analysis. The all-date baseline, historical parking exposure and additional validated emergencies remain separate research work. Browser verification was focused on this extension; it is not a complete screen-reader/WCAG certification or a rerun of the entire existing Playwright suite.
 

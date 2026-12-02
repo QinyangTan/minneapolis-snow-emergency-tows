@@ -19,7 +19,8 @@
   $: scale=constellationScale(rows);
   $: ordered=[...rows].sort((a,b)=>b.day2Share-a.day2Share||a.id.localeCompare(b.id));
   const format=(n:number)=>(100*n).toFixed(1)+'%';
-  const palette=(day:number|null)=>day===1?'#365f8a':day===2?'#a7522d':day===3?'#176e66':'#526376';
+  // Peak day uses the site-wide ordinal day ramp; ties stay slate. Day 3 is pale, so its number is dark.
+  const palette=(day:number|null)=>day===1?'#1f5a8a':day===2?'#2c78b2':day===3?'#9cc3e0':'#3a4656';
   const left=105,top=55,width=630,height=285,canvasWidth=780,canvasHeight=440;
   const px=(x:number,xMax:number)=>left+width*x/xMax;
   const py=(y:number,yMax:number)=>top+height*(1-y/yMax);
@@ -59,24 +60,25 @@
     <div class="constellation-scroll" role="region" aria-label="Scrollable multivariate event constellation plot">
       <div class="constellation-figure">
         <svg viewBox="0 0 780 440" role="img" aria-label="Scatterplot comparing Day 2 share of all City records on the horizontal axis and concentration in the five most-recorded neighborhoods among mapped records on the vertical axis. Event size represents observed total when volume encoding is on.">
-          <rect x={left} y={top} width={width} height={height} fill="#fafcfd"/>
+          
           {#if brushActive}
             <rect x={px(Math.min(scale.xMax,brushMin/100),scale.xMax)}
               y={top} width={Math.max(0,px(Math.min(scale.xMax,brushMax/100),scale.xMax)-px(Math.min(scale.xMax,brushMin/100),scale.xMax))}
-              height={height} fill="#c9e8ea" fill-opacity=".65" stroke="#5094a9"
+              height={height} fill="#e3eef7" fill-opacity=".8" stroke="#2c78b2"
               stroke-dasharray="5 4" stroke-width="2" pointer-events="none"/>
           {/if}
           {#each [0,.25,.5,.75,1] as t}
-            <line x1={left} x2={left+width} y1={top+height*(1-t)} y2={top+height*(1-t)} stroke="#dce6eb" stroke-width="1"/>
-            <line x1={left+width*t} x2={left+width*t} y1={top} y2={top+height} stroke="#dce6eb" stroke-width="1"/>
+            <line x1={left} x2={left+width} y1={top+height*(1-t)} y2={top+height*(1-t)} stroke="#d6e2ec" stroke-width="1" stroke-dasharray="2 4"/>
+            <line x1={left+width*t} x2={left+width*t} y1={top+height} y2={top+height+6} stroke="#8fa9c0" stroke-width="1"/>
           {/each}
-          <path d={`M ${left} ${top} V ${top+height} H ${left+width}`} fill="none" stroke="#607a8b" stroke-width="1.2"/>
+          <path d={`M ${left} ${top+height} H ${left+width}`} fill="none" stroke="#8fa9c0" stroke-width="1"/>
+          {#each rows as event (event.id)}{#if event.concentration!==null}<line x1={px(event.day2Share,scale.xMax)} x2={px(event.day2Share,scale.xMax)} y1={py(event.concentration,scale.yMax)} y2={top+height} stroke={selectedEvent===event.id?'#0b1d32':'#b5c4d1'} stroke-width="1" opacity={brushActive&&!brushedIds.has(event.id)?0.3:1}/>{/if}{/each}
           {#each [0,.25,.5,.75,1] as t}
-            <text x={left+width*t} y={top+height+23} font-size="13" text-anchor="middle" fill="#3a5369">{format(scale.xMax*t)}</text>
-            <text x={left-15} y={top+height*(1-t)+5} font-size="13" text-anchor="end" fill="#3a5369">{format(scale.yMax*t)}</text>
+            <text x={left+width*t} y={top+height+23} font-size="13" text-anchor="middle" fill="#4a6278">{format(scale.xMax*t)}</text>
+            <text x={left-15} y={top+height*(1-t)+5} font-size="13" text-anchor="end" fill="#4a6278">{format(scale.yMax*t)}</text>
           {/each}
-          <text x={left+width/2} y="417" text-anchor="middle" font-size="16" font-weight="700" fill="#1c3f56">Day 2 share · all City records →</text>
-          <text x="21" y={top+height/2} transform={`rotate(-90 21 ${top+height/2})`} text-anchor="middle" font-size="15" font-weight="700" fill="#1c3f56">Top-five concentration · mapped only →</text>
+          <text x={left+width/2} y="417" text-anchor="middle" font-size="15" font-weight="700" fill="#0b1d32">Day 2 share · all City records →</text>
+          <text x="21" y={top+height/2} transform={`rotate(-90 21 ${top+height/2})`} text-anchor="middle" font-size="15" font-weight="700" fill="#0b1d32">Top-five concentration · mapped only →</text>
         </svg>
         {#each rows as event,i (event.id)}
           {#if event.concentration!==null}
@@ -89,9 +91,10 @@
             style:width={bubbleDiameter(event.total,scale.maxCount,equalSize)+'px'}
             style:height={bubbleDiameter(event.total,scale.maxCount,equalSize)+'px'}
             style:background={palette(event.peakDay)}
+            style:color={event.peakDay===3?'#0b1d32':'#fff'}
             aria-pressed={selectedEvent===event.id}
             aria-label={`${String(i+1).padStart(2,'0')} ${event.id}: Day 2 ${format(event.day2Share)} of citywide records; top five mapped areas ${format(event.concentration)} of mapped records; ${event.total} total observations. Select this emergency.`}
-            title={`${event.id} — Day 2: ${format(event.day2Share)} · top-five: ${format(event.concentration)} · ${event.total} records`}
+            title={`${event.id}, Day 2: ${format(event.day2Share)} · top-five: ${format(event.concentration)} · ${event.total} records`}
             onclick={()=>pick(event.id)}
             ><span>{String(i+1).padStart(2,'0')}</span></button>
           {/if}

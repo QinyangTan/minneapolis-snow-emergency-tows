@@ -72,7 +72,7 @@
 <svelte:head><title>Snow in Minneapolis | Tow records</title></svelte:head>
 <a class="skip-link" href="#controls">Skip to map controls</a>
 <header class="site-header">
-  <a href="#story" class="wordmark" aria-label="Snow in Minneapolis, home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v24M4.6 9l20.8 12M4.6 21L25.4 9M11 5l4 4 4-4M11 25l4-4 4 4M5 13l5-1-1-5M25 17l-5 1 1 5M9 23l1-5-5-1M21 7l-1 5 5 1" /></svg><span>Minneapolis<br /><b>in winter</b></span></a>
+  <a href="#story" class="wordmark" aria-label="Minneapolis in winter, home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v24M4.6 9l20.8 12M4.6 21L25.4 9M11 5l4 4 4-4M11 25l4-4 4 4M5 13l5-1-1-5M25 17l-5 1 1 5M9 23l1-5-5-1M21 7l-1 5 5 1" /></svg><span>Minneapolis<br /><b>in winter</b></span></a>
   <nav aria-label="Page sections"><a href="#story">Map</a><a href="#history">Patterns</a><a href="#data">Data</a><a href="#sources">Sources</a></nav>
 </header>
 
