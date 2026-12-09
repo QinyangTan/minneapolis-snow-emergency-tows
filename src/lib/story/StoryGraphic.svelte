@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { comparisonScales, mapColor, mapLegend } from './mapScales.mjs';
   import { geoMercator, geoPath } from 'd3-geo';
   import {
     W, H, DAY_COLORS, PHILLIPS, stormLayout, mean, snowColor, gapCategory, ramp, diverging,
@@ -68,21 +69,17 @@
     const [cx, cy] = path.centroid(f);
     return { name, d: path(f) ?? '', cx, cy, row: byName.get(name) as any, props: f.properties };
   }));
-  const maxSnow = $derived(Math.max(...story.neighborhoods.map((h: any) => h.snowShare)));
-  const maxOrd = $derived(Math.max(...story.neighborhoods.map((h: any) => h.ordinaryShare)));
+  const scales = $derived(comparisonScales(story.neighborhoods));
   const metric = $derived(view === 'map-snow' ? 'snow' : view === 'map-ordinary' ? 'ordinary' : view === 'map-gap' ? 'gap' : 'street');
   const metricInfo = $derived({
-    snow: { title: 'Share of snow tows', unit: '%', key: 'snowShare', legend: ['0%', fmt.format(maxSnow) + '%'] },
-    ordinary: { title: 'Share of ordinary tows', unit: '%', key: 'ordinaryShare', legend: ['0%', fmt.format(maxOrd) + '%'] },
-    gap: { title: 'Storm share gap', unit: ' pp', key: 'gap', legend: ['−10 pp', '+10 pp'] },
-    street: { title: 'Snow tows per street-km', unit: '', key: 'perStreetKm', legend: ['0', '30'] }
+    snow: { title: 'Share of snow tows', unit: '%', key: 'snowShare' },
+    ordinary: { title: 'Share of police-stop tows', unit: '%', key: 'ordinaryShare' },
+    gap: { title: 'Storm share gap', unit: ' pp', key: 'gap' },
+    street: { title: 'Snow tows per street-km', unit: '', key: 'perStreetKm' }
   }[metric]);
+  const legend = $derived(mapLegend(metric, scales));
   function fillFor(row: any): string {
-    if (!row) return '#eef2f6';
-    if (metric === 'snow') return ramp(Math.sqrt(row.snowShare / maxSnow));
-    if (metric === 'ordinary') return ramp(Math.sqrt(row.ordinaryShare / maxOrd), [58, 70, 86]);
-    if (metric === 'gap') return diverging(row.gap, 10);
-    return ramp(Math.sqrt(Math.min(1, (row.perStreetKm ?? 0) / 30)));
+    return mapColor(row?.[metricInfo.key], metric, scales);
   }
   const mapList = $derived.by(() => {
     if (view === 'phillips') return [...PHILLIPS, 'South Uptown'].map((n) => byName.get(n)).filter(Boolean);
@@ -90,10 +87,6 @@
     const sorted = [...story.neighborhoods].filter((h: any) => h[key] != null).sort((a: any, b: any) => b[key] - a[key]);
     return metric === 'gap' ? [...sorted.slice(0, 3), ...sorted.slice(-3)] : sorted.slice(0, 6);
   });
-  const legendGradient = $derived(metric === 'gap'
-    ? `linear-gradient(90deg, ${diverging(-10, 10)}, #e8f0f6, ${diverging(10, 10)})`
-    : metric === 'ordinary' ? `linear-gradient(90deg, ${ramp(0)}, ${ramp(1, [58, 70, 86])})` : `linear-gradient(90deg, ${ramp(0)}, ${ramp(1)})`);
-
   // ---------- dumbbell
   const movers = $derived(topMovers(story.neighborhoods));
   const dx = linear(0, 12, 300, 700);
@@ -230,10 +223,12 @@
       <g class="fade" class:shown={isMap}>
       <text x="500" y="70" class="chart-title">{view === 'phillips' ? 'Snow tows per street-km' : metricInfo.title}</text>
       <foreignObject x="500" y="80" width="240" height="40">
-        <div class="legend-bar" style={`background:${legendGradient}`}></div>
+        <div class="legend-bar" style={`background:${legend.gradient}`}></div>
       </foreignObject>
-      <text x="500" y="128" class="axis-label">{metricInfo.legend[0]}</text>
-      <text x="740" y="128" class="axis-label" text-anchor="end">{metricInfo.legend[1]}</text>
+      {#each legend.ticks as tick, i}
+        <text x={500 + i * 120} y="128" class="axis-label" text-anchor={i === 0 ? 'start' : i === 2 ? 'end' : 'middle'}>{fmt.format(tick)}{metricInfo.unit}</text>
+      {/each}
+      <text x="500" y="148" class="note">{metric === 'gap' ? 'Linear · centered at zero · percentage points' : metric === 'street' ? 'Linear scale · records per street-km' : 'Shared linear scale · both share maps'}</text>
       <text x="500" y="166" class="axis-label strong">{view === 'phillips' ? 'Phillips vs South Uptown' : metric === 'gap' ? 'Largest gains and losses' : 'Highest values'}</text>
       {#each mapList as h, i (h.name)}
         <text x="500" y={192 + i * 24} class="list-name" class:sel={selected === h.name}>{h.name.length > 24 ? h.name.slice(0, 23) + '…' : h.name}</text>
@@ -399,10 +394,12 @@
       </g>
     </g>
   </svg>
+  {#if isMap}<p class="map-scale-note">{metric === 'snow' || metric === 'ordinary' ? `Both share maps use the same 0–${scales.share}% range and colors. Snow: 5,355 mapped records from nine events. Comparison: 1,332 winter police-stop tows, not all ordinary towing.` : metric === 'gap' ? 'Difference in percentage points: snow share minus police-stop tow share. Blue is positive, orange is negative; zero is neutral.' : 'Street intensity uses public street centerline length, not parkable curb length.'} Pale gray means unavailable data.</p>{/if}
   <figcaption class="readout" aria-live="polite">{hover || 'Hover, tap or tab to any mark for its exact values.'}</figcaption>
 </figure>
 
 <style>
+  .map-scale-note { font-size: 13px; line-height: 1.5; color: #38566d; margin: 8px 0; }
   .story-graphic { margin: 0; background: #ffffff; border: 1px solid #d5e2ec; border-radius: 10px; padding: 10px 12px 12px; }
   svg { width: 100%; height: auto; display: block; overflow: visible; }
   .layer { opacity: 0; transition: opacity 500ms ease; pointer-events: none; }

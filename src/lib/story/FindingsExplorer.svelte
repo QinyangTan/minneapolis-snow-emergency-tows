@@ -13,7 +13,7 @@
       how: 'Hover or tab to a column to see the storm, its date, tows per rule day and snowfall.',
       takeaway: 'Average tows per storm fell 46% from 2015–20 to 2022–25, and snowfall barely tracks tows (ρ = −0.21).' },
     { id: 'map-snow', label: 'Snow map', finding: 'Finding 2 · Where',
-      how: 'Switch between the three maps; the shapes and scale stay put while only the color meaning changes. Click a neighborhood to select it everywhere.',
+      how: 'Snow and police-stop share maps use identical colors and a shared percentage scale. The gap map uses a separate, zero-centered scale in percentage points. Click a neighborhood to select it everywhere.',
       takeaway: 'Snow tows cluster around the University, Uptown, Loring Park and Powderhorn.' },
     { id: 'map-ordinary', label: 'Everyday map', finding: 'Finding 2 · Where',
       how: 'Same map, ordinary winter police-stop tows outside storms.',

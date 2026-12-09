@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
+  import CameraDayControl from '$lib/CameraDayControl.svelte';
   import NeighborhoodMap from '$lib/NeighborhoodMap.svelte';
   import DaySmallMultiples from '$lib/DaySmallMultiples.svelte';
   import NeighborhoodMatrix from '$lib/NeighborhoodMatrix.svelte';
@@ -216,6 +217,7 @@
         <label>MAP &amp; PLOT<select bind:value={contextMeasure} aria-label="Map and plot measure" disabled={!neighborhoodContext}><option value="street">Per street-km</option><option value="count">Count</option><option value="residents">Per 1,000 residents</option><option value="area">Per km²</option></select></label>
         <button class="focus-reset" onclick={resetFilters} type="button">Reset all ↺</button>
       </div>
+      <CameraDayControl {selectedDay} onselect={(day) => selectedDay = day} />
       <div class="focus-stats" aria-live="polite">
         <div><span>OBSERVED RECORDS</span><strong>{fmt.format(chartTotal)}</strong><small>{titleScope}</small></div>
         <div><span>BUSIEST RULE DAY</span><strong>Day {peakRow?.day??'—'}</strong><small>{peakShare.toFixed(1)}% of citywide event records</small></div>
