@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { parseCamera,normalizedWorld,projectPoint,coordinatesToPath,
          countInScope,gradientFor,summarize } from '../extension/src/geo.mjs';
 
-const root=resolve(new URL('..',import.meta.url).pathname);
+const root=fileURLToPath(new URL('..',import.meta.url));
 const city=JSON.parse(readFileSync(resolve(root,'static/data/summary.json'),'utf8'));
 const neighborhoods=JSON.parse(readFileSync(resolve(root,'static/data/neighborhoods.geojson'),'utf8'));
 

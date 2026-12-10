@@ -4,8 +4,8 @@
   import StoryGraphic from './StoryGraphic.svelte';
   import { measuredSteps } from './storyModel.mjs';
 
-  type Props = { story: any; geography: any; selected?: string | null; onselect?: (name: string) => void };
-  let { story, geography, selected = null, onselect = () => {} }: Props = $props();
+  type Props = { story: any; geography: any; selected?: string | null; onevent?: (id:string)=>void; onselect?: (name: string) => void };
+  let { story, geography, selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
 
   const steps = $derived(measuredSteps(story));
   let active = $state(0);
@@ -83,7 +83,7 @@
         {#if current.id === 'explore'}<a href="#focus-dashboard">Open the dashboard ↓</a>{/if}
       </article>
       <ScopeNote {story} {view} />
-      <StoryGraphic {story} {geography} {view} {selected} {onselect} {replayToken} />
+      <StoryGraphic {story} {geography} {onevent} {view} {selected} {onselect} {replayToken} />
     </div>
   </div>
 </section>

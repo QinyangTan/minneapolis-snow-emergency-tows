@@ -86,3 +86,5 @@ python3 -m venv .venv
 [Mobile](../docs/screenshots/winter/mobile.jpg) · [Compare events](../docs/screenshots/winter/comparison.jpg) · [Rotated city](../docs/screenshots/winter/rotated.jpg)
 
 Captured from the production build on October 7, 2026. Desktop: 1440 × 1000. Mobile: 390px wide. [UI review](../docs/winter-design-review.md).
+
+Data regeneration now runs through the [root offline pipeline](../docs/FP4_PIPELINE_HISTORY.md), using the complete repository and its locked profile configuration. `npm run build` verifies the shared release before compiling this presentation. The ten-event sample remains distinct from the nine-event main dashboard.

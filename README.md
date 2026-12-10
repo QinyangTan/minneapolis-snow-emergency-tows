@@ -6,6 +6,12 @@
 
 An interactive, evidence-driven visual story about how Minneapolis towing patterns change between Snow Emergency Days 1, 2, and 3, and which neighborhoods repeatedly appear or rank prominently across separate emergencies.
 
+## Reproducible data and historical maps
+
+The historical explorer connects all 29 timeline events to a spatial audit: 28 maps are available, with winter/day controls, shared scales, event comparison and playback. The original nine-event dashboard remains a separate sample.
+
+All data builds now use the [unified offline pipeline](docs/FP4_PIPELINE_HISTORY.md): activate a Python environment with `scripts/requirements-measurement.txt`, run `npm run data:build`, then `npm run data:check`. `npm run data:verify` checks the locked release before site/3D/extension builds. Snapshot acquisition and source-lock changes require explicit review.
+
 ## FP2 — neighborhood economics and towing
 
 **[Download the 15-slide English presentation and runnable demo](deliverables/FP2/README.md)** · [All collected datasets](datasetsForFP2/README.md) · [Implementation and methods](docs/FP2_IMPLEMENTATION.md)

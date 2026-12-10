@@ -13,7 +13,7 @@ from urllib.request import urlopen
 
 from build_data import ROOT, SOURCES, clean_features, fetch_layer, interior_anchor, join_records
 
-AUDIT = ROOT.parent / 'docs/snow-data-verification-2026-10-06.json'
+# Sample membership is shared with the root data pipeline.
 RAW = ROOT / 'data/raw'
 OUT = ROOT / 'public/data'
 STATION = 'USW00014922'
@@ -122,8 +122,8 @@ def event_metadata(entry):
 
 
 def selected_entries():
-    return sorted((e for e in json.loads(AUDIT.read_text())['events'] if 'Victory2' not in e['service']),
-                  key=lambda e: e['call_taken_date_min'])
+    profile=json.loads((ROOT.parent / 'config/data-profiles.json').read_text(encoding='utf-8'))
+    return sorted(profile['demo'], key=lambda e:e['call_taken_date_min'])
 
 
 def fetch_sources(entries):
@@ -190,7 +190,7 @@ def main(fetch=False):
             assert sum(n['counts'][i] for n in dataset['neighborhoods'])+qa['unmatchedByDay'][i]==total
         events.append(dataset)
         exports.extend({**row,'eventId':event['id']} for row in rows)
-        hashes[str(path.relative_to(ROOT))] = hashlib.sha256(path.read_bytes()).hexdigest()
+        hashes[path.relative_to(ROOT).as_posix()] = hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
         print(event['id'], 'total',event['total'],'matched',qa['matched'],'unmatched',qa['unmatched'],flush=True)
     assert len(events)==10 and sum(d['event']['total'] for d in events)==6118
     assert [sum(d['event']['dayTotals'][i] for d in events) for i in range(3)]==[1287,2583,2248]
@@ -221,7 +221,7 @@ def main(fetch=False):
     # Public exports are aggregate only; redacted source points remain in local raw snapshots.
     for name in ('neighborhoods.geojson','water.geojson',f'{STATION}.dly','ghcn-daily-readme.txt'):
         path=RAW/name
-        hashes[str(path.relative_to(ROOT))]=hashlib.sha256(path.read_bytes()).hexdigest()
+        hashes[path.relative_to(ROOT).as_posix()]=hashlib.sha256(path.read_bytes().replace(b'\r\n',b'\n')).hexdigest()
     provenance={'method':'Shapely covers on shared unsimplified polygons; multiple matches, outside boundaries and missing coordinates remain unmatched.',
                 'recordsContainAddresses':False,'sourceHashes':hashes,'shapelyVersion':__import__('shapely').__version__,
                 'selectionNote':SELECTION_NOTE,'sources':all_sources,'acquisition':json.loads((RAW/'events/acquisition.json').read_text()),
@@ -230,6 +230,11 @@ def main(fetch=False):
 
 
 if __name__ == '__main__':
+    import os, sys, subprocess
+    if os.environ.get('DATA_PIPELINE_INTERNAL') != '1':
+        if len(sys.argv)>1:raise SystemExit('Use the root offline pipeline; source acquisition requires separate snapshot review.')
+        raise SystemExit(subprocess.call([sys.executable,str(ROOT.parent/'scripts/data_pipeline.py'),'build']))
+
     parser=argparse.ArgumentParser()
     parser.add_argument('--fetch',action='store_true')
     main(parser.parse_args().fetch)

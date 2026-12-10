@@ -48,7 +48,7 @@ def analyze(story,geography,summary):
 def main():
  def read(p):return json.loads((ROOT/p).read_text(encoding='utf-8'))
  story=read('static/data/story.json');geo=read('static/data/neighborhoods.geojson');summary=read('static/data/summary.json');result=analyze(story,geo,summary)
- result['inputHashes']={p:hashlib.sha256((ROOT/p).read_bytes()).hexdigest() for p in ['static/data/neighborhoods.geojson','static/data/summary.json']}
+ result['inputHashes']={p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in ['static/data/neighborhoods.geojson','static/data/summary.json']}
  # Hash exactly the numeric/ACS inputs, independent of generated report fields.
  result['measurementHash']=hashlib.sha256(json.dumps(story['neighborhoods'],sort_keys=True,separators=(',',':')).encode()).hexdigest()
  story['robustness']=result;(ROOT/'static/data/story.json').write_text(json.dumps(story,ensure_ascii=False,allow_nan=False,separators=(',',':')),encoding='utf-8')

@@ -1,9 +1,10 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import { base } from '$app/paths';
   import DataStatus from '$lib/DataStatus.svelte';
   import { loadDataset, dataErrorMessage } from '$lib/dataLoader.mjs';
   import SampleGuide from '$lib/SampleGuide.svelte';
+  import HistoricalExplorer from '$lib/HistoricalExplorer.svelte';
   import AnalysisChecks from '$lib/AnalysisChecks.svelte';
   import SourcesCredits from '$lib/SourcesCredits.svelte';
   import CameraDayControl from '$lib/CameraDayControl.svelte';
@@ -37,6 +38,11 @@
   let neighborhoodContext: NeighborhoodContextData | null = null;
   let contextMeasure: ContextMeasure = 'street';
   let story: any = null;
+  let history:any=null;
+  let historicalEvent='';
+  let historicalPanel:any=null;
+  async function openHistorical(id:string){historicalPanel?.pause();historicalEvent=id;await tick();document.getElementById('history-explorer')?.scrollIntoView({block:'start',behavior:'instant'});}
+
   let loading = true;
   let request: AbortController | null = null;
   let generation = 0;
@@ -55,12 +61,13 @@
     const attempt = ++generation;
     request?.abort(); request = new AbortController();
     loading = true; loadError = '';
-    summary = null; geography = null; story = null; neighborhoodContext = null;
+    summary = null; geography = null; story = null; neighborhoodContext = null; history=null;
     try {
       const result = await loadDataset(base, {signal: request.signal});
       if (attempt !== generation) return;
       summary = result.data['summary.json']; geography = result.data['neighborhoods.geojson'];
       story = result.data['story.json']; neighborhoodContext = result.data['neighborhood-context.json'];
+      history=result.data['history.json'];historicalEvent=history.events[0].id;
       resetFilters();
     } catch (error) { if (attempt === generation) loadError = dataErrorMessage(error); }
     finally { if (attempt === generation) loading = false; }
@@ -127,6 +134,7 @@
       <a href="#story">Story</a>
       <a href="#sources-credits">Sources &amp; Credits</a>
       <a href={`${base}/fp2/`}>FP2 · Neighborhoods</a>
+      <a href="#history-explorer">Historical maps</a>
       <a href="#focus-dashboard">Dashboard</a>
       <a href="#findings-explorer">Findings</a>
       <a href="#constellation" onclick={showFullStory}>Brush &amp; link</a>
@@ -165,7 +173,7 @@
 
     <div id="story" class="anchor-target">
     {#if story && geography}
-      <ScrollStory {story} {geography} selected={selectedNeighborhood === 'all' ? null : selectedNeighborhood} onselect={selectFromStory} />
+      <ScrollStory {story} {geography} onevent={openHistorical} selected={selectedNeighborhood === 'all' ? null : selectedNeighborhood} onselect={selectFromStory} />
 
     {:else}
       <p class="focus-evidence-note" role="status">Loading the story…</p>
@@ -173,6 +181,9 @@
     </div>
 
 
+    <div id="history-explorer" class="anchor-target">
+      {#if history && geography}<HistoricalExplorer {history} {geography} bind:this={historicalPanel} bind:eventId={historicalEvent} selected={selectedNeighborhood==='all'?'':selectedNeighborhood} onselect={name=>selectFromStory(name||'all')} />{/if}
+    </div>
     <section class="focus-dashboard" id="focus-dashboard" aria-labelledby="focus-title">
       <div class="focus-heading">
         <div><p class="eyebrow">SCENE 5 · EXPLORE / BRUSH · LINK · INSPECT</p>
@@ -258,7 +269,7 @@
 
     <div id="findings-explorer" class="anchor-target">
     {#if story && geography}
-      <FindingsExplorer {story} {geography} selected={selectedNeighborhood === 'all' ? null : selectedNeighborhood} onselect={selectFromStory} />
+      <FindingsExplorer {story} {geography} onevent={openHistorical} selected={selectedNeighborhood === 'all' ? null : selectedNeighborhood} onselect={selectFromStory} />
     {/if}
     </div>
 

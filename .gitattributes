@@ -1,2 +1,8 @@
 datasetsForFP2/** -text
 deliverables/FP2/** -text
+# Runtime fingerprints must see the same JSON bytes on Windows and Linux.
+/static/data/*.json text eol=lf
+/static/data/*.geojson text eol=lf
+/demo/public/data/*.json text eol=lf
+/demo/public/data/*.geojson text eol=lf
+/config/*.json text eol=lf

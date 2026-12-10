@@ -1,4 +1,5 @@
-export const MAIN_FILES = ['summary.json','neighborhoods.geojson','story.json','neighborhood-context.json'];
+import {validateHistory} from './historyContract.mjs';
+export const MAIN_FILES = ['summary.json','neighborhoods.geojson','story.json','neighborhood-context.json','history.json'];
 export const FP2_FILES = ['summary.json','neighborhoods.geojson','fp2-context.json'];
 export const DATA_FILES = [...MAIN_FILES,'fp2-context.json','fp2-geography.json'];
 export class DataLoadError extends Error {
@@ -20,6 +21,7 @@ function days(row,f,asArray=false){count(row.total,f);const values=asArray?list(
 function geometry(g,f){obj(g,f);check(['Polygon','MultiPolygon'].includes(g.type),f,'Unsupported geometry.');const polys=g.type==='Polygon'?[g.coordinates]:g.coordinates;list(polys,f).forEach(poly=>list(poly,f).forEach(ring=>{check(Array.isArray(ring)&&ring.length>=4,f,'Invalid polygon ring.');ring.forEach(p=>{check(Array.isArray(p)&&p.length>=2,f,'Invalid coordinate.');num(p[0],f,-180,180);num(p[1],f,-90,90);});check(ring[0][0]===ring.at(-1)[0]&&ring[0][1]===ring.at(-1)[1],f,'Unclosed polygon ring.');}));}
 export function validateFile(file,d){
  obj(d,file);
+ if(file==='history.json'){try{return validateHistory(d);}catch(e){fail(file,e.message);}}
  if(['story.json','neighborhood-context.json','fp2-context.json'].includes(file))check(d.schemaVersion===1,file,'Unsupported schema version.');
  if(file==='summary.json'){
   check(d.status==='recomputed-official-arcgis',file,'Unverified summary.');text(d.generated_at_utc,file);check(Number.isFinite(Date.parse(d.generated_at_utc)),file,'Invalid snapshot date.');days(d,file,true);count(d.unassigned_neighborhood_count,file);
@@ -60,6 +62,7 @@ export function validateFile(file,d){
 export function validateBundle(data){
  for(const [file,d] of Object.entries(data))validateFile(file,d);
  const g=data['neighborhoods.geojson'],s=data['summary.json'],story=data['story.json'],context=data['neighborhood-context.json'];
+ if(data['history.json']){try{validateHistory(data['history.json'],story,g);}catch(e){fail('history.json',e.message);}}
  if(!g)return;
  const names=new Set(g.features.map(r=>r.properties.name));
  if(s){same(names,new Set(s.neighborhoods.map(r=>r.name)),'summary.json');const events=new Set(s.events.map(r=>r.id));g.features.forEach(({properties:p})=>{same(events,new Set(Object.keys(p.byEvent)),'neighborhoods.geojson');const r=s.neighborhoods.find(r=>r.name===p.name);close(p.total,r.total,'summary.json');for(const day of [1,2,3])close(p.days[day],r.days.find(r=>r.day===day).count,'summary.json');close(r.event_count,Object.values(p.byEvent).filter(e=>e.total>0).length,'summary.json');});for(const e of s.events){const mapped=g.features.reduce((n,r)=>n+r.properties.byEvent[e.id].total,0);check(mapped<=e.total,'summary.json','Mapped event count exceeds city total.');for(const day of e.days)check(g.features.reduce((n,r)=>n+r.properties.byEvent[e.id].days[day.day],0)<=day.count,'summary.json','Mapped day count exceeds city total.');}}

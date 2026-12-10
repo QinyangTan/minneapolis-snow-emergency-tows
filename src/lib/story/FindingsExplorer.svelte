@@ -4,8 +4,8 @@
   import StoryGraphic from './StoryGraphic.svelte';
   import { X_ATTRIBUTES, measurementNarrative } from './storyModel.mjs';
 
-  type Props = { story: any; geography: any; selected?: string | null; onselect?: (name: string) => void };
-  let { story, geography, selected = null, onselect = () => {} }: Props = $props();
+  type Props = { story: any; geography: any; selected?: string | null; onevent?: (id:string)=>void; onselect?: (name: string) => void };
+  let { story, geography, selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
 
   const views = [
     { id: 'hours', label: 'By hour', finding: 'Finding 1 · When',
@@ -89,7 +89,7 @@
   <ScopeNote {story} view={current} />
   <div class="explorer-layout">
     <div class="explorer-chart">
-      <StoryGraphic {story} {geography} view={current} {replayToken} {xKey} {colorBy} {selected} {onselect} />
+      <StoryGraphic {story} {geography} {onevent} view={current} {replayToken} {xKey} {colorBy} {selected} {onselect} />
     </div>
     <aside class="explorer-notes">
       <p class="finding-tag">{info.finding}</p>

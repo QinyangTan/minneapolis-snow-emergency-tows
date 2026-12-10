@@ -1,0 +1,658 @@
+{
+  "schemaVersion": 1,
+  "snapshotDate": "2026-10-07T21:44:46.760818+00:00",
+  "minimumMappedFraction": 0.8,
+  "boundaryFile": "datasetsForFP2/raw/city/Minneapolis_Neighborhoods__0.json",
+  "events": [
+    {
+      "id": "Grant_Tows_2015",
+      "name": "Grant",
+      "start": "2015-12-29",
+      "winter": "2015/16",
+      "day1": 608,
+      "day2": 642,
+      "day3": 486,
+      "tows": 1736,
+      "snowMm": 139,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Grant_Tows_2015__0.json"
+    },
+    {
+      "id": "Polk_Tows_2016",
+      "name": "Polk",
+      "start": "2016-02-02",
+      "winter": "2015/16",
+      "day1": 400,
+      "day2": 587,
+      "day3": 493,
+      "tows": 1480,
+      "snowMm": 224,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Polk_Tows_2016__0.json"
+    },
+    {
+      "id": "Dana_Tows_2016_b",
+      "name": "Dana",
+      "start": "2016-12-11",
+      "winter": "2016/17",
+      "day1": 113,
+      "day2": 771,
+      "day3": 470,
+      "tows": 1354,
+      "snowMm": 181,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Dana_Tows_2016_b__0.json"
+    },
+    {
+      "id": "Ferry_Tows_2016",
+      "name": "Ferry",
+      "start": "2016-12-17",
+      "winter": "2016/17",
+      "day1": 125,
+      "day2": 769,
+      "day3": 434,
+      "tows": 1328,
+      "snowMm": 160,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Ferry_Tows_2016__0.json"
+    },
+    {
+      "id": "Jane_Tows_2017",
+      "name": "Jane",
+      "start": "2017-01-11",
+      "winter": "2016/17",
+      "day1": 90,
+      "day2": 804,
+      "day3": 536,
+      "tows": 1430,
+      "snowMm": 127,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Jane_Tows_2017__0.json"
+    },
+    {
+      "id": "Olive_Tows_2018",
+      "name": "Olive",
+      "start": "2018-01-15",
+      "winter": "2017/18",
+      "day1": 331,
+      "day2": 418,
+      "day3": 412,
+      "tows": 1161,
+      "snowMm": 84,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Olive_Tows_2018__0.json"
+    },
+    {
+      "id": "PembinaTows2018",
+      "name": "Pembina",
+      "start": "2018-01-22",
+      "winter": "2017/18",
+      "day1": 224,
+      "day2": 424,
+      "day3": 314,
+      "tows": 962,
+      "snowMm": 315,
+      "sourceFile": "datasetsForFP2/raw/city/SnowEmergencyPembinaTows2018__0.json"
+    },
+    {
+      "id": "Xerxes_Tows_2018",
+      "name": "Xerxes",
+      "start": "2018-02-23",
+      "winter": "2017/18",
+      "day1": 342,
+      "day2": 573,
+      "day3": 300,
+      "tows": 1215,
+      "snowMm": 142,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Xerxes_Tows_2018__0.json"
+    },
+    {
+      "id": "Yardville_Tows_2018",
+      "name": "Yardville",
+      "start": "2018-02-25",
+      "winter": "2017/18",
+      "day1": 239,
+      "day2": 411,
+      "day3": 78,
+      "tows": 728,
+      "snowMm": 210,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Yardville_Tows_2018__0.json"
+    },
+    {
+      "id": "Howe_Tows_2018",
+      "name": "Howe",
+      "start": "2018-04-15",
+      "winter": "2017/18",
+      "day1": 245,
+      "day2": 320,
+      "day3": 279,
+      "tows": 844,
+      "snowMm": 399,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Howe_Tows_2018__0.json"
+    },
+    {
+      "id": "Upton_Tows_2019",
+      "name": "Upton",
+      "start": "2019-02-07",
+      "winter": "2018/19",
+      "day1": 205,
+      "day2": 305,
+      "day3": 295,
+      "tows": 805,
+      "snowMm": 264,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Upton_Tows_2019__0.json"
+    },
+    {
+      "id": "Westminster_Tows_2019",
+      "name": "Westminster",
+      "start": "2019-02-12",
+      "winter": "2018/19",
+      "day1": 305,
+      "day2": 393,
+      "day3": 282,
+      "tows": 980,
+      "snowMm": 293,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Westminster_Tows_2019__0.json"
+    },
+    {
+      "id": "Yale_Tows_2019",
+      "name": "Yale",
+      "start": "2019-02-20",
+      "winter": "2018/19",
+      "day1": 250,
+      "day2": 341,
+      "day3": 303,
+      "tows": 894,
+      "snowMm": 231,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Yale_Tows_2019__0.json"
+    },
+    {
+      "id": "Armatage_Tows_2019",
+      "name": "Armatage",
+      "start": "2019-02-24",
+      "winter": "2018/19",
+      "day1": 253,
+      "day2": 362,
+      "day3": 333,
+      "tows": 948,
+      "snowMm": 114,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Armatage_Tows_2019__0.json"
+    },
+    {
+      "id": "Diamond_Lake_Tows_2019",
+      "name": "Diamond Lake",
+      "start": "2019-03-10",
+      "winter": "2018/19",
+      "day1": 326,
+      "day2": 267,
+      "day3": 389,
+      "tows": 982,
+      "snowMm": 120,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Diamond_Lake_Tows_2019__0.json"
+    },
+    {
+      "id": "Fremont_Tows_2019",
+      "name": "Fremont",
+      "start": "2019-11-27",
+      "winter": "2019/20",
+      "day1": 372,
+      "day2": 462,
+      "day3": 401,
+      "tows": 1235,
+      "snowMm": 234,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Fremont_Tows_2019__0.json"
+    },
+    {
+      "id": "Kasota_Tows_2019_2020",
+      "name": "Kasota",
+      "start": "2019-12-30",
+      "winter": "2019/20",
+      "day1": 249,
+      "day2": 454,
+      "day3": 543,
+      "tows": 1246,
+      "snowMm": 127,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Kasota_Tows_2019_2020__0.json"
+    },
+    {
+      "id": "Newton_Tows_2020",
+      "name": "Newton",
+      "start": "2020-01-18",
+      "winter": "2019/20",
+      "day1": 226,
+      "day2": 526,
+      "day3": 388,
+      "tows": 1140,
+      "snowMm": 124,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Newton_Tows_2020__0.json"
+    },
+    {
+      "id": "Spruce_Tows_2020",
+      "name": "Spruce",
+      "start": "2020-02-09",
+      "winter": "2019/20",
+      "day1": 296,
+      "day2": 485,
+      "day3": 472,
+      "tows": 1253,
+      "snowMm": 135,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Spruce_Tows_2020__0.json"
+    },
+    {
+      "id": "Dover_Tows_2022",
+      "name": "Dover",
+      "start": "2022-11-29",
+      "winter": "2022/23",
+      "day1": 221,
+      "day2": 191,
+      "day3": 219,
+      "tows": 631,
+      "snowMm": 213,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Dover_Tows_2022__0.json"
+    },
+    {
+      "id": "Jane_Tows_2022",
+      "name": "Jane",
+      "start": "2022-12-15",
+      "winter": "2022/23",
+      "day1": 165,
+      "day2": 177,
+      "day3": 242,
+      "tows": 584,
+      "snowMm": 134,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Jane_Tows_2022__0.json"
+    },
+    {
+      "id": "Lourdes_Tows_2022",
+      "name": "Lourdes",
+      "start": "2022-12-21",
+      "winter": "2022/23",
+      "day1": 127,
+      "day2": 181,
+      "day3": 127,
+      "tows": 435,
+      "snowMm": 224,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Lourdes_Tows_2022__0.json"
+    },
+    {
+      "id": "Northrop_Tows_2023",
+      "name": "Northrop",
+      "start": "2023-01-04",
+      "winter": "2022/23",
+      "day1": 166,
+      "day2": 155,
+      "day3": 144,
+      "tows": 465,
+      "snowMm": 379,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Northrop_Tows_2023__0.json"
+    },
+    {
+      "id": "Victory1_Tows_2023",
+      "name": "Victory 1",
+      "start": "2023-02-22",
+      "winter": "2022/23",
+      "day1": 192,
+      "day2": 135,
+      "day3": 179,
+      "tows": 506,
+      "snowMm": 219,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Victory1_Tows_2023__0.json"
+    },
+    {
+      "id": "Howard_Tows_2024",
+      "name": "Howard",
+      "start": "2024-12-19",
+      "winter": "2024/25",
+      "day1": 73,
+      "day2": 329,
+      "day3": 263,
+      "tows": 665,
+      "snowMm": 145,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Howard_Tows_2024__0.json"
+    },
+    {
+      "id": "Omega_Tows",
+      "name": "Omega",
+      "start": "2025-02-08",
+      "winter": "2024/25",
+      "day1": 32,
+      "day2": 361,
+      "day3": 302,
+      "tows": 695,
+      "snowMm": 84,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Omega_Tows__0.json"
+    },
+    {
+      "id": "Bridge_Tows_2025",
+      "name": "Bridge",
+      "start": "2025-11-30",
+      "winter": "2025/26",
+      "day1": 86,
+      "day2": 418,
+      "day3": 348,
+      "tows": 852,
+      "snowMm": 119,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Bridge_Tows_2025__0.json"
+    },
+    {
+      "id": "Glenwood_Tows_2025",
+      "name": "Glenwood",
+      "start": "2025-12-10",
+      "winter": "2025/26",
+      "day1": 67,
+      "day2": 448,
+      "day3": 204,
+      "tows": 719,
+      "snowMm": 136,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Glenwood_Tows_2025__0.json"
+    },
+    {
+      "id": "Jefferson_Tows_2025",
+      "name": "Jefferson",
+      "start": "2025-12-28",
+      "winter": "2025/26",
+      "day1": 158,
+      "day2": 188,
+      "day3": 220,
+      "tows": 566,
+      "snowMm": 147,
+      "sourceFile": "datasetsForFP2/raw/city/Snow_Emergency_Jefferson_Tows_2025__1.json"
+    }
+  ],
+  "main": [
+    {
+      "id": "Dover",
+      "historyId": "Dover_Tows_2022",
+      "season": "2022/23"
+    },
+    {
+      "id": "Jane",
+      "historyId": "Jane_Tows_2022",
+      "season": "2022/23"
+    },
+    {
+      "id": "Lourdes",
+      "historyId": "Lourdes_Tows_2022",
+      "season": "2022/23"
+    },
+    {
+      "id": "Northrop",
+      "historyId": "Northrop_Tows_2023",
+      "season": "2022/23"
+    },
+    {
+      "id": "Victory 1",
+      "historyId": "Victory1_Tows_2023",
+      "season": "2022/23"
+    },
+    {
+      "id": "Howard",
+      "historyId": "Howard_Tows_2024",
+      "season": "2024/25"
+    },
+    {
+      "id": "Bridge",
+      "historyId": "Bridge_Tows_2025",
+      "season": "2025/26"
+    },
+    {
+      "id": "Glenwood",
+      "historyId": "Glenwood_Tows_2025",
+      "season": "2025/26"
+    },
+    {
+      "id": "Jefferson",
+      "historyId": "Jefferson_Tows_2025",
+      "season": "2025/26"
+    }
+  ],
+  "extension": {
+    "inherits": "main"
+  },
+  "demo": [
+    {
+      "id": "dover-2022",
+      "historyId": "Dover_Tows_2022",
+      "service": "Snow_Emergency_Dover_Tows_2022",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Dover_Tows_2022/FeatureServer/0",
+      "call_taken_date_min": "2022-11-29",
+      "call_taken_date_max": "2022-12-01",
+      "count": 631,
+      "day_counts": {
+        "1": 221,
+        "2": 191,
+        "3": 219
+      },
+      "fields": [
+        "OBJECTID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "jane-2022",
+      "historyId": "Jane_Tows_2022",
+      "service": "Snow_Emergency_Jane_Tows_2022",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Jane_Tows_2022/FeatureServer/0",
+      "call_taken_date_min": "2022-12-15",
+      "call_taken_date_max": "2022-12-17",
+      "count": 584,
+      "day_counts": {
+        "1": 165,
+        "2": 177,
+        "3": 242
+      },
+      "fields": [
+        "OBJECTID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "lourdes-2022",
+      "historyId": "Lourdes_Tows_2022",
+      "service": "Snow_Emergency_Lourdes_Tows_2022",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Lourdes_Tows_2022/FeatureServer/0",
+      "call_taken_date_min": "2022-12-21",
+      "call_taken_date_max": "2022-12-23",
+      "count": 435,
+      "day_counts": {
+        "1": 127,
+        "2": 181,
+        "3": 127
+      },
+      "fields": [
+        "OBJECTID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "northrop-2023",
+      "historyId": "Northrop_Tows_2023",
+      "service": "Snow_Emergency_Northrop_Tows_2023",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Northrop_Tows_2023/FeatureServer/0",
+      "call_taken_date_min": "2023-01-04",
+      "call_taken_date_max": "2023-01-06",
+      "count": 465,
+      "day_counts": {
+        "1": 166,
+        "2": 155,
+        "3": 144
+      },
+      "fields": [
+        "OBJECTID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "victory1-2023",
+      "historyId": "Victory1_Tows_2023",
+      "service": "Snow_Emergency_Victory1_Tows_2023",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Victory1_Tows_2023/FeatureServer/0",
+      "call_taken_date_min": "2023-02-22",
+      "call_taken_date_max": "2023-02-24",
+      "count": 506,
+      "day_counts": {
+        "1": 192,
+        "2": 135,
+        "3": 179
+      },
+      "fields": [
+        "OBJECTID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "howard-2024",
+      "historyId": "Howard_Tows_2024",
+      "service": "Snow_Emergency_Howard_Tows_2024",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Howard_Tows_2024/FeatureServer/0",
+      "call_taken_date_min": "2024-12-19",
+      "call_taken_date_max": "2024-12-21",
+      "count": 665,
+      "day_counts": {
+        "1": 73,
+        "2": 329,
+        "3": 263
+      },
+      "fields": [
+        "OBJECTID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "omega-2025",
+      "historyId": "Omega_Tows",
+      "service": "Snow_Emergency_Omega_Tows",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Omega_Tows/FeatureServer/0",
+      "call_taken_date_min": "2025-02-08",
+      "call_taken_date_max": "2025-02-10",
+      "count": 695,
+      "day_counts": {
+        "1": 32,
+        "2": 361,
+        "3": 302
+      },
+      "fields": [
+        "FID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighorhoo",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "bridge-2025",
+      "historyId": "Bridge_Tows_2025",
+      "service": "Snow_Emergency_Bridge_Tows_2025",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Bridge_Tows_2025/FeatureServer/0",
+      "call_taken_date_min": "2025-11-30",
+      "call_taken_date_max": "2025-12-02",
+      "count": 852,
+      "day_counts": {
+        "1": 86,
+        "2": 418,
+        "3": 348
+      },
+      "fields": [
+        "FID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    },
+    {
+      "id": "glenwood-2025",
+      "historyId": "Glenwood_Tows_2025",
+      "service": "Snow_Emergency_Glenwood_Tows_2025",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Glenwood_Tows_2025/FeatureServer/0",
+      "call_taken_date_min": "2025-12-10",
+      "call_taken_date_max": "2025-12-12",
+      "count": 719,
+      "day_counts": {
+        "1": 67,
+        "2": 448,
+        "3": 204
+      },
+      "fields": [
+        "FID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Call_Taken"
+      ]
+    },
+    {
+      "id": "jefferson-2025",
+      "historyId": "Jefferson_Tows_2025",
+      "service": "Snow_Emergency_Jefferson_Tows_2025",
+      "url": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Snow_Emergency_Jefferson_Tows_2025/FeatureServer/1",
+      "call_taken_date_min": "2025-12-28",
+      "call_taken_date_max": "2025-12-30",
+      "count": 566,
+      "day_counts": {
+        "1": 158,
+        "2": 188,
+        "3": 220
+      },
+      "fields": [
+        "FID",
+        "Day",
+        "Latitude",
+        "Longitude",
+        "Neighborho",
+        "Call_Taken",
+        "Snow_Emerg",
+        "Snow_Eme_1"
+      ]
+    }
+  ],
+  "mainSources": {
+    "neighborhoods": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Minneapolis_Neighborhoods/FeatureServer/0",
+    "Dover": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Dover_Tows_2022/FeatureServer/0",
+    "Jane": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Jane_Tows_2022/FeatureServer/0",
+    "Lourdes": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Lourdes_Tows_2022/FeatureServer/0",
+    "Northrop": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Northrop_Tows_2023/FeatureServer/0",
+    "Victory 1": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Victory1_Tows_2023/FeatureServer/0",
+    "Howard": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Howard_Tows_2024/FeatureServer/0",
+    "Bridge": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Bridge_Tows_2025/FeatureServer/0",
+    "Glenwood": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Glenwood_Tows_2025/FeatureServer/0",
+    "Jefferson": "https://services.arcgis.com/afSMGVsC7QlRK1kZ/ArcGIS/rest/services/Snow_Emergency_Jefferson_Tows_2025/FeatureServer/1"
+  },
+  "notes": "Frozen nine-event main/extension and ten-event 3D profiles are deliberately preserved. Historical exploration audits all 29 timeline events; minimum 80% spatial coverage is an explicit usability threshold, not an accuracy guarantee."
+}

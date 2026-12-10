@@ -4,6 +4,14 @@ Only public neighborhood aggregates are exported; raw addresses and tow points
 remain in memory. Integrity errors stop publication instead of dropping records.
 """
 from __future__ import annotations
+# Public CLI uses the locked offline pipeline; legacy internals remain for archived analyses/tests.
+import os as _os, sys as _sys, subprocess as _subprocess
+from pathlib import Path as _Path
+if __name__ == '__main__' and _os.environ.get('DATA_PIPELINE_INTERNAL') != '1':
+    if len(_sys.argv)>1:
+        raise SystemExit('Use python scripts/data_pipeline.py build/check; acquisition is a separate reviewed snapshot update.')
+    raise SystemExit(_subprocess.call([_sys.executable,str(_Path(__file__).with_name('data_pipeline.py')),'build']))
+
 
 from collections import Counter
 from datetime import datetime, timezone

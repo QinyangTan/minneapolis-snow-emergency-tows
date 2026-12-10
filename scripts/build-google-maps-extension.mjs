@@ -4,6 +4,7 @@
  * The only generated folder is build/google-maps-extension (gitignored).
  * All City data and UI are bundled locally; no Google API key or CDN required.
  */
+import './check-data-release.mjs';
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +50,7 @@ const importPattern=/^import\s*\{[\s\S]*?\}\s*from\s*['"]\.\/geo\.mjs['"];\s*imp
 if(!importPattern.test(content))throw new Error('Content script module imports changed');
 const bundled='(()=>{\n"use strict";\n'+geoSource+'\n'+storySource+'\n'+deltaSource+'\n'+content.replace(importPattern,'')+'\n})();\n';
 if(/\b(?:import|export)\s*(?:\{|\*|from|const|function)/.test(bundled))throw new Error('Unexpected unbundled module reference');
+if (!out.startsWith(root + '\\') && !out.startsWith(root + '/')) throw Error('Unsafe extension output path');
 rmSync(out,{recursive:true,force:true});
 mkdirSync(join(out,'data'),{recursive:true});
 writeFileSync(join(out,'content.js'),bundled);

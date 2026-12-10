@@ -44,14 +44,18 @@ def interior_anchor(geometry):
     return [p.x,p.y]
 
 def join_records(rows, features):
+    import sys
+    sys.path.insert(0, str(ROOT.parent / 'scripts'))
+    from spatial_join import SpatialIndex
     polygons=[(f['properties']['id'],shape(f['geometry'])) for f in features]
+    index=SpatialIndex(dict(polygons))
     counts={id:[0,0,0] for id,_ in polygons}
     qa={'matched':0,'unmatched':0,'unmatchedByDay':[0,0,0],'ambiguousBoundary':0,'unmatchedRecords':[]}
     for row in rows:
         day=row['day']
         if day not in (1,2,3): raise ValueError(f'Invalid source Day: {day}')
-        p=Point(row['lon'],row['lat'])
-        ids=[id for id,poly in polygons if poly.covers(p)]
+        assigned,reason=index.assign(row['lon'],row['lat'])
+        ids=[assigned] if assigned is not None else ([None,None] if reason=='boundary ambiguity' else [])
         row['neighborhoodId']=ids[0] if len(ids)==1 else None
         if len(ids)==1:
             counts[ids[0]][day-1]+=1;qa['matched']+=1
@@ -130,11 +134,16 @@ def main(fetch=False):
     provenance={'method':'Shapely covers against unsimplified official polygons. Multiple matches remain unmatched.',
                 'geometrySimplificationDegrees':.000045,'recordsContainAddresses':False,
                 'shapelyVersion':__import__('shapely').__version__,
-                'sourceHashes':{key:hashlib.sha256((rawdir/f'{key}.geojson').read_bytes()).hexdigest() for key in SOURCES},
+                'sourceHashes':{key:hashlib.sha256((rawdir/f'{key}.geojson').read_bytes().replace(b'\r\n',b'\n')).hexdigest() for key in SOURCES},
                 'quality':qa,'sources':SOURCES}
     (out/'provenance.json').write_text(json.dumps(provenance,indent=2))
     print(json.dumps({'dayTotals':totals,'neighborhoods':len(features),'waterFeatures':len(waters),'quality':qa},indent=2))
 
 if __name__=='__main__':
+    import os, sys, subprocess
+    if os.environ.get('DATA_PIPELINE_INTERNAL') != '1':
+        if len(sys.argv)>1:raise SystemExit('Use the root offline pipeline; source acquisition requires separate snapshot review.')
+        raise SystemExit(subprocess.call([sys.executable,str(ROOT.parent/'scripts/data_pipeline.py'),'build']))
+
     parser=argparse.ArgumentParser();parser.add_argument('--fetch',action='store_true')
     main(parser.parse_args().fetch)

@@ -5,6 +5,8 @@
  */
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 import path from 'node:path';
+import {createHash} from 'node:crypto';
+import {DATA_FILES,validateBundle} from '../src/lib/dataContract.mjs';
 
 const base=process.env.PAGES_BASE_PATH||'/minneapolis-snow-emergency-tows-demo';
 const root=path.resolve('build');
@@ -18,11 +20,15 @@ if (/(?:["'(])\/_app\//.test(html)) throw Error('Root-absolute _app links will b
 // The stronger test below is a real Chromium fetch under the declared base,
 // rather than falsely requiring all SvelteKit assets to be absolute URLs.
 
-for(const relative of ['data/summary.json','data/neighborhoods.geojson','data/quality.json']) {
+for(const relative of [...DATA_FILES.map(f=>'data/'+f),'data/quality.json','data/dataset-manifest.json']) {
   const file=path.join(root,relative);
   if(!existsSync(file))throw Error('Public artifact missing required processed data '+relative);
   JSON.parse(readFileSync(file,'utf8'));
 }
+const manifest=JSON.parse(readFileSync(path.join(root,'data/dataset-manifest.json'),'utf8'));
+const bundle={};
+for(const file of DATA_FILES){const bytes=readFileSync(path.join(root,'data',file));if(createHash('sha256').update(bytes).digest('hex')!==manifest.files[file]?.sha256)throw Error('Built data fingerprint mismatch: '+file);bundle[file]=JSON.parse(bytes.toString('utf8'));}
+validateBundle(bundle);
 const items=[];
 function visit(dir) {
   for(const entry of readdirSync(dir,{withFileTypes:true})) {

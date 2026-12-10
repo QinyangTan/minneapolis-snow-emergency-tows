@@ -1,22 +1,26 @@
 {
   "schemaVersion": 1,
-  "release": "7f68031c24802bddf0f9040ec56e8d5733bfa4ee844be90bf2f8adeedb8fc37f",
+  "release": "d251587ad61e3e51a0580b287822a4ed8827f2080d9ba3ba1814191bb26f2305",
   "files": {
     "summary.json": {
-      "sha256": "4b8b53ea92206ea6d69bb292637791d9cec35aaeb9106e27a3a17c0e8502e978",
-      "bytes": 13107
+      "sha256": "bb2336dcd00853648b08b3b035a8c5974a7e8b221d657e3abb4f6bc5a84ed0ae",
+      "bytes": 13106
     },
     "neighborhoods.geojson": {
-      "sha256": "a5bfa1f9786cc84395f76f1729e9c3c72479669b4eb2ac690ff2b94c3a548aa7",
-      "bytes": 771994
+      "sha256": "c89d219d6d3ed0f503bc3ce37a17fd28cdb1465693e81209fa1fcbcea485e85a",
+      "bytes": 771993
     },
     "story.json": {
-      "sha256": "baa189cc6f73f322a845a631a328e4e03909475969d4dc08bc18125289897320",
+      "sha256": "9d96b926922f8f54bc2f8d329d60be2887f0317f8f2963f8696c54575354513c",
       "bytes": 150236
     },
     "neighborhood-context.json": {
       "sha256": "5e068218627fa0fe76201acaca5bdfa3700640e53a16aad4b94a79aa246b3e7e",
       "bytes": 48122
+    },
+    "history.json": {
+      "sha256": "7ebc87ece0c271dad2af6f0e1cd66acc4664645cb453f5cc3a9fbef9739f904a",
+      "bytes": 108349
     },
     "fp2-context.json": {
       "sha256": "16c53672a8b62dd7069966ec12259515568c8d5cbee01d2f5d9a4b9058428308",

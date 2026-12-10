@@ -1483,8 +1483,8 @@
   ],
   "uncertaintyNote": "Possible classifications allow each available ACS trait to range independently over estimate ± published MOE, clipped to 0–100%. This is a sensitivity envelope, not a joint confidence region or probability. Missing MOE is unavailable, never zero. Different indicator vintages remain unchanged.",
   "inputHashes": {
-    "static/data/neighborhoods.geojson": "a5bfa1f9786cc84395f76f1729e9c3c72479669b4eb2ac690ff2b94c3a548aa7",
-    "static/data/summary.json": "4b8b53ea92206ea6d69bb292637791d9cec35aaeb9106e27a3a17c0e8502e978"
+    "static/data/neighborhoods.geojson": "c89d219d6d3ed0f503bc3ce37a17fd28cdb1465693e81209fa1fcbcea485e85a",
+    "static/data/summary.json": "bb2336dcd00853648b08b3b035a8c5974a7e8b221d657e3abb4f6bc5a84ed0ae"
   },
   "measurementHash": "8f09d919152448609d6d91369ecb67cff1561ff26042ac5982ea61f720121049"
 }

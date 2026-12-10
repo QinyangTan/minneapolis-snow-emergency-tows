@@ -18,8 +18,9 @@
     colorBy?: 'type' | 'gap';
     selected?: string | null;
     onselect?: (name: string) => void;
+    onevent?: (id:string)=>void;
   };
-  let { story, geography, view: requestedView, replayToken = 0, xKey = 'noVehicle', colorBy = 'type', selected = null, onselect = () => {} }: Props = $props();
+  let { story, geography, view: requestedView, replayToken = 0, xKey = 'noVehicle', colorBy = 'type', selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
 
   let compact = $state(false);
   let replaying = $state(false);
@@ -180,7 +181,7 @@
       {#each stormGeo.columns as c, i (c.id)}
         <g class="column" class:grown={isStorms} style={`transition-delay:${isStorms ? i * 18 : 0}ms`}
           role="button" tabindex={isStorms ? 0 : -1} aria-label={stormReadout(c)}
-          onmouseenter={() => hover = stormReadout(c)} onfocus={() => hover = stormReadout(c)}>
+          onmouseenter={() => hover = stormReadout(c)} onfocus={() => hover = stormReadout(c)} onclick={() => onevent(c.id)} onkeydown={(event) => {if(event.key==='Enter'||event.key===' '){event.preventDefault();onevent(c.id);}}}>
           {#each c.segments as s}<rect x={c.x} y={s.y} width={c.width} height={s.h} fill={dayColor[s.day]} />{/each}
           <rect class="hit" x={c.x - 2} y="100" width={c.width + 4} height="330" fill="transparent" />
         </g>
@@ -425,7 +426,7 @@
     </g>
   </svg>
   </div>
-  {#if compact}<MobileStoryDetails {story} view={requestedView} {selected} {onselect} {xKey} {colorBy} />{/if}
+  {#if compact}<MobileStoryDetails {onevent} {story} view={requestedView} {selected} {onselect} {xKey} {colorBy} />{/if}
   {#if isMap}<p class="map-scale-note">{metric === 'snow' || metric === 'ordinary' ? `Both share maps use the same 0–${scales.share}% range and colors. Snow: 5,355 mapped records from nine events. Comparison: 1,332 winter police-stop tows, not all ordinary towing.` : metric === 'gap' ? 'Difference in percentage points: snow share minus police-stop tow share. Blue is positive, orange is negative; zero is neutral.' : 'Street intensity uses public street centerline length, not parkable curb length.'} Pale gray means unavailable data.</p>{/if}
   <figcaption class="readout" aria-live="polite">{hover || 'Hover, tap or tab to any mark for its exact values.'}</figcaption>
 </figure>

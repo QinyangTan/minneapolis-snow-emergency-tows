@@ -119,7 +119,7 @@ class CollectionTests(unittest.TestCase):
         self.assertEqual(glenwood['quality']['sourceLabelMissing'],719)
 
     def test_aggregate_csv_conserves_published_records_and_raw_snapshots_are_redacted(self):
-        with (ROOT/'public/data/all-neighborhood-day-counts.csv').open() as handle:
+        with (ROOT/'public/data/all-neighborhood-day-counts.csv').open(encoding='utf-8') as handle:
             rows=list(csv.DictReader(handle))
         self.assertEqual(len(rows), 880)
         self.assertEqual(sum(int(r['total']) for r in rows), 6118)

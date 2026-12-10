@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Install data pipeline
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt -r scripts/requirements-measurement.txt
       - name: Run offline data integrity tests
         run: python -m unittest discover -s tests -v
       - uses: actions/setup-node@v4
@@ -22,6 +22,10 @@ jobs:
           node-version: '20'
       - name: Install frontend
         run: npm install
+      - name: Reproduce all locked data profiles offline
+        run: python scripts/data_pipeline.py check
+      - name: Data loading and contract tests
+        run: npm run qa:data
       - name: Type and Svelte checks
         run: npm run check
       - name: Static site build
