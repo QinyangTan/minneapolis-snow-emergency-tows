@@ -30,7 +30,7 @@ test('mobile chapters, exact neighborhood values and full labels stay readable',
 test('all explorer charts fit a narrow phone with readable exact-value alternatives',async({page})=>{
  await page.setViewportSize({width:320,height:740});await open(page);
  const explorer=page.locator('.findings-explorer');
- for(const tab of ['By hour','Storm timeline','Snow map','Everyday map','Gap map','Types map','Biggest swings','Neighborhood types','Per street-km','Who carries it','Income groups']){
+ for(const tab of ['By hour','Storm timeline','Snow map','Police-stop map','Gap map','Types map','Biggest swings','Neighborhood types','Per street-km','Who carries it','Income groups']){
   await explorer.getByRole('tab',{name:tab,exact:true}).click();
   await expect(explorer.locator('.mobile-data')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab).toBe(true);

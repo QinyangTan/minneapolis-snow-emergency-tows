@@ -67,7 +67,7 @@ test('hidden page shuts down capture',async({page})=>{
 });
 test('rendered comparison maps match shared scale and legend',async({page})=>{
  await open(page);const explorer=page.locator('.findings-explorer');
- for(const [tab,metric,key] of [['Snow map','snow','snowShare'],['Everyday map','ordinary','ordinaryShare'],['Gap map','gap','gap']]){
+ for(const [tab,metric,key] of [['Snow map','snow','snowShare'],['Police-stop map','ordinary','ordinaryShare'],['Gap map','gap','gap']]){
   await explorer.getByRole('tab',{name:tab,exact:true}).click();
   const areas=explorer.locator('path.area');
   const row=story.neighborhoods.find(h=>h.name==='Marcy Holmes');

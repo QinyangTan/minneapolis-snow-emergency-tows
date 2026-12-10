@@ -131,12 +131,12 @@
   const hourMax = $derived(Math.max(...Object.values(story.hours.byDay as Record<string, number[]>).flat()));
   const tx = linear(0, 50, 330, 690);
   function typeReadout(t: any) {
-    return `${t.type} · ${t.neighborhoods} neighborhoods · ${fmt.format(t.streetShare)}% of streets · ${fmt.format(t.snowShare)}% of snow tows · ${fmt.format(t.ordinaryShare)}% of everyday tows · renters ${fmt0.format(t.renters)}%, no car ${fmt0.format(t.noVehicle)}%, poverty ${fmt0.format(t.poverty)}%, age 18–24 ${fmt0.format(t.age1824)}%`;
+    return `${t.type} · ${t.neighborhoods} neighborhoods · ${fmt.format(t.streetShare)}% of streets · ${fmt.format(t.snowShare)}% of snow tows · ${fmt.format(t.ordinaryShare)}% of police-stop tows · renters ${fmt0.format(t.renters)}%, no car ${fmt0.format(t.noVehicle)}%, poverty ${fmt0.format(t.poverty)}%, age 18–24 ${fmt0.format(t.age1824)}%`;
   }
   function readoutFor(name: string) {
     const h: any = byName.get(name);
     if (!h) return name;
-    return `${name}${h.type ? ' (' + h.type.toLowerCase() + ')' : ''} · snow share ${fmt.format(h.snowShare)}% · ordinary share ${fmt.format(h.ordinaryShare)}% · gap ${signed(h.gap)} pp · ${fmt.format(h.perStreetKm ?? 0)} snow tows per street-km`;
+    return `${name}${h.type ? ' (' + h.type.toLowerCase() + ')' : ''} · snow share ${fmt.format(h.snowShare)}% · police-stop share ${fmt.format(h.ordinaryShare)}% · gap ${signed(h.gap)} pp · ${fmt.format(h.perStreetKm ?? 0)} snow tows per street-km`;
   }
   function stormReadout(c: any) {
     return `${c.name} · ${monthFmt.format(new Date(c.start))} · ${fmt0.format(c.tows)} tows (Day 1 ${c.day1}, Day 2 ${c.day2}, Day 3 ${c.day3}) · ${fmt.format(c.snowMm / 10)} cm of snow`;
@@ -267,7 +267,7 @@
         </text>
       {/each}
       <text x="500" y="370" class="note wrap">
-        {#if view === 'phillips'}Similar density and renter share,<tspan x="500" dy="16">very different snow-tow counts.</tspan>{:else if metric === 'gap'}Snow share minus ordinary share.<tspan x="500" dy="16">Compare where, not how many.</tspan>{:else}Click a neighborhood to follow it<tspan x="500" dy="16">through the story and dashboard.</tspan>{/if}
+        {#if view === 'phillips'}Similar density and renter share,<tspan x="500" dy="16">very different snow-tow counts.</tspan>{:else if metric === 'gap'}Snow share minus police-stop share.<tspan x="500" dy="16">Compare where, not how many.</tspan>{:else}Click a neighborhood to follow it<tspan x="500" dy="16">through the story and dashboard.</tspan>{/if}
       </text>
       </g>
     </g>
@@ -304,7 +304,7 @@
       <text x="40" y="70" class="chart-title">Five neighborhood types: share of streets vs share of tows</text>
       <rect x="330" y="82" width="12" height="12" fill="#c9d3dd" /><text x="348" y="93" class="note">streets</text>
       <rect x="410" y="82" width="12" height="12" fill="#2f7db8" /><text x="428" y="93" class="note">snow tows</text>
-      <rect x="506" y="82" width="12" height="12" fill="#8a9bad" /><text x="524" y="93" class="note">everyday tows</text>
+      <rect x="506" y="82" width="12" height="12" fill="#8a9bad" /><text x="524" y="93" class="note">police-stop tows</text>
       {#each [0, 25, 50] as t}<line x1={tx(t)} x2={tx(t)} y1="104" y2="504" class="grid" /><text x={tx(t)} y="516" text-anchor="middle" class="axis-label">{t}%</text>{/each}
       {#each story.neighborhoodTypes as t, i (t.type)}
         {@const rowY = 112 + i * 80}
@@ -329,9 +329,9 @@
 
     <!-- DUMBBELL -->
     <g class="layer" class:on={isDumbbell} aria-hidden={!isDumbbell}>
-      <text x="40" y="70" class="chart-title">Share of snow tows vs share of ordinary tows · largest swings</text>
+      <text x="40" y="70" class="chart-title">Share of snow tows vs share of police-stop tows · largest swings</text>
       <circle cx="300" cy="96" r="6" fill="#2f7db8" /><text x="312" y="101" class="axis-label">snow share</text>
-      <circle cx="420" cy="96" r="6" fill="#8a9bad" /><text x="432" y="101" class="axis-label">ordinary share</text>
+      <circle cx="420" cy="96" r="6" fill="#8a9bad" /><text x="432" y="101" class="axis-label">police-stop share</text>
       {#each [0, 5, 10] as t}<line x1={dx(t)} x2={dx(t)} y1="114" y2="500" class="grid" /><text x={dx(t)} y="518" text-anchor="middle" class="axis-label">{t}%</text>{/each}
       {#each movers as h, i (h.name)}
         {@const yy = 136 + i * 36 + (i >= 6 ? 18 : 0)}
@@ -412,7 +412,7 @@
       <g>
         <rect x="590" y="100" width="12" height="12" fill="#c9d3dd" /><text x="608" y="111" class="note">share of streets</text>
         <rect x="590" y="122" width="12" height="12" fill="#2f7db8" /><text x="608" y="133" class="note">share of snow tows</text>
-        <rect x="590" y="144" width="12" height="12" fill="#8a9bad" /><text x="608" y="155" class="note">share of ordinary tows</text>
+        <rect x="590" y="144" width="12" height="12" fill="#8a9bad" /><text x="608" y="155" class="note">share of police-stop tows</text>
         <text x="590" y="196" class="axis-label strong">Snow tows per street-km</text>
         {#each story.povertyGroups as g, i (g.group)}
           <text x="590" y={222 + i * 24} class="list-name">{groupNames[i]}</text>

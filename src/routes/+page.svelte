@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
+  import SampleGuide from '$lib/SampleGuide.svelte';
+  import SourcesCredits from '$lib/SourcesCredits.svelte';
   import CameraDayControl from '$lib/CameraDayControl.svelte';
   import NeighborhoodMap from '$lib/NeighborhoodMap.svelte';
   import DaySmallMultiples from '$lib/DaySmallMultiples.svelte';
@@ -144,7 +146,7 @@
 
 <svelte:head>
   <title>Same Rule, Different Streets — Minneapolis Snow Emergency Tows</title>
-  <meta name="description" content="A scroll story on where Minneapolis Snow Emergency tows land, how they differ from everyday towing, and which neighborhoods carry them." />
+  <meta name="description" content="A scroll story on where Minneapolis Snow Emergency tows land, how their geography compares with police-stop towing, and which neighborhoods carry them." />
 </svelte:head>
 
 <div class="shell" class:focus-view={!storyMode}>
@@ -152,6 +154,7 @@
     <a href="#home" class="brand"><span class="brand-flake" aria-hidden="true">❄︎</span> MINNEAPOLIS <span>/ DATA STORIES</span></a>
     <nav aria-label="Main navigation">
       <a href="#story">Story</a>
+      <a href="#sources-credits">Sources &amp; Credits</a>
       <a href={`${base}/fp2/`}>FP2 · Neighborhoods</a>
       <a href="#focus-dashboard">Dashboard</a>
       <a href="#findings-explorer">Findings</a>
@@ -166,10 +169,10 @@
     <section class="hero">
       <p class="eyebrow">AN INTERACTIVE CIVIC DATA STORY <span class="dot">●</span> MINNEAPOLIS, MN</p>
       <h1>THREE DAYS.<br />THREE RULES.<br /><em>ONE CITY.</em></h1>
-      <p class="lead">Every Snow Emergency changes where you can park, and the rule is the same on every street. <strong>So how does snow-emergency towing differ from ordinary towing, and which neighborhoods carry the difference?</strong></p>
+      <p class="lead">Snow Emergency restrictions change by rule day and street type. <strong>Where do recorded snow-emergency tows concentrate, and how does their geography compare with winter police-stop tows?</strong></p>
       <div class="hero-meta">
         <div><strong>{fmt.format(story?.totals?.stormTows ?? 27839)}</strong><span>storm tows, 2015–2025</span></div>
-        <div><strong>29</strong><span>clean Snow Emergencies</span></div>
+        <div><strong>29</strong><span>selected three-day events</span></div>
         <div><strong>87</strong><span>neighborhoods compared</span></div>
       </div>
       <a class="scroll-link" href="#story">START THE STORY ↓</a>
@@ -184,6 +187,8 @@
       {/if}
       {#if loadError}<span class="error-text"> · {loadError}</span>{/if}
     </div>
+
+    <div id="sample-guide">{#if story && summary}<SampleGuide {story} {summary} />{/if}</div>
 
     <div id="story" class="anchor-target">
     {#if story && geography}
@@ -205,6 +210,7 @@
           {storyMode ? 'Hide deep dive ↑' : 'Explore all charts ↗'}
         </button>
       </div>
+      <p class="focus-evidence-note">This dashboard switches to the fixed nine-event sample (2022–2025): 5,423 citywide records, 5,355 mapped and 68 unmatched. It is not the full 29-event timeline. <a href="#sample-guide">Sample details</a></p>
       <div class="focus-toolbar" aria-label="Linked visualization controls">
         <label>SNOW EMERGENCY <select bind:value={selectedEvent} disabled={!summary} aria-label="Dashboard Snow Emergency">
           <option value="all">All 9 events</option>
@@ -489,11 +495,12 @@
         <div><b>Location uncertainty</b><p>Some City tow-layer metadata cites an expected address geocoding error rate of approximately 8–14%. We prioritize neighborhood-level aggregation.</p></div>
         <div><b>Complete emergencies</b><p>The selected nine events include all three days. The available Victory 2 dataset is excluded because it only contains Day 1 records.</p></div>
         <div><b>Neighborhood context</b><p>Population, rental tenure and vehicle access use 2020–2024 ACS; poverty uses 2019–2023. Estimates retain 90% margins of error and City reliability labels. Area is the supplied gross polygon, not parking supply. <a href="https://data.minneapolismn.gov/pages/minneapolis-neighborhood-explorer-dashboard" target="_blank" rel="noreferrer">City ACS source</a>.</p></div>
-        <div><b>Storm sample</b><p>34 historical tow layers were screened; 29 with all three rule days and valid dates are kept for the storm timeline. The nine most recent storms are mapped to neighborhoods (5,355 of 5,423 records matched). Five layers with Day 0 rows or a missing rule day are quarantined.</p></div>
-        <div><b>Ordinary-day baseline</b><p>“Ordinary” tows are 1,332 City Police Stop Data calls ending in a tow, November–March, outside every storm window (2016–2026). They follow police activity, not parking enforcement, so we compare where tows land (shares), never how many. A full City tow log has been requested in draft, not yet received.</p></div>
+        <div><b>Storm sample</b><p>34 historical tow layers were screened; 29 with all three rule days and valid dates are kept for the storm timeline. A fixed nine-event subset from 2022–2025 is mapped to neighborhoods (5,355 of 5,423 records matched). Five layers with Day 0 rows or a missing rule day are quarantined.</p></div>
+        <div><b>Police-stop comparison</b><p>The comparison includes 1,332 City Police Stop Data calls ending in a tow, November–March 2016–2026, excluding the day before through Day 3 of each stored event. This is not a complete declaration calendar or an all-towing baseline. They follow police activity, not parking enforcement, so we compare where tows land (shares), never how many. A request for a full City tow log has been drafted but not submitted.</p></div>
         <div><b>Street-km and statistics</b><p>Street-km sums Public Works centerline segments assigned by midpoint; it is not parkable curb length. Associations are Spearman rank correlations across 86 neighborhoods with 4,000-sample bootstrap 95% intervals. They describe neighborhoods, not causes or individual risk.</p></div>
       </div>
     </section>
+    <SourcesCredits {summary} />
   </main>
 
   <footer><span>THREE DAYS, THREE RULES</span><span>CSCI 5609 · University of Minnesota</span><a href="https://github.com/QinyangTan/minneapolis-snow-emergency-tows">Project repository ↗</a></footer>

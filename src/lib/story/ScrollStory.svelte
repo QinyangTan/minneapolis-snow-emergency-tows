@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import ScopeNote from './ScopeNote.svelte';
   import StoryGraphic from './StoryGraphic.svelte';
   import { steps } from './storyModel.mjs';
 
@@ -44,8 +45,8 @@
 <section class="scrolly" aria-labelledby="story-title">
   <div class="scrolly-intro">
     <p class="eyebrow">THE STORY · CHOOSE A CHAPTER OR STEP</p>
-    <h2 id="story-title">The snow rule is the same on every street.<br /><em>The tows are not.</em></h2>
-    <p>Three questions, answered one step at a time: <strong>When</strong> do snow tows happen? <strong>Where</strong> do they land? <strong>Why</strong> there? Use the chapter and step controls, or scroll on a larger screen; the chart changes one thing at a time.</p>
+    <h2 id="story-title">Three rule days.<br /><em>Different neighborhood patterns.</em></h2>
+    <p>Three questions, answered one step at a time: <strong>When</strong> do snow tows happen? <strong>Where</strong> do they land? <strong>Why</strong> there? Here, Why examines associations, not causes. Use the chapter and step controls, or scroll on a larger screen; the chart changes one thing at a time.</p>
   </div>
   <div class="scrolly-body">
     <div class="scrolly-steps">
@@ -80,6 +81,7 @@
         <h3>{current.title}</h3><p>{current.body}</p>
         {#if current.id === 'explore'}<a href="#focus-dashboard">Open the dashboard ↓</a>{/if}
       </article>
+      <ScopeNote {story} {view} />
       <StoryGraphic {story} {geography} {view} {selected} {onselect} {replayToken} />
     </div>
   </div>

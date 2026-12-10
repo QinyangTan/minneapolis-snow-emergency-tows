@@ -89,6 +89,7 @@
       <div class="intro">
         <h1 id="story-title">Snow in <br />Minneapolis.</h1>
         <p class="thesis">Three days of parking rules.<br />{collection?.events.length??'Ten'} events of tow records.</p>
+        <p class="event-note">Separate 10-event sample, 2022–2025, including Omega. The story dashboard uses nine events. Collection totals: 6,118 records; 6,050 mapped and 68 unmatched.</p>
         {#if data}<p class="event-note"><time datetime={data.event.start}>{date(data.event.start)}</time> – <time datetime={data.event.end}>{date(data.event.end)}</time>{#if comparison}<br />Compared with {comparison.event.name} · {date(comparison.event.start)}{/if}</p>{/if}
         <div class="opening-caption"><span class="needle-key" aria-hidden="true"></span><p>One needle per neighborhood.<br /><strong>{metric==='count'?`Height = tow records · 0–${maxCount}`:'Height = share of its three-day total · 0–100%'}</strong></p></div>
         {#if canUnfold&&!comparison}<button class="open-comparison" onclick={()=>unfolded=!unfolded} aria-pressed={unfolded}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6 2 6-2 6 2v13l-6-2-6 2-6-2V5ZM9 7v13M15 5v13" /></svg>{unfolded?'Show one day':'Unfold three days'}</button>{/if}

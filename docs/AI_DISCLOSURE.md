@@ -14,3 +14,7 @@ Unverified: which team members have connected course-funded Codex, which origina
 ### FP2 work, November 2026
 
 Codex assisted with source discovery and snapshots, schema/period validation, preparation scripts, the `/fp2/` implementation, automated tests, packaging and the 15-slide English progress presentation. Sources and computation are retained in the repository. This does not establish individual teammate contribution ownership or represent a completed participant evaluation. Statistical results remain descriptive; ordinary-day actual towing and reason codes were not fabricated.
+
+### FP4 interface and narrative work, December 2026
+
+Codex assisted with opt-in local camera motion controls, shared map scales, mobile data readouts, story navigation and replay, sample-scope explanations, qualified narrative wording, resource citations and automated verification. Team member names, individual contribution allocation and personal acknowledgments were explicitly deferred by the user; no new human authorship or evaluation claims were added. These sessions are not evidence of course-funded key usage.

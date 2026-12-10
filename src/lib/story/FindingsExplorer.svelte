@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import ScopeNote from './ScopeNote.svelte';
   import StoryGraphic from './StoryGraphic.svelte';
   import { X_ATTRIBUTES } from './storyModel.mjs';
 
@@ -9,16 +10,16 @@
   const views = [
     { id: 'hours', label: 'By hour', finding: 'Finding 1 · When',
       how: 'Each row is a rule day and each column is one clock hour. Hover a cell for its count. The red line marks when that day’s rule starts.',
-      takeaway: 'Most tows come in the first hours after a rule starts: 10 pm–2 am on Day 1, late morning on Days 2 and 3.' },
+      takeaway: 'Counts peak in the hours after a rule starts: 10 pm–2 am on Day 1, late morning on Days 2 and 3.' },
     { id: 'storms-snow', label: 'Storm timeline', finding: 'Finding 1 · When',
       how: 'Hover or tab to a column to see the storm, its date, tows per rule day and snowfall.',
-      takeaway: 'Average tows per storm fell 46% from 2015–20 to 2022–25, and snowfall barely tracks tows (ρ = −0.21).' },
+      takeaway: 'Recorded mean tows are 46% lower in the selected 2022–25 events than in 2015–20. Missing records may contribute. Snowfall has a weak sample association (ρ = −0.21), not proof of no weather effect.' },
     { id: 'map-snow', label: 'Snow map', finding: 'Finding 2 · Where',
       how: 'Snow and police-stop share maps use identical colors and a shared percentage scale. The gap map uses a separate, zero-centered scale in percentage points. Click a neighborhood to select it everywhere.',
       takeaway: 'Snow tows cluster around the University, Uptown, Loring Park and Powderhorn.' },
-    { id: 'map-ordinary', label: 'Everyday map', finding: 'Finding 2 · Where',
-      how: 'Same map, ordinary winter police-stop tows outside storms.',
-      takeaway: 'Everyday tows cluster in North Minneapolis, Phillips and Downtown West.' },
+    { id: 'map-ordinary', label: 'Police-stop map', finding: 'Finding 2 · Where',
+      how: 'Same map, winter police-stop tows outside stored event windows. This comparison does not cover all ordinary towing.',
+      takeaway: 'Police-stop tow shares cluster in North Minneapolis, Phillips and Downtown West.' },
     { id: 'map-gap', label: 'Gap map', finding: 'Finding 2 · Where',
       how: 'Blue gains share in storms, orange loses it. Hover for exact values.',
       takeaway: 'Only 3 neighborhoods sit in both top-10 lists; compare where, not how many.' },
@@ -26,20 +27,20 @@
       how: 'Background color is the neighborhood type. Pie size is snow tows; slices are Day 1, 2 and 3. Click a pie to select that neighborhood.',
       takeaway: 'The biggest pies sit in student and young-renter areas around the University, Uptown, Loring Park and Powderhorn.' },
     { id: 'dumbbell', label: 'Biggest swings', finding: 'Finding 2 · Where',
-      how: 'Each row joins a neighborhood’s ordinary share (gray) and snow share (blue). Click a row to select it.',
+      how: 'Each row joins a neighborhood’s police-stop tow share (gray) and snow share (blue). Click a row to select it.',
       takeaway: 'Marcy Holmes gains 9.6 points in storms; Jordan loses 5.9.' },
     { id: 'types', label: 'Neighborhood types', finding: 'Finding 3 · Why',
       how: 'Each star glyph shows a type’s profile: renters, no car, poverty, age 18–24 and tows per km. Bars compare its share of streets with its share of tows.',
       takeaway: 'Young renter areas have 11% of streets but 28% of snow tows; homeowner and family areas have 46% of streets but 11%.' },
     { id: 'map-street', label: 'Per street-km', finding: 'Finding 3 · Why',
-      how: 'Color shows snow tows per kilometer of public street, a fairer yardstick than residents.',
-      takeaway: 'Steven’s Square, East Bde Maka Ska, South Uptown and Marcy Holmes lead; tiny-population artifacts disappear.' },
+      how: 'Color shows snow tows per kilometer of public street. Street length adjusts for a different denominator than population; it is not parkable curb length or individual risk.',
+      takeaway: 'Steven’s Square, East Bde Maka Ska, South Uptown and Marcy Holmes lead under the street-length denominator. Rankings depend on the chosen denominator.' },
     { id: 'scatter-notes', label: 'Who carries it', finding: 'Finding 3 · Why',
       how: 'Choose the x-axis trait and the color. Each dot is a neighborhood; size is residents.',
-      takeaway: 'Car-free households show the strongest link with snow tows per street-km (ρ 0.47); street length alone shows none.' },
+      takeaway: 'Car-free households have the strongest positive association among the tested indicators (ρ = 0.47). The street-length association is near zero (ρ = −0.04); neither result establishes causation.' },
     { id: 'groups', label: 'Income groups', finding: 'Finding 3 · Why',
-      how: 'Compare each group’s share of streets with its share of snow tows and of ordinary tows.',
-      takeaway: 'Snow tows peak in the lower-middle group, not the poorest; everyday tows peak in the poorest.' }
+      how: 'Compare each group’s share of streets with its share of snow tows and of police-stop tows.',
+      takeaway: 'Snow tows peak in the lower-middle group, not the poorest; police-stop tow share peaks in the poorest.' }
   ];
 
   let current = $state('storms-snow');
@@ -84,6 +85,7 @@
     {/if}
   </div>
   {#if reduced}<p>Reduced motion is on; charts show their final values.</p>{/if}
+  <ScopeNote {story} view={current} />
   <div class="explorer-layout">
     <div class="explorer-chart">
       <StoryGraphic {story} {geography} view={current} {replayToken} {xKey} {colorBy} {selected} {onselect} />
