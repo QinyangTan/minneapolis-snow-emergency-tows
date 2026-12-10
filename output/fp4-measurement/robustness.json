@@ -413,36 +413,36 @@
           "type": "Student area",
           "neighborhoods": 7,
           "snowShare": 16.58263305322129,
-          "streetShare": 9.596120116379447,
-          "perStreetKm": 4.746862102960653
+          "streetShare": 9.596120102778167,
+          "perStreetKm": 4.7468621116579675
         },
         {
           "type": "Young renter area",
           "neighborhoods": 12,
           "snowShare": 26.85340802987862,
-          "streetShare": 9.76243130707063,
-          "perStreetKm": 7.555969919611132
+          "streetShare": 9.76243130066695,
+          "perStreetKm": 7.555969927702083
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.955325904568834,
-          "perStreetKm": 3.818432196193697
+          "streetShare": 18.95532593910932,
+          "perStreetKm": 3.8184321908198133
         },
         {
           "type": "Mixed area",
           "neighborhoods": 14,
           "snowShare": 16.974789915966387,
-          "streetShare": 14.605081188700778,
-          "perStreetKm": 3.192634724914074
+          "streetShare": 14.605081177629435,
+          "perStreetKm": 3.192634728658712
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.081041483280316,
-          "perStreetKm": 0.7724840110531531
+          "streetShare": 47.08104147981613,
+          "perStreetKm": 0.7724840114304579
         }
       ]
     },
@@ -461,36 +461,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 13,
           "snowShare": 28.235294117647058,
-          "streetShare": 10.730157441473633,
-          "perStreetKm": 7.22828091117945
+          "streetShare": 10.730157426180636,
+          "perStreetKm": 7.228280924480111
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.955325904568834,
-          "perStreetKm": 3.818432196193697
+          "streetShare": 18.95532593910932,
+          "perStreetKm": 3.8184321908198133
         },
         {
           "type": "Mixed area",
           "neighborhoods": 14,
           "snowShare": 16.974789915966387,
-          "streetShare": 14.605081188700778,
-          "perStreetKm": 3.192634724914074
+          "streetShare": 14.605081177629435,
+          "perStreetKm": 3.192634728658712
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.081041483280316,
-          "perStreetKm": 0.7724840110531531
+          "streetShare": 47.08104147981613,
+          "perStreetKm": 0.7724840114304579
         }
       ]
     },
@@ -515,36 +515,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 18,
           "snowShare": 31.279178338001866,
-          "streetShare": 15.762604205958876,
-          "perStreetKm": 5.450999798276617
+          "streetShare": 15.762604176661076,
+          "perStreetKm": 5.450999810669692
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.955325904568834,
-          "perStreetKm": 3.818432196193697
+          "streetShare": 18.95532593910932,
+          "perStreetKm": 3.8184321908198133
         },
         {
           "type": "Mixed area",
           "neighborhoods": 9,
           "snowShare": 13.930905695611578,
-          "streetShare": 9.572634424215536,
-          "perStreetKm": 3.9975755396644
+          "streetShare": 9.572634427148992,
+          "perStreetKm": 3.997575540097775
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.081041483280316,
-          "perStreetKm": 0.7724840110531531
+          "streetShare": 47.08104147981613,
+          "perStreetKm": 0.7724840114304579
         }
       ]
     },
@@ -566,36 +566,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 11,
           "snowShare": 23.15592903828198,
-          "streetShare": 9.642295611714466,
-          "perStreetKm": 6.596758245358471
+          "streetShare": 9.642295637219044,
+          "perStreetKm": 6.596758230646235
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.955325904568834,
-          "perStreetKm": 3.818432196193697
+          "streetShare": 18.95532593910932,
+          "perStreetKm": 3.8184321908198133
         },
         {
           "type": "Mixed area",
           "neighborhoods": 16,
           "snowShare": 22.054154995331466,
-          "streetShare": 15.692943018459946,
-          "perStreetKm": 3.860422383447453
+          "streetShare": 15.692942966591025,
+          "perStreetKm": 3.860422397808572
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.081041483280316,
-          "perStreetKm": 0.7724840110531531
+          "streetShare": 47.08104147981613,
+          "perStreetKm": 0.7724840114304579
         }
       ]
     },
@@ -626,36 +626,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 11,
           "snowShare": 16.88141923436041,
-          "streetShare": 8.95449801616698,
-          "perStreetKm": 5.178649416156051
+          "streetShare": 8.954498000305827,
+          "perStreetKm": 5.178649427477392
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 27,
           "snowShare": 49.93464052287582,
-          "streetShare": 30.543027617638796,
-          "perStreetKm": 4.490954379001
+          "streetShare": 30.543027693176683,
+          "perStreetKm": 4.490954369757216
         },
         {
           "type": "Mixed area",
           "neighborhoods": 9,
           "snowShare": 6.38655462184874,
-          "streetShare": 9.156687719320486,
-          "perStreetKm": 1.9159184874418307
+          "streetShare": 9.156687691971891,
+          "perStreetKm": 1.9159184939589915
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 33,
           "snowShare": 11.596638655462185,
-          "streetShare": 42.717392664897304,
-          "perStreetKm": 0.7457206828666246
+          "streetShare": 42.71739263728111,
+          "perStreetKm": 0.7457206836580857
         }
       ]
     },
@@ -681,36 +681,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 16,
           "snowShare": 37.19887955182073,
-          "streetShare": 15.187478590436838,
-          "perStreetKm": 6.7281084101285105
+          "streetShare": 15.187478586389961,
+          "perStreetKm": 6.728108414712456
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 10,
           "snowShare": 13.53874883286648,
-          "streetShare": 11.732666377933995,
-          "perStreetKm": 3.169790870982455
+          "streetShare": 11.732666399512834,
+          "perStreetKm": 3.169790866467536
         },
         {
           "type": "Mixed area",
           "neighborhoods": 16,
           "snowShare": 20.765639589169,
-          "streetShare": 17.125641706181337,
-          "perStreetKm": 3.3307900515180657
+          "streetShare": 17.12564171348752,
+          "perStreetKm": 3.3307900514788575
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 38,
           "snowShare": 13.295985060690944,
-          "streetShare": 47.325819343471395,
-          "perStreetKm": 0.7717402961034573
+          "streetShare": 47.3258193233452,
+          "perStreetKm": 0.7717402967518118
         }
       ]
     },
@@ -734,36 +734,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 13,
           "snowShare": 28.235294117647058,
-          "streetShare": 10.730157441473633,
-          "perStreetKm": 7.22828091117945
+          "streetShare": 10.730157426180636,
+          "perStreetKm": 7.228280924480111
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.955325904568834,
-          "perStreetKm": 3.818432196193697
+          "streetShare": 18.95532593910932,
+          "perStreetKm": 3.8184321908198133
         },
         {
           "type": "Mixed area",
           "neighborhoods": 18,
           "snowShare": 20.18674136321195,
-          "streetShare": 20.113177980684704,
-          "perStreetKm": 2.756984487834026
+          "streetShare": 20.11317795509773,
+          "perStreetKm": 2.756984492485062
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 33,
           "snowShare": 10.028011204481793,
-          "streetShare": 41.57294469129639,
-          "perStreetKm": 0.6626021236540913
+          "streetShare": 41.57294470234783,
+          "perStreetKm": 0.6626021237528316
         }
       ]
     },
@@ -784,36 +784,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.628393981976442,
-          "perStreetKm": 4.83931356095506
+          "streetShare": 8.62839397726448,
+          "perStreetKm": 4.839313565605403
         },
         {
           "type": "Young renter area",
           "neighborhoods": 13,
           "snowShare": 28.235294117647058,
-          "streetShare": 10.730157441473633,
-          "perStreetKm": 7.22828091117945
+          "streetShare": 10.730157426180636,
+          "perStreetKm": 7.228280924480111
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.955325904568834,
-          "perStreetKm": 3.818432196193697
+          "streetShare": 18.95532593910932,
+          "perStreetKm": 3.8184321908198133
         },
         {
           "type": "Mixed area",
           "neighborhoods": 13,
           "snowShare": 16.65732959850607,
-          "streetShare": 13.877020420107597,
-          "perStreetKm": 3.2972961257211013
+          "streetShare": 13.877020411236332,
+          "perStreetKm": 3.297296129196875
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 38,
           "snowShare": 13.557422969187675,
-          "streetShare": 47.8091022518735,
-          "perStreetKm": 0.7789603592392689
+          "streetShare": 47.80910224620923,
+          "perStreetKm": 0.7789603596547104
         }
       ]
     }
@@ -1486,5 +1486,5 @@
     "static/data/neighborhoods.geojson": "c89d219d6d3ed0f503bc3ce37a17fd28cdb1465693e81209fa1fcbcea485e85a",
     "static/data/summary.json": "bb2336dcd00853648b08b3b035a8c5974a7e8b221d657e3abb4f6bc5a84ed0ae"
   },
-  "measurementHash": "8f09d919152448609d6d91369ecb67cff1561ff26042ac5982ea61f720121049"
+  "measurementHash": "1ffcf6c4ada72cb3188188f244cdab64ff958c94c3ef1e4fd7dd666ef28c4c2d"
 }

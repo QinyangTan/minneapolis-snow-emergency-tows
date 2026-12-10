@@ -1,8 +1,17 @@
 """Deterministic measurement helpers; lengths use caller's projected coordinate units."""
 from collections import defaultdict
-from math import sqrt
+from math import sqrt, isfinite
 from shapely.geometry import LineString
 from shapely.strtree import STRtree
+
+def canonical_km(value):
+ """Publish aggregate spatial lengths at 1 mm precision (six decimal km).
+ Apply after full-precision clipping/conservation checks, before derived statistics.
+ This removes platform math noise, not differences in input records or counts.
+ """
+ if not isfinite(value) or value < 0:
+  raise ValueError('Length must be finite and nonnegative')
+ return round(value, 6)
 
 def endpoints(geometry):
  if geometry.is_empty:return []

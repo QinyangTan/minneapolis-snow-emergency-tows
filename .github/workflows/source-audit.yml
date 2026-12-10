@@ -5,7 +5,13 @@ on:
     paths:
       - 'config/**'
       - 'scripts/**'
-      - 'datasetsForFP2/prepared/web-inputs/**'
+      - 'tests/**'
+      - 'static/data/**'
+      - 'demo/public/data/**'
+      - 'demo/scripts/**'
+      - 'demo/data/raw/**'
+      - 'output/fp4-measurement/**'
+      - 'datasetsForFP2/**'
       - '.github/workflows/source-audit.yml'
 permissions:
   contents: read
@@ -22,6 +28,8 @@ jobs:
         with:
           node-version: '20'
       - run: pip install -r scripts/requirements-measurement.txt
+      - name: Regression tests for spatial precision and pipeline safety
+        run: python -m unittest discover -s tests -p 'test_*precision.py' && python -m unittest discover -s tests -p 'test_unified_pipeline.py'
       - name: Reproduce all profiles from locked local snapshots
         run: python scripts/data_pipeline.py check
       - name: Validate contracts, fingerprints and historical coverage

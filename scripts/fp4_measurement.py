@@ -8,7 +8,7 @@ from shapely.geometry import Polygon
 from shapely.ops import transform
 from shapely.strtree import STRtree
 from pyproj import Transformer
-from measurement import allocate_paths,pooled,neighborhood_type,TYPE_ORDER,spearman,bootstrap
+from measurement import canonical_km,allocate_paths,pooled,neighborhood_type,TYPE_ORDER,spearman,bootstrap
 ROOT=Path(__file__).resolve().parents[1]
 def read(path):return json.loads((ROOT/path).read_text(encoding='utf-8-sig'))
 def write(path,data):(ROOT/path).write_text(json.dumps(data,ensure_ascii=False,allow_nan=False,separators=(',',':')),encoding='utf-8')
@@ -39,6 +39,10 @@ def main():
    name=names[i] if i is not None else '__outside__';value=record_km*part/geometric;km[name]+=value
    if str(a['SNOW_EMERGENCY_ROUTE']).upper() in ('Y','YES','1','TRUE'):route[name]+=value
  assert abs(sum(km.values())-source_km)<1e-7
+ # Preserve full-precision conservation above; canonicalize only final aggregates.
+ km=defaultdict(float,{name:canonical_km(value) for name,value in km.items()})
+ route=defaultdict(float,{name:canonical_km(value) for name,value in route.items()})
+ source_km=canonical_km(source_km)
  story=read('static/data/story.json');baseline=read('output/fp4-measurement/baseline-story.json');old={h['name']:h for h in baseline['neighborhoods']}
  context=read('static/data/neighborhood-context.json');ctx={h['name']:h for h in context['neighborhoods']};acs={h['name']:h for h in read('static/data/fp2-context.json')['rows']}
  age_rows=read('datasetsForFP2/prepared/city_acs2024_observations.json')['rows'];ages={r['map_neighborhood']:r for r in age_rows if r['Topic']=='age' and r['Desc1']=='18 - 24 years' and r['Race Ethnicity']=='all' and r['Subuniverse']=='all'}
@@ -77,7 +81,7 @@ def main():
   associations.append(dict(key=key,label=label,rho=rho,n=n,low=low,high=high))
  story['associations']=sorted(associations,key=lambda a:-a['rho'])
  inputs=[street_path,boundary_path,'static/data/fp2-context.json','datasetsForFP2/prepared/city_acs2024_observations.json','output/fp4-measurement/baseline-story.json']
- audit={'schemaVersion':1,'method':'All paths clipped in EPSG:26915 against frozen full-resolution neighborhood rings; source SEGMENT_LENGTH feet allocated by clipped projected-length fractions. Shared boundary length split equally. Outside length retained separately. No curb/parking-supply inference.', 'aggregation':'Sum ACS numerators / sum corresponding denominators; households for renters/noVehicle, persons in poverty universe for poverty, residents for age. Point estimates pooled; group MOE not inferred.', 'sourceHashes':{p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in inputs},'segments':len(streets['features']),'crossingSegments':crossing,'multipartSegments':multipart,'skipped':skipped,'sourceKm':source_km,'allocatedKm':story['totals']['streetKm'],'outsideKm':km['__outside__'],'baselineKm':baseline['totals']['streetKm'],'neighborhoods':[{'name':h['name'],'oldKm':old[h['name']]['streetKm'],'newKm':h['streetKm'],'oldRate':old[h['name']]['perStreetKm'],'newRate':h['perStreetKm'],'oldType':old[h['name']]['type'],'newType':h['type']} for h in hoods], 'baselineAssociations':baseline['associations']}
+ audit={'schemaVersion':1,'method':'All paths clipped in EPSG:26915 against frozen full-resolution neighborhood rings; source SEGMENT_LENGTH feet allocated by clipped projected-length fractions. Shared boundary length split equally. Outside length retained separately. Final aggregate lengths rounded to 0.000001 km (1 mm) before derived statistics for cross-platform reproducibility; this is output precision, not a claim of source accuracy. No curb/parking-supply inference.', 'aggregation':'Sum ACS numerators / sum corresponding denominators; households for renters/noVehicle, persons in poverty universe for poverty, residents for age. Point estimates pooled; group MOE not inferred.', 'sourceHashes':{p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in inputs},'segments':len(streets['features']),'crossingSegments':crossing,'multipartSegments':multipart,'skipped':skipped,'sourceKm':source_km,'allocatedKm':story['totals']['streetKm'],'outsideKm':km['__outside__'],'baselineKm':baseline['totals']['streetKm'],'neighborhoods':[{'name':h['name'],'oldKm':old[h['name']]['streetKm'],'newKm':h['streetKm'],'oldRate':old[h['name']]['perStreetKm'],'newRate':h['perStreetKm'],'oldType':old[h['name']]['type'],'newType':h['type']} for h in hoods], 'baselineAssociations':baseline['associations']}
  story['measurement']=audit;story['definitions']['streetKm']=audit['method'];story['definitions']['groupContext']=audit['aggregation'];context['streetMethod']=audit['method']
  write('static/data/story.json',story);write('static/data/neighborhood-context.json',context);write('output/fp4-measurement/audit.json',audit)
  with (ROOT/'output/fp4-measurement/neighborhood-comparison.csv').open('w',newline='',encoding='utf-8') as f:
