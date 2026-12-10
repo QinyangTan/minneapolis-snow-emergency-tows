@@ -66,7 +66,7 @@
     <details><summary>Read exact group shares</summary><table><thead><tr><th>Group</th><th>Street share</th><th>Snow share</th><th>Police-stop share</th></tr></thead><tbody>{#each (view==='types'?story.neighborhoodTypes:story.povertyGroups) as row,i}<tr><th>{row.type ?? ['Richest fifth','Second','Middle','Fourth','Poorest fifth'][i]}</th><td>{number(row.streetShare,'%')}</td><td>{number(row.snowShare,'%')}</td><td>{number(row.ordinaryShare,'%')}</td></tr>{/each}</tbody></table></details>
   {:else if view.startsWith('scatter')}
     <p>X: {(X_ATTRIBUTES as Record<string,string>)[xKey]}. Y: snow tows per street-km (square-root scale). Dot size: residents.</p>
-    <details><summary>Read correlations and uncertainty</summary><ul>{#each story.associations as row}<li>{row.label}: ρ {number(row.rho)}; 95% interval {number(row.low)} to {number(row.high)}.</li>{/each}</ul></details>
+    <details><summary>Read correlations and uncertainty</summary><ul>{#each story.associations as row}<li>{row.label}: ρ {number(row.rho)}; 95% neighborhood-bootstrap interval {number(row.low)} to {number(row.high)}.</li>{/each}</ul></details>
   {/if}
 </div>
 <style>

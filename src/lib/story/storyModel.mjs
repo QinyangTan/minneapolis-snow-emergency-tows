@@ -41,8 +41,8 @@ export const steps = [
     title: 'The biggest swings',
     body: 'Marcy Holmes gains 9.6 points of share in storms; Jordan loses 5.9. Click a row to follow that neighborhood for the rest of the page.' },
   { id: 'types', scene: 4, sceneTitle: 'Why', view: 'types', question: 'Why there?', answer: true,
-    title: 'Young renter areas: 11% of streets, 28% of snow tows',
-    body: 'We grouped 86 neighborhoods with usable context into five types. Each star shows a type’s profile. Homeowner and family areas have 46% of the street length and 11% of snow tows. These are neighborhood associations, not evidence that a resident characteristic causes towing.' },
+    title: 'Neighborhood types: street share and tow share',
+    body: 'Each star shows a type’s profile. Group percentages use the matching ACS universe. These are neighborhood associations, not evidence that a resident characteristic causes towing.' },
   { id: 'scatter', scene: 4, view: 'scatter',
     title: 'Fewer cars per home, more tows per street',
     body: 'Each dot is a neighborhood, moved here from the map. Further right: more homes without a car. Higher: more snow tows per kilometer of street. Color is the neighborhood type.' },
@@ -214,7 +214,7 @@ export function measurementNarrative(story) {
  return {
   title:`Young renter areas: ${pct(young.streetShare)}% of streets, ${pct(young.snowShare)}% of snow tows`,
   types:`Across ${types.reduce((n,t)=>n+t.neighborhoods,0)} neighborhoods with usable context, young renter areas have ${pct(young.streetShare)}% of streets and ${pct(young.snowShare)}% of snow tows. Homeowner and family areas have ${pct(home.streetShare)}% and ${pct(home.snowShare)}%, respectively. These are neighborhood associations, not causes.`,
-  association:`${strongest.label} has the strongest positive association among tested indicators (ρ = ${strongest.rho.toFixed(2)}). Street length has ρ = ${street.rho.toFixed(2)}. These associations do not establish causation; check sample and ACS sensitivity below.`
+  association:`${strongest.label} has the strongest positive association among tested indicators (ρ = ${strongest.rho.toFixed(2)}). Street length has ρ = ${street.rho.toFixed(2)}. ${story.robustness ? `For ${strongest.label.toLowerCase()}, retaining High/Medium ACS reliability gives ρ = ${story.robustness.indicators.find(i=>i.label===strongest.label)?.reliableRho?.toFixed(2) ?? 'unavailable'}.` : ''} These associations do not establish causation; check sample and ACS sensitivity below.`
  };
 }
 export function measuredSteps(story){const text=measurementNarrative(story);return steps.map(s=>s.id==='types'?{...s,title:text.title,body:text.types}:s.id==='scatter-notes'?{...s,body:text.association}:s);}

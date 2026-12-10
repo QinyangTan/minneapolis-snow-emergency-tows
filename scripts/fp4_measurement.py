@@ -83,4 +83,7 @@ def main():
  with (ROOT/'output/fp4-measurement/neighborhood-comparison.csv').open('w',newline='',encoding='utf-8') as f:
   writer=csv.DictWriter(f,fieldnames=list(audit['neighborhoods'][0]));writer.writeheader();writer.writerows(audit['neighborhoods'])
  print(json.dumps({k:audit[k] for k in ['segments','crossingSegments','multipartSegments','sourceKm','allocatedKm','outsideKm']},indent=2));print('Skipped:',len(skipped));print('Associations:',[(a['key'],round(a['rho'],3)) for a in associations]);print('Types:',[(t['type'],t['neighborhoods'],round(t['streetShare'],1),round(t['snowShare'],1)) for t in types])
-if __name__=='__main__':main()
+if __name__=='__main__':
+ main()
+ from fp4_robustness import main as update_robustness
+ update_robustness()

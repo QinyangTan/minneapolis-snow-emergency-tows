@@ -195,3 +195,6 @@ print(f"story.json: {len(storms)} storms, {len(quarantined)} quarantined, {len(h
 # Apply current offline measurement correction after exporting legacy tables.
 from fp4_measurement import main as correct_measurement
 correct_measurement()
+
+from fp4_robustness import main as update_robustness
+update_robustness()

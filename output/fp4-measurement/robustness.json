@@ -1,0 +1,1490 @@
+{
+  "schemaVersion": 1,
+  "method": "Spearman rank association of neighborhood ACS point estimates with mapped snow tows per corrected street-km. Leave-one-event-out removes each mapped event in turn; reliability subset retains High/Medium for the chosen indicator. Scenarios are descriptive, not confidence intervals or representative resamples.",
+  "baselineMapped": 5355,
+  "baselineTop10": [
+    "Steven's Square - Loring Heights",
+    "East Bde Maka Ska",
+    "South Uptown",
+    "Marcy Holmes",
+    "Powderhorn Park",
+    "Loring Park",
+    "Lyndale",
+    "Corcoran",
+    "Whittier",
+    "Bancroft"
+  ],
+  "indicators": [
+    {
+      "key": "noVehicle",
+      "label": "Households without a vehicle",
+      "rho": 0.47029344954194446,
+      "n": 86,
+      "reliableRho": 0.20988324821231233,
+      "reliableN": 51,
+      "excludedN": 35,
+      "omitMin": 0.4323291506902714,
+      "omitMax": 0.4822847097743978
+    },
+    {
+      "key": "renters",
+      "label": "Renter households",
+      "rho": 0.3531595547979666,
+      "n": 86,
+      "reliableRho": 0.2765658672159246,
+      "reliableN": 80,
+      "excludedN": 6,
+      "omitMin": 0.30504435077565784,
+      "omitMax": 0.3710372580527535
+    },
+    {
+      "key": "poverty",
+      "label": "People below poverty",
+      "rho": 0.3079335290391638,
+      "n": 86,
+      "reliableRho": 0.1807783695442122,
+      "reliableN": 69,
+      "excludedN": 17,
+      "omitMin": 0.26212093601353786,
+      "omitMax": 0.32872473704964567
+    },
+    {
+      "key": "age1824",
+      "label": "Residents aged 18–24",
+      "rho": 0.26509626831522054,
+      "n": 86,
+      "reliableRho": 0.13378528139428364,
+      "reliableN": 62,
+      "excludedN": 24,
+      "omitMin": 0.22109767123045623,
+      "omitMax": 0.28110701290782614
+    }
+  ],
+  "omitEvents": [
+    {
+      "id": "Dover",
+      "label": "Dover (2022/23)",
+      "removedMapped": 622,
+      "remainingMapped": 4733,
+      "top10": [
+        "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
+        "South Uptown",
+        "Marcy Holmes",
+        "Loring Park",
+        "Powderhorn Park",
+        "Lyndale",
+        "Corcoran",
+        "Whittier",
+        "Como"
+      ],
+      "top10Overlap": 9,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.4782545483420983,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.36499051664198745,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.31331178072290045,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.2715872457648364,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Jane",
+      "label": "Jane (2022/23)",
+      "removedMapped": 575,
+      "remainingMapped": 4780,
+      "top10": [
+        "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
+        "South Uptown",
+        "Marcy Holmes",
+        "Loring Park",
+        "Powderhorn Park",
+        "Lyndale",
+        "Corcoran",
+        "Whittier",
+        "Bancroft"
+      ],
+      "top10Overlap": 10,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.4822847097743978,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.3609017972034402,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.3280067087392087,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.2738204536599249,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Lourdes",
+      "label": "Lourdes (2022/23)",
+      "removedMapped": 424,
+      "remainingMapped": 4931,
+      "top10": [
+        "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
+        "South Uptown",
+        "Marcy Holmes",
+        "Powderhorn Park",
+        "Loring Park",
+        "Lyndale",
+        "Corcoran",
+        "Whittier",
+        "Near - North"
+      ],
+      "top10Overlap": 9,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.45631938249940035,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.3361832720601112,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.29233574311984395,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.2567119862956346,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Northrop",
+      "label": "Northrop (2022/23)",
+      "removedMapped": 453,
+      "remainingMapped": 4902,
+      "top10": [
+        "East Bde Maka Ska",
+        "Steven's Square - Loring Heights",
+        "South Uptown",
+        "Marcy Holmes",
+        "Powderhorn Park",
+        "Loring Park",
+        "Lyndale",
+        "Corcoran",
+        "Near - North",
+        "Bancroft"
+      ],
+      "top10Overlap": 9,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.47497444124173077,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.3710372580527535,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.3129372163716731,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.2598252758300415,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Victory 1",
+      "label": "Victory 1 (2022/23)",
+      "removedMapped": 496,
+      "remainingMapped": 4859,
+      "top10": [
+        "East Bde Maka Ska",
+        "Steven's Square - Loring Heights",
+        "South Uptown",
+        "Marcy Holmes",
+        "Loring Park",
+        "Powderhorn Park",
+        "Lyndale",
+        "Corcoran",
+        "Near - North",
+        "Whittier"
+      ],
+      "top10Overlap": 9,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.453581220714037,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.34186721099681255,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.27957048490984365,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.24874314167341544,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Howard",
+      "label": "Howard (2024/25)",
+      "removedMapped": 662,
+      "remainingMapped": 4693,
+      "top10": [
+        "East Bde Maka Ska",
+        "Steven's Square - Loring Heights",
+        "South Uptown",
+        "Marcy Holmes",
+        "Loring Park",
+        "Powderhorn Park",
+        "Corcoran",
+        "Lyndale",
+        "Whittier",
+        "Bancroft"
+      ],
+      "top10Overlap": 10,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.4323291506902714,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.33612999723786047,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.26212093601353786,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.2261366988162638,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Bridge",
+      "label": "Bridge (2025/26)",
+      "removedMapped": 846,
+      "remainingMapped": 4509,
+      "top10": [
+        "East Bde Maka Ska",
+        "South Uptown",
+        "Steven's Square - Loring Heights",
+        "Marcy Holmes",
+        "Powderhorn Park",
+        "Loring Park",
+        "Lyndale",
+        "Corcoran",
+        "Bancroft",
+        "Whittier"
+      ],
+      "top10Overlap": 10,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.4733434646884343,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.3694292969566751,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.32872473704964567,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.28110701290782614,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Glenwood",
+      "label": "Glenwood (2025/26)",
+      "removedMapped": 715,
+      "remainingMapped": 4640,
+      "top10": [
+        "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
+        "South Uptown",
+        "Marcy Holmes",
+        "Powderhorn Park",
+        "Loring Park",
+        "Lyndale",
+        "Corcoran",
+        "Bancroft",
+        "Near - North"
+      ],
+      "top10Overlap": 9,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.45204574824917604,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.33602607846412197,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.29377837335879,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.24748728323890476,
+          "n": 86
+        }
+      }
+    },
+    {
+      "id": "Jefferson",
+      "label": "Jefferson (2025/26)",
+      "removedMapped": 562,
+      "remainingMapped": 4793,
+      "top10": [
+        "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
+        "South Uptown",
+        "Marcy Holmes",
+        "Powderhorn Park",
+        "Loring Park",
+        "Lyndale",
+        "Corcoran",
+        "Whittier",
+        "St. Anthony West"
+      ],
+      "top10Overlap": 9,
+      "associations": {
+        "noVehicle": {
+          "rho": 0.461701286698218,
+          "n": 86
+        },
+        "renters": {
+          "rho": 0.30504435077565784,
+          "n": 86
+        },
+        "poverty": {
+          "rho": 0.308821054388084,
+          "n": 86
+        },
+        "age1824": {
+          "rho": 0.22109767123045623,
+          "n": 86
+        }
+      }
+    }
+  ],
+  "thresholds": [
+    {
+      "id": "student-20",
+      "label": "student cutoff 25% → 20%",
+      "rules": {
+        "student": 20,
+        "renter": 60,
+        "poverty": 20,
+        "homeowner": 40
+      },
+      "changed": [
+        "Lowry Hill East"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 7,
+          "snowShare": 16.58263305322129,
+          "streetShare": 9.596120116379447,
+          "perStreetKm": 4.746862102960653
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 12,
+          "snowShare": 26.85340802987862,
+          "streetShare": 9.76243130707063,
+          "perStreetKm": 7.555969919611132
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 16,
+          "snowShare": 26.349206349206348,
+          "streetShare": 18.955325904568834,
+          "perStreetKm": 3.818432196193697
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 14,
+          "snowShare": 16.974789915966387,
+          "streetShare": 14.605081188700778,
+          "perStreetKm": 3.192634724914074
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 37,
+          "snowShare": 13.239962651727357,
+          "streetShare": 47.081041483280316,
+          "perStreetKm": 0.7724840110531531
+        }
+      ]
+    },
+    {
+      "id": "student-30",
+      "label": "student cutoff 25% → 30%",
+      "rules": {
+        "student": 30,
+        "renter": 60,
+        "poverty": 20,
+        "homeowner": 40
+      },
+      "changed": [],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 13,
+          "snowShare": 28.235294117647058,
+          "streetShare": 10.730157441473633,
+          "perStreetKm": 7.22828091117945
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 16,
+          "snowShare": 26.349206349206348,
+          "streetShare": 18.955325904568834,
+          "perStreetKm": 3.818432196193697
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 14,
+          "snowShare": 16.974789915966387,
+          "streetShare": 14.605081188700778,
+          "perStreetKm": 3.192634724914074
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 37,
+          "snowShare": 13.239962651727357,
+          "streetShare": 47.081041483280316,
+          "perStreetKm": 0.7724840110531531
+        }
+      ]
+    },
+    {
+      "id": "renter-55",
+      "label": "renter cutoff 60% → 55%",
+      "rules": {
+        "student": 25,
+        "renter": 55,
+        "poverty": 20,
+        "homeowner": 40
+      },
+      "changed": [
+        "Cedar - Isles - Dean",
+        "Downtown East",
+        "Lowry Hill",
+        "Sheridan",
+        "Windom Park"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 18,
+          "snowShare": 31.279178338001866,
+          "streetShare": 15.762604205958876,
+          "perStreetKm": 5.450999798276617
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 16,
+          "snowShare": 26.349206349206348,
+          "streetShare": 18.955325904568834,
+          "perStreetKm": 3.818432196193697
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 9,
+          "snowShare": 13.930905695611578,
+          "streetShare": 9.572634424215536,
+          "perStreetKm": 3.9975755396644
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 37,
+          "snowShare": 13.239962651727357,
+          "streetShare": 47.081041483280316,
+          "perStreetKm": 0.7724840110531531
+        }
+      ]
+    },
+    {
+      "id": "renter-65",
+      "label": "renter cutoff 60% → 65%",
+      "rules": {
+        "student": 25,
+        "renter": 65,
+        "poverty": 20,
+        "homeowner": 40
+      },
+      "changed": [
+        "East Bde Maka Ska",
+        "East Isles"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 11,
+          "snowShare": 23.15592903828198,
+          "streetShare": 9.642295611714466,
+          "perStreetKm": 6.596758245358471
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 16,
+          "snowShare": 26.349206349206348,
+          "streetShare": 18.955325904568834,
+          "perStreetKm": 3.818432196193697
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 16,
+          "snowShare": 22.054154995331466,
+          "streetShare": 15.692943018459946,
+          "perStreetKm": 3.860422383447453
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 37,
+          "snowShare": 13.239962651727357,
+          "streetShare": 47.081041483280316,
+          "perStreetKm": 0.7724840110531531
+        }
+      ]
+    },
+    {
+      "id": "poverty-15",
+      "label": "poverty cutoff 20% → 15%",
+      "rules": {
+        "student": 25,
+        "renter": 60,
+        "poverty": 15,
+        "homeowner": 40
+      },
+      "changed": [
+        "Bryant",
+        "Corcoran",
+        "Holland",
+        "Loring Park",
+        "Marshall Terrace",
+        "Powderhorn Park",
+        "Shingle Creek",
+        "Steven's Square - Loring Heights",
+        "Webber - Camden",
+        "Wenonah",
+        "Windom"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 11,
+          "snowShare": 16.88141923436041,
+          "streetShare": 8.95449801616698,
+          "perStreetKm": 5.178649416156051
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 27,
+          "snowShare": 49.93464052287582,
+          "streetShare": 30.543027617638796,
+          "perStreetKm": 4.490954379001
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 9,
+          "snowShare": 6.38655462184874,
+          "streetShare": 9.156687719320486,
+          "perStreetKm": 1.9159184874418307
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 33,
+          "snowShare": 11.596638655462185,
+          "streetShare": 42.717392664897304,
+          "perStreetKm": 0.7457206828666246
+        }
+      ]
+    },
+    {
+      "id": "poverty-25",
+      "label": "poverty cutoff 20% → 25%",
+      "rules": {
+        "student": 25,
+        "renter": 60,
+        "poverty": 25,
+        "homeowner": 40
+      },
+      "changed": [
+        "Beltrami",
+        "Camden Industrial",
+        "Lyndale",
+        "Seward",
+        "Whittier",
+        "Willard - Hay"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 16,
+          "snowShare": 37.19887955182073,
+          "streetShare": 15.187478590436838,
+          "perStreetKm": 6.7281084101285105
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 10,
+          "snowShare": 13.53874883286648,
+          "streetShare": 11.732666377933995,
+          "perStreetKm": 3.169790870982455
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 16,
+          "snowShare": 20.765639589169,
+          "streetShare": 17.125641706181337,
+          "perStreetKm": 3.3307900515180657
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 38,
+          "snowShare": 13.295985060690944,
+          "streetShare": 47.325819343471395,
+          "perStreetKm": 0.7717402961034573
+        }
+      ]
+    },
+    {
+      "id": "homeowner-35",
+      "label": "homeowner cutoff 40% → 35%",
+      "rules": {
+        "student": 25,
+        "renter": 60,
+        "poverty": 20,
+        "homeowner": 35
+      },
+      "changed": [
+        "East Harriet",
+        "Hiawatha",
+        "King Field",
+        "McKinley"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 13,
+          "snowShare": 28.235294117647058,
+          "streetShare": 10.730157441473633,
+          "perStreetKm": 7.22828091117945
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 16,
+          "snowShare": 26.349206349206348,
+          "streetShare": 18.955325904568834,
+          "perStreetKm": 3.818432196193697
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 18,
+          "snowShare": 20.18674136321195,
+          "streetShare": 20.113177980684704,
+          "perStreetKm": 2.756984487834026
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 33,
+          "snowShare": 10.028011204481793,
+          "streetShare": 41.57294469129639,
+          "perStreetKm": 0.6626021236540913
+        }
+      ]
+    },
+    {
+      "id": "homeowner-45",
+      "label": "homeowner cutoff 40% → 45%",
+      "rules": {
+        "student": 25,
+        "renter": 60,
+        "poverty": 20,
+        "homeowner": 45
+      },
+      "changed": [
+        "Marshall Terrace"
+      ],
+      "groups": [
+        {
+          "type": "Student area",
+          "neighborhoods": 6,
+          "snowShare": 15.200746965452847,
+          "streetShare": 8.628393981976442,
+          "perStreetKm": 4.83931356095506
+        },
+        {
+          "type": "Young renter area",
+          "neighborhoods": 13,
+          "snowShare": 28.235294117647058,
+          "streetShare": 10.730157441473633,
+          "perStreetKm": 7.22828091117945
+        },
+        {
+          "type": "Lower-income area",
+          "neighborhoods": 16,
+          "snowShare": 26.349206349206348,
+          "streetShare": 18.955325904568834,
+          "perStreetKm": 3.818432196193697
+        },
+        {
+          "type": "Mixed area",
+          "neighborhoods": 13,
+          "snowShare": 16.65732959850607,
+          "streetShare": 13.877020420107597,
+          "perStreetKm": 3.2972961257211013
+        },
+        {
+          "type": "Homeowner / family area",
+          "neighborhoods": 38,
+          "snowShare": 13.557422969187675,
+          "streetShare": 47.8091022518735,
+          "perStreetKm": 0.7789603592392689
+        }
+      ]
+    }
+  ],
+  "classificationUncertainty": [
+    {
+      "name": "Armatage",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Audubon Park",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Bancroft",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Beltrami",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Bottineau",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Bryant",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Bryn - Mawr",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Camden Industrial",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Cedar - Isles - Dean",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Cedar Riverside",
+      "type": "Student area",
+      "possibleTypes": [
+        "Student area"
+      ]
+    },
+    {
+      "name": "Central",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Cleveland",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Columbia Park",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Como",
+      "type": "Student area",
+      "possibleTypes": [
+        "Student area"
+      ]
+    },
+    {
+      "name": "Cooper",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Corcoran",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Diamond Lake",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Downtown East",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Downtown West",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "East Bde Maka Ska",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "East Harriet",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "East Isles",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "East Phillips",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Elliot Park",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Ericsson",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Field",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Folwell",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Fulton",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Hale",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Harrison",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Hawthorne",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Hiawatha",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Holland",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Howe",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Humboldt Industrial Area",
+      "type": null,
+      "possibleTypes": null
+    },
+    {
+      "name": "Jordan",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Keewaydin",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Kenny",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Kenwood",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "King Field",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Lind - Bohanon",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Linden Hills",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Logan Park",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Longfellow",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Loring Park",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Lowry Hill",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Lowry Hill East",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Student area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Lyndale",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Lynnhurst",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Marcy Holmes",
+      "type": "Student area",
+      "possibleTypes": [
+        "Student area"
+      ]
+    },
+    {
+      "name": "Marshall Terrace",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "McKinley",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Mid - City Industrial",
+      "type": "Student area",
+      "possibleTypes": [
+        "Student area"
+      ]
+    },
+    {
+      "name": "Midtown Phillips",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Minnehaha",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Morris Park",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Near - North",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Nicollet Island - East Bank",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "North Loop",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Northeast Park",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Northrop",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Page",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Phillips West",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Powderhorn Park",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Prospect Park - East River Road",
+      "type": "Student area",
+      "possibleTypes": [
+        "Student area"
+      ]
+    },
+    {
+      "name": "Regina",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Seward",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Sheridan",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Shingle Creek",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "South Uptown",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "St. Anthony East",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "St. Anthony West",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Student area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Standish",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Steven's Square - Loring Heights",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Sumner - Glenwood",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Mixed area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Tangletown",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "University of Minnesota",
+      "type": "Student area",
+      "possibleTypes": [
+        "Student area"
+      ]
+    },
+    {
+      "name": "Ventura Village",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Victory",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Waite Park",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area"
+      ]
+    },
+    {
+      "name": "Webber - Camden",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "Wenonah",
+      "type": "Homeowner / family area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area"
+      ]
+    },
+    {
+      "name": "West Maka Ska",
+      "type": "Young renter area",
+      "possibleTypes": [
+        "Student area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Whittier",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Lower-income area",
+        "Young renter area"
+      ]
+    },
+    {
+      "name": "Willard - Hay",
+      "type": "Lower-income area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Windom",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Homeowner / family area",
+        "Lower-income area",
+        "Mixed area"
+      ]
+    },
+    {
+      "name": "Windom Park",
+      "type": "Mixed area",
+      "possibleTypes": [
+        "Mixed area",
+        "Young renter area"
+      ]
+    }
+  ],
+  "uncertaintyNote": "Possible classifications allow each available ACS trait to range independently over estimate ± published MOE, clipped to 0–100%. This is a sensitivity envelope, not a joint confidence region or probability. Missing MOE is unavailable, never zero. Different indicator vintages remain unchanged.",
+  "inputHashes": {
+    "static/data/neighborhoods.geojson": "a5bfa1f9786cc84395f76f1729e9c3c72479669b4eb2ac690ff2b94c3a548aa7",
+    "static/data/summary.json": "4b8b53ea92206ea6d69bb292637791d9cec35aaeb9106e27a3a17c0e8502e978"
+  },
+  "measurementHash": "8f09d919152448609d6d91369ecb67cff1561ff26042ac5982ea61f720121049"
+}
