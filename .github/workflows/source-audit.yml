@@ -26,6 +26,21 @@ jobs:
         run: python scripts/data_pipeline.py check
       - name: Validate contracts, fingerprints and historical coverage
         run: node scripts/check-data-release.mjs && node --test tests/test_data_loading.mjs tests/test_history.mjs
+      - name: Preserve regenerated outputs for failure diagnosis
+        if: failure()
+        run: |
+          python scripts/data_pipeline.py build
+          mkdir -p artifacts/audit-diff
+          git diff --stat > artifacts/audit-diff/summary.txt
+          cp -r output/fp4-measurement artifacts/audit-diff/measurement
+          cp static/data/story.json static/data/neighborhood-context.json static/data/dataset-manifest.json config/data-release.json artifacts/audit-diff/
+      - name: Upload failure diagnostics
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-audit-diagnostics
+          path: artifacts/audit-diff/
+          retention-days: 7
       - name: Upload aggregate audit evidence
         uses: actions/upload-artifact@v4
         with:
