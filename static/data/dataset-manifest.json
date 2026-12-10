@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "release": "f0ea1a049c706707627cc204dc17462f32f1e4fc47663751f020f70d03496d3f",
+  "files": {
+    "summary.json": {
+      "sha256": "4b8b53ea92206ea6d69bb292637791d9cec35aaeb9106e27a3a17c0e8502e978",
+      "bytes": 13107
+    },
+    "neighborhoods.geojson": {
+      "sha256": "a5bfa1f9786cc84395f76f1729e9c3c72479669b4eb2ac690ff2b94c3a548aa7",
+      "bytes": 771994
+    },
+    "story.json": {
+      "sha256": "fed5aa0c6dc20d6c6c11da4eb9f5f6dd06233e614fd19e1baf30f458eb5473df",
+      "bytes": 45434
+    },
+    "neighborhood-context.json": {
+      "sha256": "0d15ff9230582b339f4aef9eb1f74b67d4c158f14fe7eb948684cd7391345dea",
+      "bytes": 44139
+    },
+    "fp2-context.json": {
+      "sha256": "16c53672a8b62dd7069966ec12259515568c8d5cbee01d2f5d9a4b9058428308",
+      "bytes": 106886
+    },
+    "fp2-geography.json": {
+      "sha256": "50530121f324969a7a7d6c58f63b95ec450ddfd6dbfb5eb994c967d5dfc034e8",
+      "bytes": 262332
+    }
+  }
+}

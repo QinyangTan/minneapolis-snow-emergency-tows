@@ -1,6 +1,8 @@
 <script lang="ts">
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
+  import DataStatus from '$lib/DataStatus.svelte';
+  import { loadDataset, dataErrorMessage } from '$lib/dataLoader.mjs';
   import SampleGuide from '$lib/SampleGuide.svelte';
   import SourcesCredits from '$lib/SourcesCredits.svelte';
   import CameraDayControl from '$lib/CameraDayControl.svelte';
@@ -19,7 +21,6 @@
   import { contextRows, contextDomain, type ContextMeasure, type ContextAttribute, type NeighborhoodContextData } from '$lib/neighborhoodContext.mjs';
   import { countInScope, eventDays, shares, type NeighborhoodGeoJSON } from '$lib/analytics';
   import {
-    preliminaryDays, preliminaryEvents,
     type DayRow, type EventRow, type Summary
   } from '$lib/preliminary';
 
@@ -35,9 +36,11 @@
   let neighborhoodContext: NeighborhoodContextData | null = null;
   let contextMeasure: ContextMeasure = 'street';
   let story: any = null;
-  let storyError = '';
+  let loading = true;
+  let request: AbortController | null = null;
+  let generation = 0;
   let contextAttribute: ContextAttribute = 'renters';
-  let contextError = '';
+
   const measureLabels = { count: 'Observed tow records', residents: 'Records per 1,000 residents', area: 'Records per km²', street: 'Records per street-km' };
 
   const rules = [
@@ -47,58 +50,25 @@
   ];
   const fmt = new Intl.NumberFormat('en-US');
 
-  onMount(() => {
-    (async () => {
-      try {
-        const [a, b] = await Promise.all([
-          fetch(`${base}/data/summary.json`),
-          fetch(`${base}/data/neighborhoods.geojson`)
-        ]);
-        if (a.status === 404 || b.status === 404) return; // deliberately show preliminary-only state
-        if (!a.ok || !b.ok) throw new Error('Generated data could not be loaded');
-        const nextSummary = await a.json();
-        const nextGeography = await b.json();
-        if (nextSummary.status !== 'recomputed-official-arcgis' ||
-            nextGeography.type !== 'FeatureCollection') throw new Error('Invalid processed data');
-        summary = nextSummary;
-        geography = nextGeography;
-      } catch (error) {
-        loadError = error instanceof Error ? error.message : String(error);
-      }
-    })();
-    loadNeighborhoodContext();
-    loadStory();
-  });
-
-  async function loadStory() {
-    storyError = '';
+  async function reload() {
+    const attempt = ++generation;
+    request?.abort(); request = new AbortController();
+    loading = true; loadError = '';
+    summary = null; geography = null; story = null; neighborhoodContext = null;
     try {
-      const response = await fetch(`${base}/data/story.json`);
-      if (!response.ok) throw new Error('Story data download failed');
-      const data = await response.json();
-      if (data.schemaVersion !== 1 || !Array.isArray(data.storms)) throw new Error('Invalid story data');
-      story = data;
-    } catch {
-      storyError = 'The story data could not be loaded.';
-    }
+      const result = await loadDataset(base, {signal: request.signal});
+      if (attempt !== generation) return;
+      summary = result.data['summary.json']; geography = result.data['neighborhoods.geojson'];
+      story = result.data['story.json']; neighborhoodContext = result.data['neighborhood-context.json'];
+      resetFilters();
+    } catch (error) { if (attempt === generation) loadError = dataErrorMessage(error); }
+    finally { if (attempt === generation) loading = false; }
   }
+  onMount(() => { reload(); return () => { generation++; request?.abort(); }; });
   function selectFromStory(name: string) { selectedNeighborhood = name; }
 
-  async function loadNeighborhoodContext() {
-    contextError = '';
-    try {
-      const response = await fetch(`${base}/data/neighborhood-context.json`);
-      if (!response.ok) throw new Error('Context download failed');
-      const data: NeighborhoodContextData = await response.json();
-      if (data.schemaVersion !== 1 || !Array.isArray(data.neighborhoods)) throw new Error('Invalid context data');
-      neighborhoodContext = data;
-    } catch {
-      contextError = 'Neighborhood context could not be loaded.';
-    }
-  }
-
-  $: events = (summary?.events ?? preliminaryEvents) as EventRow[];
-  $: overallDays = (summary?.days ?? preliminaryDays) as DayRow[];
+  $: events = (summary?.events ?? []) as EventRow[];
+  $: overallDays = (summary?.days ?? []) as DayRow[];
   $: chartDays = eventDays(summary, selectedEvent, overallDays);
   $: chartTotal = chartDays.reduce((total, row) => total + row.count, 0);
   $: maxDayCount = Math.max(1, ...chartDays.map((row) => row.count));
@@ -107,7 +77,7 @@
   $: titleScope = selectedEvent === 'all' ? 'all nine events' : selectedEvent;
   $: peakRow = chartDays.reduce((best,row)=>row.count>best.count?row:best,chartDays[0]);
   $: peakShare = (peakRow?.count??0)/Math.max(1,chartTotal)*100;
-  $: cityDays = summary?.days ?? preliminaryDays;
+  $: cityDays = summary?.days ?? [];
   $: overviewEvents = geography ? constellationRows(events, geography) : [];
   $: brushedEvents = overviewEvents.filter(event => event.day2Share*100 >= brushMin-1e-8 && event.day2Share*100 <= brushMax+1e-8);
   $: brushedEventIds = new Set(brushedEvents.map(event => event.id));
@@ -171,9 +141,9 @@
       <h1>THREE DAYS.<br />THREE RULES.<br /><em>ONE CITY.</em></h1>
       <p class="lead">Snow Emergency restrictions change by rule day and street type. <strong>Where do recorded snow-emergency tows concentrate, and how does their geography compare with winter police-stop tows?</strong></p>
       <div class="hero-meta">
-        <div><strong>{fmt.format(story?.totals?.stormTows ?? 27839)}</strong><span>storm tows, 2015–2025</span></div>
-        <div><strong>29</strong><span>selected three-day events</span></div>
-        <div><strong>87</strong><span>neighborhoods compared</span></div>
+        <div><strong>{story ? fmt.format(story.totals.stormTows) : '—'}</strong><span>storm tows, 2015–2025</span></div>
+        <div><strong>{story?.storms.length ?? '—'}</strong><span>selected three-day events</span></div>
+        <div><strong>{geography?.features.length ?? '—'}</strong><span>neighborhoods compared</span></div>
       </div>
       <a class="scroll-link" href="#story">START THE STORY ↓</a>
     </section>
@@ -183,18 +153,19 @@
       {#if summary}
         Regenerated City ArcGIS data · {new Date(summary.generated_at_utc).toLocaleDateString('en-US')} · {fmt.format(summary.unassigned_neighborhood_count ?? 0)} unassigned map points
       {:else}
-        FP1 preliminary data · October 5, 2026 · Awaiting automated source regeneration
+        {loading ? 'Verifying project data…' : 'Data unavailable — use Retry data below'}
       {/if}
       {#if loadError}<span class="error-text"> · {loadError}</span>{/if}
     </div>
 
+    <DataStatus {loading} error={loadError} retry={reload} />
+    <div class="data-content" hidden={!summary}>
     <div id="sample-guide">{#if story && summary}<SampleGuide {story} {summary} />{/if}</div>
 
     <div id="story" class="anchor-target">
     {#if story && geography}
       <ScrollStory {story} {geography} selected={selectedNeighborhood === 'all' ? null : selectedNeighborhood} onselect={selectFromStory} />
-    {:else if storyError}
-      <p class="focus-evidence-note" role="status">{storyError} <button type="button" onclick={loadStory}>Retry story</button></p>
+
     {:else}
       <p class="focus-evidence-note" role="status">Loading the story…</p>
     {/if}
@@ -279,8 +250,7 @@
       {#if geography && summary && neighborhoodContext}
         <NeighborhoodContext {geography} context={neighborhoodContext} {selectedEvent} {selectedDay} {selectedNeighborhood}
           measure={contextMeasure} measureLabel={measureLabels[contextMeasure]} bind:attribute={contextAttribute} on:select={event=>selectedNeighborhood=event.detail}/>
-      {:else if contextError}
-        <p class="focus-evidence-note" role="status">{contextError} <button type="button" onclick={loadNeighborhoodContext}>Retry context</button> The count map remains available.</p>
+
       {:else}<p class="focus-evidence-note" role="status">{neighborhoodContext ? 'Context needs verified neighborhood tow data.' : 'Loading neighborhood context…'}</p>{/if}
       <p class="focus-evidence-note">9 selected historic emergencies · City of Minneapolis tow records · unmatched locations excluded from mapped counts. Brushing highlights events; click one event to inspect its linked geography. No towing-risk or causal claims.</p>
     </section>
@@ -500,6 +470,7 @@
         <div><b>Street-km and statistics</b><p>Street-km sums Public Works centerline segments assigned by midpoint; it is not parkable curb length. Associations are Spearman rank correlations across 86 neighborhoods with 4,000-sample bootstrap 95% intervals. They describe neighborhoods, not causes or individual risk.</p></div>
       </div>
     </section>
+    </div>
     <SourcesCredits {summary} />
   </main>
 

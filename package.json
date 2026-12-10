@@ -22,7 +22,10 @@
     "qa:extension:live": "node scripts/test-google-maps-extension-live.mjs",
     "data:fp2": "python scripts/prepare-fp2.py && node scripts/prepare-fp2-geography.mjs && node scripts/analyze-fp2.mjs",
     "qa:fp2": "node --test tests/test_fp2.mjs",
-    "qa:fp4": "playwright test --config playwright.fp4.config.mjs"
+    "qa:fp4": "playwright test --config playwright.fp4.config.mjs",
+    "prebuild": "node scripts/build-data-manifest.mjs",
+    "predev": "node scripts/build-data-manifest.mjs",
+    "qa:data": "node scripts/build-data-manifest.mjs && node --test tests/test_data_loading.mjs"
   },
   "dependencies": {
     "@sveltejs/kit": "^2.20.0",

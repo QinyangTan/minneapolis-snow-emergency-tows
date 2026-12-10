@@ -1,13 +1,12 @@
 <script lang="ts">
-import {onMount} from 'svelte';
 import {base} from '$app/paths';
 import {geoMercator,geoPath} from 'd3-geo';
 import type {NeighborhoodGeoJSON} from './analytics';
 export let geography:NeighborhoodGeoJSON;
 export let selected:string;
-let data:any=null, error='', lens='income', tract='27053000101', site='';
+export let data:any;
+let error='', lens='income', tract='27053000101', site='';
 const fmt=(v:number|null)=>v==null?'Unavailable':v.toLocaleString('en-US');
-onMount(async()=>{try{const r=await fetch(`${base}/data/fp2-geography.json`);if(!r.ok)throw Error('Context source could not load');data=await r.json();}catch(e){error=String(e);}});
 $: if(selected) site='';
 $: projection=geoMercator().fitExtent([[12,12],[418,408]],geography as any);
 $: path=geoPath(projection);
