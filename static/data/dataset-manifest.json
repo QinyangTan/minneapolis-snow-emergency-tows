@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "release": "f0ea1a049c706707627cc204dc17462f32f1e4fc47663751f020f70d03496d3f",
+  "release": "158e79e0b7d46992a1fce0c232a122b42ab67802ce1714503d5a602c7c384845",
   "files": {
     "summary.json": {
       "sha256": "4b8b53ea92206ea6d69bb292637791d9cec35aaeb9106e27a3a17c0e8502e978",
@@ -11,12 +11,12 @@
       "bytes": 771994
     },
     "story.json": {
-      "sha256": "fed5aa0c6dc20d6c6c11da4eb9f5f6dd06233e614fd19e1baf30f458eb5473df",
-      "bytes": 45434
+      "sha256": "40465d9640580705819ca1701e8dc9984424eccdf613ceb9c79cfbd89ac756ea",
+      "bytes": 127782
     },
     "neighborhood-context.json": {
-      "sha256": "0d15ff9230582b339f4aef9eb1f74b67d4c158f14fe7eb948684cd7391345dea",
-      "bytes": 44139
+      "sha256": "5e068218627fa0fe76201acaca5bdfa3700640e53a16aad4b94a79aa246b3e7e",
+      "bytes": 48122
     },
     "fp2-context.json": {
       "sha256": "16c53672a8b62dd7069966ec12259515568c8d5cbee01d2f5d9a4b9058428308",

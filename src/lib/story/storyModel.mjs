@@ -202,3 +202,19 @@ export const X_ATTRIBUTES = {
   poverty: 'People below poverty (%)',
   age1824: 'Residents aged 18–24 (%)'
 };
+
+/** Bind affected story claims to the current verified calculations. */
+export function measurementNarrative(story) {
+ const types=story.neighborhoodTypes;
+ const young=types.find(t=>t.type==='Young renter area');
+ const home=types.find(t=>t.type==='Homeowner / family area');
+ const strongest=[...story.associations].sort((a,b)=>b.rho-a.rho)[0];
+ const street=story.associations.find(a=>a.key==='street_km');
+ const pct=v=>v.toFixed(1);
+ return {
+  title:`Young renter areas: ${pct(young.streetShare)}% of streets, ${pct(young.snowShare)}% of snow tows`,
+  types:`Across ${types.reduce((n,t)=>n+t.neighborhoods,0)} neighborhoods with usable context, young renter areas have ${pct(young.streetShare)}% of streets and ${pct(young.snowShare)}% of snow tows. Homeowner and family areas have ${pct(home.streetShare)}% and ${pct(home.snowShare)}%, respectively. These are neighborhood associations, not causes.`,
+  association:`${strongest.label} has the strongest positive association among tested indicators (ρ = ${strongest.rho.toFixed(2)}). Street length has ρ = ${street.rho.toFixed(2)}. These associations do not establish causation; check sample and ACS sensitivity below.`
+ };
+}
+export function measuredSteps(story){const text=measurementNarrative(story);return steps.map(s=>s.id==='types'?{...s,title:text.title,body:text.types}:s.id==='scatter-notes'?{...s,body:text.association}:s);}

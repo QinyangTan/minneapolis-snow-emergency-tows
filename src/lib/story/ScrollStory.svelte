@@ -2,11 +2,12 @@
   import { onMount, tick } from 'svelte';
   import ScopeNote from './ScopeNote.svelte';
   import StoryGraphic from './StoryGraphic.svelte';
-  import { steps } from './storyModel.mjs';
+  import { measuredSteps } from './storyModel.mjs';
 
   type Props = { story: any; geography: any; selected?: string | null; onselect?: (name: string) => void };
   let { story, geography, selected = null, onselect = () => {} }: Props = $props();
 
+  const steps = $derived(measuredSteps(story));
   let active = $state(0);
   let compact = $state(false);
   let reduced = $state(false);

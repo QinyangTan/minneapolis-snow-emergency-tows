@@ -1,0 +1,9 @@
+# FP4 measurement correction
+
+The web story now uses the frozen 13,021-record street snapshot and the full-resolution 87-neighborhood archive. Every path is projected into NAD83 / UTM zone 15N (EPSG:26915), partitioned at boundaries, and allocated in proportion to geometric length. The source SEGMENT_LENGTH (feet) remains the length basis. Portions exactly on a shared boundary split equally; outside length remains unassigned. No record was discarded. 1,558 records span neighborhoods and 409 have multiple geometry parts. Allocated 1,951.832835 km + outside 46.789533 km = source 1,998.622368 km. This does not measure parkable curb, historical street changes or source geocoding error.
+
+ACS neighborhood percentages use original counts and matching universe counts before rounding. Group metrics sum numerators and denominators (households, poverty-universe persons, residents as appropriate); missing observations are omitted from both. Source MOE, reliability and vintage remain visible and machine-readable. Group MOE is not inferred. McKinley crosses the 40% renter threshold under unrounded counts, changing homeowner-group tow share to 13.2%. Affected narrative values now derive from the data.
+
+Reproduce with Python and `pip install -r scripts/requirements-measurement.txt`, then `python scripts/fp4_measurement.py` and `node scripts/build-data-manifest.mjs`. All observation inputs are local and hashed. `output/fp4-measurement/baseline-story.json` is the immutable pre-correction comparison, while `audit.json` and CSV retain before/after values. Legacy FP2 output is historical and is not overwritten. The FP3 export invokes the correction before saving final web data. No new live observations are silently downloaded.
+
+Tests: five Python geometry/statistics cases; 12 focused Node cases; Svelte clean; subpath production build; two Edge mobile/narrative cases; inspected mobile screenshot. Frozen observation counts remain 5,355 mapped/5,423 city records.

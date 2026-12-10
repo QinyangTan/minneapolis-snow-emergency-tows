@@ -191,3 +191,7 @@ assert abs(sum(g['snowShare'] for g in groups) - 100) < 1e-6 and sum(g['neighbor
 assert all(r['streetKm'] for r in context['neighborhoods'])
 print(f"hours: {timed_tows} timed tows in {len(timed_storms)} storms; types: {[(t['type'], t['neighborhoods']) for t in types]}")
 print(f"story.json: {len(storms)} storms, {len(quarantined)} quarantined, {len(hoods)} neighborhoods, {len(groups)} poverty groups")
+
+# Apply current offline measurement correction after exporting legacy tables.
+from fp4_measurement import main as correct_measurement
+correct_measurement()

@@ -4,6 +4,7 @@
   import DataStatus from '$lib/DataStatus.svelte';
   import { loadDataset, dataErrorMessage } from '$lib/dataLoader.mjs';
   import SampleGuide from '$lib/SampleGuide.svelte';
+  import AnalysisChecks from '$lib/AnalysisChecks.svelte';
   import SourcesCredits from '$lib/SourcesCredits.svelte';
   import CameraDayControl from '$lib/CameraDayControl.svelte';
   import NeighborhoodMap from '$lib/NeighborhoodMap.svelte';
@@ -471,6 +472,7 @@
       </div>
     </section>
     </div>
+    {#if story}<AnalysisChecks {story} />{/if}
     <SourcesCredits {summary} />
   </main>
 

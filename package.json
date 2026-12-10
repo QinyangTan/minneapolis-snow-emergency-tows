@@ -25,7 +25,8 @@
     "qa:fp4": "playwright test --config playwright.fp4.config.mjs",
     "prebuild": "node scripts/build-data-manifest.mjs",
     "predev": "node scripts/build-data-manifest.mjs",
-    "qa:data": "node scripts/build-data-manifest.mjs && node --test tests/test_data_loading.mjs"
+    "qa:data": "node scripts/build-data-manifest.mjs && node --test tests/test_data_loading.mjs",
+    "data:precision": "python scripts/fp4_measurement.py && node scripts/build-data-manifest.mjs"
   },
   "dependencies": {
     "@sveltejs/kit": "^2.20.0",

@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import ScopeNote from './ScopeNote.svelte';
   import StoryGraphic from './StoryGraphic.svelte';
-  import { X_ATTRIBUTES } from './storyModel.mjs';
+  import { X_ATTRIBUTES, measurementNarrative } from './storyModel.mjs';
 
   type Props = { story: any; geography: any; selected?: string | null; onselect?: (name: string) => void };
   let { story, geography, selected = null, onselect = () => {} }: Props = $props();
@@ -54,7 +54,8 @@
   });
   let xKey = $state('noVehicle');
   let colorBy = $state<'type' | 'gap'>('type');
-  const info = $derived(views.find((v) => v.id === current) ?? views[0]);
+  const copy = $derived(measurementNarrative(story));
+  const info = $derived({...views.find(v=>v.id===current)??views[0], ...(current==='types'?{takeaway:copy.types}:current==='scatter-notes'?{takeaway:copy.association}:{})});
 </script>
 
 <section class="findings-explorer" aria-labelledby="explorer-title">

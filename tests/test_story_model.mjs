@@ -67,7 +67,12 @@ test('neighborhood types partition the city and keep the headline contrast', () 
   const renter = types.find(t => t.type === 'Young renter area');
   const home = types.find(t => t.type === 'Homeowner / family area');
   assert.ok(renter.snowShare > 2 * renter.streetShare);
-  assert.ok(home.streetShare > 40 && home.snowShare < 12);
+  assert.ok(home.streetShare > 3 * home.snowShare);
+  for (const t of types) {
+    const members=story.neighborhoods.filter(h=>h.type===t.type&&h.population);
+    assert.equal(t.neighborhoods,members.length);
+    assert.ok(Math.abs(t.snowShare-100*members.reduce((n,h)=>n+h.snowTows,0)/story.totals.mappedSnowTows)<1e-9);
+  }
 });
 
 test('glyph helpers produce one slice per value and spokes inside the radius', () => {
