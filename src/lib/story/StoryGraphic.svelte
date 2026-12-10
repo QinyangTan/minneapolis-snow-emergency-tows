@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
+  import MobileStoryDetails from './MobileStoryDetails.svelte';
   import { comparisonScales, mapColor, mapLegend } from './mapScales.mjs';
   import { geoMercator, geoPath } from 'd3-geo';
   import {
@@ -11,14 +13,39 @@
     story: any;
     geography: any;
     view: string;
+    replayToken?: number;
     xKey?: string;
     colorBy?: 'type' | 'gap';
     selected?: string | null;
     onselect?: (name: string) => void;
   };
-  let { story, geography, view, xKey = 'noVehicle', colorBy = 'type', selected = null, onselect = () => {} }: Props = $props();
+  let { story, geography, view: requestedView, replayToken = 0, xKey = 'noVehicle', colorBy = 'type', selected = null, onselect = () => {} }: Props = $props();
 
+  let compact = $state(false);
+  let replaying = $state(false);
+  let replayStart = $state('');
+  const view = $derived(replaying ? replayStart : requestedView);
+  const mapLayout = $derived(['map-snow','map-ordinary','map-gap','map-street','phillips','explore','glyphmap'].includes(requestedView));
+  onMount(() => {
+    const query = matchMedia('(max-width: 900px)');
+    const sync = () => compact = query.matches;
+    sync(); query.addEventListener('change', sync);
+    return () => query.removeEventListener('change', sync);
+  });
+  $effect(() => {
+    const token = replayToken;
+    const target = requestedView;
+    if (!token || matchMedia('(prefers-reduced-motion: reduce)').matches) { replaying = false; return; }
+    replayStart = target.startsWith('scatter') ? 'glyphmap' : target === 'map-snow' ? 'map-ordinary' : target.startsWith('map-') || target === 'phillips' || target === 'explore' ? 'map-snow' : target === 'year-slice' ? 'year' : '';
+    replaying = true;
+    let second = 0;
+    const first = requestAnimationFrame(() => {
+      second = requestAnimationFrame(() => { replaying = false; });
+    });
+    return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
+  });
   let hover = $state('');
+  $effect(() => { requestedView; hover = ''; });
   const dayColor = DAY_COLORS as Record<number, string>;
   const xAttr = X_ATTRIBUTES as Record<string, string>;
   const signed = (v: number, digits = 1) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(digits);
@@ -120,8 +147,11 @@
   }
 </script>
 
-<figure class="story-graphic">
-  <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`Scroll story chart: ${view}`}>
+<figure class="story-graphic" class:replay-reset={replaying}>
+  {#if compact && !mapLayout}<p class="chart-pan-hint">Swipe across the chart for full-size labels. Exact values are below.</p>{/if}
+  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to pan the full-size chart.) -->
+  <div class="chart-viewport" class:wide-chart={compact && !mapLayout} tabindex={compact && !mapLayout ? 0 : undefined} role="region" aria-label="Chart viewport">
+  <svg viewBox={`0 0 ${compact && mapLayout ? 480 : W} ${H}`} role="group" aria-label={`Scroll story chart: ${view}`}>
     <!-- YEAR BARS -->
     <g class="layer" class:on={isYear} aria-hidden={!isYear}>
       <text x="130" y="70" class="chart-title">Public-street tows per year · snow-emergency slice</text>
@@ -394,6 +424,8 @@
       </g>
     </g>
   </svg>
+  </div>
+  {#if compact}<MobileStoryDetails {story} view={requestedView} {selected} {onselect} {xKey} {colorBy} />{/if}
   {#if isMap}<p class="map-scale-note">{metric === 'snow' || metric === 'ordinary' ? `Both share maps use the same 0–${scales.share}% range and colors. Snow: 5,355 mapped records from nine events. Comparison: 1,332 winter police-stop tows, not all ordinary towing.` : metric === 'gap' ? 'Difference in percentage points: snow share minus police-stop tow share. Blue is positive, orange is negative; zero is neutral.' : 'Street intensity uses public street centerline length, not parkable curb length.'} Pale gray means unavailable data.</p>{/if}
   <figcaption class="readout" aria-live="polite">{hover || 'Hover, tap or tab to any mark for its exact values.'}</figcaption>
 </figure>
@@ -401,7 +433,17 @@
 <style>
   .map-scale-note { font-size: 13px; line-height: 1.5; color: #38566d; margin: 8px 0; }
   .story-graphic { margin: 0; background: #ffffff; border: 1px solid #d5e2ec; border-radius: 10px; padding: 10px 12px 12px; }
-  svg { width: 100%; height: auto; display: block; overflow: visible; }
+  .replay-reset .layer, .replay-reset .fade, .replay-reset .grow-x, .replay-reset .grow-y, .replay-reset .grow-x-left, .replay-reset .column, .replay-reset .area, .replay-reset .dot { transition:none!important; }
+  .chart-viewport { min-width:0; }
+  .chart-viewport:focus-visible { outline:3px solid #a8343e;outline-offset:2px; }
+  .chart-pan-hint { font-size:14px;line-height:1.5;color:#38566d; }
+  svg { width: 100%; height: auto; display: block; overflow: hidden; }
+  @media(max-width:900px) {
+    .wide-chart { overflow-x:auto;overscroll-behavior-x:contain; }
+    .wide-chart svg { width:760px;max-width:none; }
+    .readout,.map-scale-note { font-size:14px;line-height:1.6;overflow-wrap:anywhere; }
+    .story-graphic { min-width:0; }
+  }
   .layer { opacity: 0; transition: opacity 500ms ease; pointer-events: none; }
   .layer.on { opacity: 1; pointer-events: auto; }
   .dots { pointer-events: auto; }

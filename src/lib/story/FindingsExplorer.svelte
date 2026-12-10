@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onMount } from 'svelte';
   import StoryGraphic from './StoryGraphic.svelte';
   import { X_ATTRIBUTES } from './storyModel.mjs';
 
@@ -42,6 +43,14 @@
   ];
 
   let current = $state('storms-snow');
+  let replayToken = $state(0);
+  let reduced = $state(false);
+  onMount(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => reduced = motion.matches;
+    sync(); motion.addEventListener('change', sync);
+    return () => motion.removeEventListener('change', sync);
+  });
   let xKey = $state('noVehicle');
   let colorBy = $state<'type' | 'gap'>('type');
   const info = $derived(views.find((v) => v.id === current) ?? views[0]);
@@ -54,6 +63,7 @@
     <p>Every chart from the story, with its own controls. The neighborhood you select here is the same one the dashboard highlights.</p>
   </div>
   <div class="explorer-controls">
+    <button class="replay-chart" type="button" disabled={reduced} onclick={() => replayToken++}>Replay chart animation</button>
     <div class="view-tabs" role="tablist" aria-label="Choose a chart">
       {#each views as v (v.id)}
         <button type="button" role="tab" aria-selected={current === v.id} class:active={current === v.id} onclick={() => current = v.id}>{v.label}</button>
@@ -73,9 +83,10 @@
       </label>
     {/if}
   </div>
+  {#if reduced}<p>Reduced motion is on; charts show their final values.</p>{/if}
   <div class="explorer-layout">
     <div class="explorer-chart">
-      <StoryGraphic {story} {geography} view={current} {xKey} {colorBy} {selected} {onselect} />
+      <StoryGraphic {story} {geography} view={current} {replayToken} {xKey} {colorBy} {selected} {onselect} />
     </div>
     <aside class="explorer-notes">
       <p class="finding-tag">{info.finding}</p>
@@ -91,6 +102,8 @@
 
 <style>
   .findings-explorer { padding: 90px max(5%, calc((100vw - 1240px) / 2)); background: #ffffff; border-top: 1px solid #dde7ef; scroll-margin-top: 20px; }
+  .replay-chart { min-height:44px;padding:8px 14px;border:1px solid #8ea8bc;border-radius:6px;background:white;color:#173449;font-size:14px;cursor:pointer; }
+  .replay-chart:focus-visible { outline:3px solid #a8343e;outline-offset:3px; }
   .explorer-controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 14px; }
   .view-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
   .view-tabs button { border: 1px solid #c8d8e4; background: #ffffff; color: #1f3b56; border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; }
@@ -106,5 +119,5 @@
   .selected-note { margin-top: 14px !important; }
   .selected-note button { margin-left: 6px; border: 1px solid #c8d8e4; background: #ffffff; border-radius: 4px; font-size: 12px; }
   .source-note { margin-top: 16px !important; font-size: 12px !important; color: #5a6f86 !important; }
-  @media (max-width: 900px) { .explorer-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) { .explorer-layout { grid-template-columns: minmax(0,1fr); } .explorer-chart { min-width:0; } .view-tabs button { min-height:44px;font-size:14px; } .x-select select { font-size:16px;max-width:100%; } .x-select { flex-wrap:wrap;min-width:0; } .findings-explorer { padding:40px 4%; } }
 </style>

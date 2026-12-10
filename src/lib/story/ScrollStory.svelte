@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
+  import { onMount, tick } from 'svelte';
   import StoryGraphic from './StoryGraphic.svelte';
   import { steps } from './storyModel.mjs';
 
@@ -7,19 +7,35 @@
   let { story, geography, selected = null, onselect = () => {} }: Props = $props();
 
   let active = $state(0);
+  let compact = $state(false);
+  let reduced = $state(false);
+  let replayToken = $state(0);
+  let ignoreScrollUntil = 0;
+  const current = $derived(steps[active]);
+  async function goTo(index: number) {
+    active = Math.max(0, Math.min(steps.length - 1, index));
+    ignoreScrollUntil = performance.now() + 450;
+    await tick();
+    if (!compact) stepNodes[active]?.scrollIntoView({block: 'center', behavior: 'instant'});
+  }
+  function chapter(sceneNumber: number) { goTo(steps.findIndex(step => step.scene === sceneNumber)); }
+
   let stepNodes: HTMLElement[] = $state([]);
   const view = $derived(steps[active]?.view ?? 'year');
   const scene = $derived(steps[active]?.scene ?? 1);
 
   onMount(() => {
-    if (typeof IntersectionObserver === 'undefined') return;
+    const mobile = matchMedia('(max-width: 900px)');
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => { compact = mobile.matches; reduced = motion.matches; };
+    sync(); mobile.addEventListener('change', sync); motion.addEventListener('change', sync);
     const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) active = Number((entry.target as HTMLElement).dataset.step);
-      }
+      if (compact || performance.now() < ignoreScrollUntil) return;
+      const visible = entries.filter(entry => entry.isIntersecting);
+      if (visible.length) active = Number((visible[visible.length - 1].target as HTMLElement).dataset.step);
     }, { rootMargin: '-45% 0px -45% 0px', threshold: 0 });
-    stepNodes.forEach((node) => node && observer.observe(node));
-    return () => observer.disconnect();
+    stepNodes.forEach(node => node && observer.observe(node));
+    return () => { observer.disconnect(); mobile.removeEventListener('change', sync); motion.removeEventListener('change', sync); };
   });
 
   const sceneNames = ['The hook', 'When', 'Where', 'Why', 'Explore'];
@@ -27,9 +43,9 @@
 
 <section class="scrolly" aria-labelledby="story-title">
   <div class="scrolly-intro">
-    <p class="eyebrow">THE STORY · SCROLL TO ADVANCE</p>
+    <p class="eyebrow">THE STORY · CHOOSE A CHAPTER OR STEP</p>
     <h2 id="story-title">The snow rule is the same on every street.<br /><em>The tows are not.</em></h2>
-    <p>Three questions, answered one step at a time: <strong>When</strong> do snow tows happen? <strong>Where</strong> do they land? <strong>Why</strong> there? Scroll slowly; the chart changes one thing at a time.</p>
+    <p>Three questions, answered one step at a time: <strong>When</strong> do snow tows happen? <strong>Where</strong> do they land? <strong>Why</strong> there? Use the chapter and step controls, or scroll on a larger screen; the chart changes one thing at a time.</p>
   </div>
   <div class="scrolly-body">
     <div class="scrolly-steps">
@@ -45,12 +61,26 @@
       {/each}
     </div>
     <div class="scrolly-graphic">
-      <ol class="scene-track" aria-label="Story progress">
-        {#each sceneNames as name, i}
-          <li class:done={scene > i + 1} class:current={scene === i + 1}><span>{i + 1}</span>{name}</li>
-        {/each}
-      </ol>
-      <StoryGraphic {story} {geography} {view} {selected} {onselect} />
+      <nav aria-label="Story chapters">
+        <ol class="scene-track">
+          {#each sceneNames as name, i}
+            <li class:done={scene > i + 1} class:current={scene === i + 1}><button type="button" aria-current={scene === i + 1 ? 'step' : undefined} onclick={() => chapter(i + 1)}><span>{i + 1}</span>{name}</button></li>
+          {/each}
+        </ol>
+      </nav>
+      <div class="step-controls" role="group" aria-label="Story step controls">
+        <button type="button" onclick={() => goTo(active - 1)} disabled={active === 0}>Previous</button>
+        <button type="button" onclick={() => goTo(active + 1)} disabled={active === steps.length - 1}>Next</button>
+        <button type="button" onclick={() => replayToken++} disabled={reduced}>Replay animation</button>
+      </div>
+      <p class="step-status" role="status">Step {active + 1} of {steps.length} · {current.title}</p>
+      {#if reduced}<p class="motion-note">Reduced motion is on. Charts show their final values without animation.</p>{/if}
+      <article class="mobile-step">
+        {#if current.question}<p class="question">{current.question}</p>{/if}
+        <h3>{current.title}</h3><p>{current.body}</p>
+        {#if current.id === 'explore'}<a href="#focus-dashboard">Open the dashboard ↓</a>{/if}
+      </article>
+      <StoryGraphic {story} {geography} {view} {selected} {onselect} {replayToken} />
     </div>
   </div>
 </section>
@@ -79,9 +109,24 @@
   .scene-track li.done { color: #1f5a8a; }
   .scene-track li.current { background: #0b1d32; color: #ffffff; }
   .scene-track li.current span { background: #a2353e; color: #ffffff; }
+  .scene-track button { display:flex;align-items:center;gap:6px;min-height:44px;border:0;background:transparent;color:inherit;font:inherit;cursor:pointer;padding:4px 8px; }
+  .step-controls { display:flex;flex-wrap:wrap;gap:8px; }
+  .step-controls button { min-height:44px;padding:8px 14px;border:1px solid #9bb1c4;border-radius:6px;background:white;color:#173449;font-size:14px;cursor:pointer; }
+  .step-controls button:disabled { opacity:.5;cursor:default; }
+  button:focus-visible { outline:3px solid #a8343e;outline-offset:3px; }
+  .step-status { font-size:14px;line-height:1.5;margin:10px 0;font-weight:700;color:#173449; }
+  .motion-note { font-size:13px;color:#38566d; }
+  .mobile-step { display:none; }
   @media (max-width: 900px) {
     .scrolly-body { grid-template-columns: 1fr; }
-    .scrolly-graphic { order: -1; top: 0; z-index: 2; background: #f4f8fb; padding-bottom: 8px; }
+    .scrolly-graphic { position:static;min-width:0;background:#f4f8fb; }
+    .scrolly-steps { display:none; }
+    .mobile-step { display:block;margin:16px 0;padding:16px;background:white;border-left:3px solid #215a89; }
+    .mobile-step h3 { font-size:22px;line-height:1.25;margin:0 0 10px; }
+    .mobile-step p { font-size:16px;line-height:1.6;margin:8px 0; }
+    .scrolly { padding:40px 4% 24px; }
+    .scene-track { gap:4px; }
+    .scene-track li { padding:0; }
     .step { min-height: 60vh; }
     .step { justify-content: flex-end; }
     .step > * { background: rgba(255, 255, 255, 0.94); padding: 6px 12px; margin: 0; }
