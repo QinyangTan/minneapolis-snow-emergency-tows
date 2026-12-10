@@ -282,6 +282,11 @@ try{
   // A newly reported camera should recover the overlay after a settle interval.
   if(await host.locator('svg.snow-geo-overlay path').count()!==87)
     fail('Did not recover 87 map polygons when settled URL camera became available');
+  // A wheel that never changes the URL (zoom limit, side panel, search box) must
+  // not pause the layer forever; it resumes once the gesture timeout expires.
+  await page.mouse.wheel(0,350);
+  await waitFor(page,'svg.snow-geo-overlay',false);
+  await waitFor(page,'svg.snow-geo-overlay',true);
   await page.goto('https://www.google.com/maps/@44.9778,-93.2650,12z,45t',{waitUntil:'domcontentloaded'});
   await panel.waitFor({state:'visible',timeout:15000});
   await page.waitForTimeout(1300);

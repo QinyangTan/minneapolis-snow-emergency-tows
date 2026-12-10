@@ -3,7 +3,7 @@
 export const W = 760;
 export const H = 540;
 
-export const DAY_COLORS = { 1: '#1f5a8a', 2: '#2f7db8', 3: '#9cc3e0' };
+export const DAY_COLORS = { 1: '#1f5a8a', 2: '#2c78b2', 3: '#9cc3e0' };
 export const PHILLIPS = ['Midtown Phillips', 'Phillips West', 'Ventura Village', 'East Phillips'];
 
 export const steps = [
@@ -12,7 +12,7 @@ export const steps = [
     body: 'When heavy snow falls, Minneapolis declares a Snow Emergency. For three days, parking rules change street by street. Cars parked in the wrong place get towed. Each bar is one year of street tows.' },
   { id: 'year-slice', scene: 1, view: 'year-slice',
     title: 'In 2025, about 1 in 9 tows was a snow tow',
-    body: 'Snow tows were 3.7% of street tows in 2023 and 2.2% in 2024. In 2025 they jumped to 10.9%: 3,650 cars in just three storms. So when do these tows happen, where, and why there?' },
+    body: 'Snow-emergency tows were 3.7% of street tows in 2023 and 2.2% in 2024, then 10.9% in 2025: 3,650 cars, by the City’s annual reports. So when do these tows happen, where, and why there?' },
   { id: 'storms', scene: 2, sceneTitle: 'When', view: 'storms', question: 'When do snow tows happen?',
     title: 'Each storm, one column',
     body: 'Here are 29 storms from 2015 to 2025, oldest on the left. Each column is split into the three rule days: Day 1 snow routes, Day 2 even side, Day 3 odd side. Hover a column to see that storm.' },
@@ -21,40 +21,40 @@ export const steps = [
     body: 'The dashed lines show the average storm: about 1,140 tows in 2015–20 and about 610 in 2022–25. Day 2 is the busiest day in 22 of 29 storms. Careful: some recent records are incomplete, so part of this drop may be missing data.' },
   { id: 'storms-snow', scene: 2, view: 'storms-snow',
     title: 'More snow does not mean more tows',
-    body: 'The gray squares show how much snow fell before each storm. Darker means more snow. Big storms do not tow more cars than small ones.' },
+    body: 'The gray squares show how much snow fell before each storm; darker means more snow. Bigger snowfalls do not bring more tows (ρ = −0.21 across 29 storms; 95% interval −0.49 to 0.12). Caveat: the 2025 layers hold fewer tows than the City’s official total, so part of the drop may be missing records.' },
   { id: 'hours', scene: 2, view: 'hours', answer: true,
     title: 'Most tows come right after each rule starts',
     body: 'Hour by hour across 19 storms with exact times: Day 1 tows peak from 10 pm to 2 am, right after the 9 pm start. Days 2 and 3 peak in late morning, after the 8 am start.' },
   { id: 'map-snow', scene: 3, sceneTitle: 'Where', view: 'map-snow', question: 'Where do snow tows land?',
     title: 'Where snow tows land',
-    body: 'Darker areas hold a bigger share of the 5,355 snow tows we could map. Marcy Holmes, next to the University, holds 10.8% by itself.' },
+    body: 'Darker areas hold a bigger share of the 5,355 snow tows we could map from the nine FP1 study-sample storms. Marcy Holmes, next to the University, holds 10.8% by itself.' },
   { id: 'map-ordinary', scene: 3, view: 'map-ordinary',
-    title: 'Where everyday tows land',
-    body: 'Now the same map for 1,332 everyday winter tows (police stops that ended in a tow, outside storms). The dark areas move north and into Phillips.' },
+    title: 'Where police-stop tows land',
+    body: 'The same map for 1,262 winter tows that followed a police stop, outside any Snow Emergency (2016–2025). Most began as suspicious-vehicle calls, not parking violations. They cluster in North Minneapolis and Phillips.' },
   { id: 'map-gap', scene: 3, view: 'map-gap',
     title: 'Two different maps',
-    body: 'Blue areas get a bigger share of tows during storms. Orange areas get a smaller share. Only 3 neighborhoods are in both top-10 lists.' },
+    body: 'Blue areas hold a larger share of snow tows than of police-stop tows; gray areas the reverse. Only 3 neighborhoods make both top-10 lists. These are different kinds of tows, so the map compares where each lands, not a storm effect.' },
   { id: 'glyphmap', scene: 3, view: 'glyphmap', answer: true,
     title: 'Snow tows pile up in student and young-renter areas',
     body: 'Each pie sits on a neighborhood: bigger pie, more snow tows; slices show Day 1, 2 and 3. The color behind it is the neighborhood type. The biggest pies cluster around the University, Uptown, Loring Park and Powderhorn.' },
   { id: 'dumbbell', scene: 3, view: 'dumbbell',
     title: 'The biggest swings',
-    body: 'Marcy Holmes gains 9.6 points of share in storms; Jordan loses 5.9. Click a row to follow that neighborhood for the rest of the page.' },
+    body: 'Marcy Holmes’ share is 9.7 points higher for snow tows than for police-stop tows; Jordan’s is 6.1 points lower. Click a row to follow that neighborhood for the rest of the page.' },
   { id: 'types', scene: 4, sceneTitle: 'Why', view: 'types', question: 'Why there?', answer: true,
-    title: 'Young renter areas: 11% of streets, 28% of snow tows',
-    body: 'We grouped the 86 neighborhoods into five types. Each star shape shows a type’s profile. Homeowner and family areas have 46% of the streets but only 11% of snow tows.' },
+    title: 'Young renter areas: 10% of streets, 28% of snow tows',
+    body: 'We grouped the 86 neighborhoods into five types. Each star shape shows a type’s profile. Homeowner and family areas have 49% of the streets but only 11% of snow tows.' },
   { id: 'scatter', scene: 4, view: 'scatter',
     title: 'Fewer cars per home, more tows per street',
     body: 'Each dot is a neighborhood, moved here from the map. Further right: more homes without a car. Higher: more snow tows per kilometer of street. Color is the neighborhood type.' },
   { id: 'scatter-notes', scene: 4, view: 'scatter-notes',
     title: 'The pattern is strong but not perfect',
-    body: 'No-car homes have the strongest link (ρ = 0.47). East Bde Maka Ska is an exception: few car-free homes but many tows, likely from visitors parking near the lakes.' },
+    body: 'No-car homes have the strongest link (ρ = 0.49, 95% interval 0.30–0.66). East Bde Maka Ska is an exception: few car-free homes but many tows, likely from visitors parking near the lakes.' },
   { id: 'groups', scene: 4, view: 'groups',
     title: 'It is not simply “poorer means more”',
-    body: 'Sorted by poverty into five groups, the richest group gets almost no snow tows. But snow tows peak in the lower-middle group. Everyday tows peak in the poorest group.' },
+    body: 'Sorted by poverty into five groups of 13–22 neighborhoods (tied rates stay together), the lowest-poverty group has 29% of the streets but only 5% of snow tows. Snow tows per street-km peak in the second-poorest group; police-stop tows are most concentrated in the poorest.' },
   { id: 'phillips', scene: 4, view: 'phillips',
     title: 'One puzzle we cannot explain yet',
-    body: 'The four Phillips neighborhoods are poor, dense and full of renters, like South Uptown. Yet they record 0–21 snow tows each, while South Uptown records 356.' },
+    body: 'Midtown Phillips, Phillips West, Ventura Village and East Phillips have density and renter shares similar to South Uptown, but far more poverty (28–42% vs 12%) and car-free homes (21–36% vs 12%). Yet they record 0–21 snow tows each, while South Uptown records 356.' },
   { id: 'explore', scene: 5, sceneTitle: 'Explore', view: 'explore',
     title: 'Now find your own street',
     body: 'Keep scrolling. In the dashboard, pick a storm and a rule day and click any neighborhood. The findings explorer replays every chart with its own controls.' }
@@ -171,15 +171,16 @@ export function ramp(t, to = [24, 80, 112], from = [232, 240, 246]) {
   return `rgb(${c.join(',')})`;
 }
 
-/** Diverging: gains blue, losses orange, zero near white. */
+/** Diverging: gains blue (snow), losses slate (police-stop, same hue as its own map), zero near white. */
 export function diverging(value, limit) {
   const t = Math.min(1, Math.abs(value) / limit);
-  return value >= 0 ? ramp(Math.sqrt(t), [31, 90, 138]) : ramp(Math.sqrt(t), [190, 98, 52]);
+  return value >= 0 ? ramp(Math.sqrt(t), [31, 90, 138]) : ramp(Math.sqrt(t), [58, 70, 86]);
 }
 
-/** Scatter: x is a percent attribute, y is snow tows per street-km on a square-root scale. */
-export function scatterLayout(rows, xKey, { left = 80, right = 560, top = 90, bottom = 470, yMax = 30 } = {}) {
+/** Scatter: x is a percent attribute, y is snow tows per street-km on a square-root scale (top: next 10 above the data, at least 30). */
+export function scatterLayout(rows, xKey, { left = 80, right = 560, top = 90, bottom = 470, yMax } = {}) {
   const usable = rows.filter((r) => r[xKey] != null && r.perStreetKm != null && r.population);
+  yMax ??= Math.max(30, Math.ceil(Math.max(...usable.map((r) => r.perStreetKm)) / 10) * 10);
   const raw = Math.max(...usable.map((r) => r[xKey]));
   const tickStep = raw <= 60 ? 20 : 25;
   const xMax = Math.max(tickStep, Math.ceil(raw / tickStep) * tickStep);
@@ -187,7 +188,36 @@ export function scatterLayout(rows, xKey, { left = 80, right = 560, top = 90, bo
   const y = (v) => bottom - (Math.sqrt(Math.max(0, v)) / Math.sqrt(yMax)) * (bottom - top);
   const popMax = Math.max(...usable.map((r) => r.population));
   const points = usable.map((r) => ({ name: r.name, x: x(r[xKey]), y: y(r.perStreetKm), r: 3 + 9 * Math.sqrt(r.population / popMax), row: r }));
-  return { points, x, y, xMax, xTicks: Array.from({ length: xMax / tickStep + 1 }, (_, i) => i * tickStep) };
+  return { points, x, y, xMax, yMax, xTicks: Array.from({ length: xMax / tickStep + 1 }, (_, i) => i * tickStep) };
+}
+
+/**
+ * Greedy dot-label placement: right, left, above, below, then the four diagonals of each dot. The first spot
+ * inside [xMin, xMax] that touches no earlier label and no obstacle dot wins. Width is estimated at 0.6em per character.
+ */
+export function placeLabels(items, { fontSize = 12, obstacles = [], xMin = 84, xMax = 580 } = {}) {
+  const placed = [];
+  const onLabel = (b) => placed.some((p) => b.x0 < p.x1 && b.x1 > p.x0 && b.y0 < p.y1 && b.y1 > p.y0);
+  const onDot = (b, self) => obstacles.some((o) => o.name !== self && o.x + o.r > b.x0 && o.x - o.r < b.x1 && o.y + o.r > b.y0 && o.y - o.r < b.y1);
+  return items.map((p) => {
+    const w = p.label.length * fontSize * 0.6;
+    const up = p.y - p.r - 5, down = p.y + p.r + fontSize + 1;
+    const options = [
+      { x: p.x + p.r + 4, y: p.y + 4, anchor: 'start', x0: p.x + p.r + 4 },
+      { x: p.x - p.r - 4, y: p.y + 4, anchor: 'end', x0: p.x - p.r - 4 - w },
+      { x: p.x, y: up, anchor: 'middle', x0: p.x - w / 2 },
+      { x: p.x, y: down, anchor: 'middle', x0: p.x - w / 2 },
+      { x: p.x, y: up, anchor: 'start', x0: p.x },
+      { x: p.x, y: down, anchor: 'start', x0: p.x },
+      { x: p.x, y: up, anchor: 'end', x0: p.x - w },
+      { x: p.x, y: down, anchor: 'end', x0: p.x - w }
+    ].map((o) => ({ ...o, box: { x0: o.x0, x1: o.x0 + w, y0: o.y - fontSize, y1: o.y + 2 } }));
+    const fits = options.filter((o) => o.box.x0 >= xMin && o.box.x1 <= xMax && !onLabel(o.box));
+    // Covering a dot is the lesser evil (labels carry a white halo); covering another label is not.
+    const best = fits.find((o) => !onDot(o.box, p.name)) ?? fits[0] ?? options[0];
+    placed.push(best.box);
+    return { name: p.name, label: p.label, x: best.x, y: best.y, anchor: best.anchor, box: best.box };
+  });
 }
 
 /** Top movers for the dumbbell: six largest gains, four largest losses. */

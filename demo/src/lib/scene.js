@@ -29,6 +29,16 @@ function makeShapes(geometry, project) {
   });
 }
 
+/** Rebuilds the ruler vertices and returns its tick values. */
+export function setRuler(geometry,scale){
+  const values=ticks(0,scale,3);
+  const points=[new THREE.Vector3(RULER_X,.36,7),new THREE.Vector3(RULER_X,.36+MAX_HEIGHT,7)];
+  for(const value of values){const y=.36+countHeight(value,scale,MAX_HEIGHT);points.push(new THREE.Vector3(RULER_X,y,7),new THREE.Vector3(RULER_X+.5,y,7));}
+  // Count and Share have different tick counts; setFromPoints never resizes an existing buffer.
+  geometry.dispose();geometry.deleteAttribute('position').setFromPoints(points);
+  return values;
+}
+
 /** One renderer, three geometrically identical plates, one shared count scale. */
 export function createCity(canvas, data, geography, water, {onSelect,onLabels,onFailure,onLayout,maximum:initialMaximum}) {
   const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
@@ -117,10 +127,7 @@ export function createCity(canvas, data, geography, water, {onSelect,onLabels,on
   let rulerMaximum=null,rulerTicks=[];
   function updateRuler(scale){
     if(scale===rulerMaximum)return;
-    rulerMaximum=scale;rulerTicks=ticks(0,scale,3);
-    const points=[new THREE.Vector3(RULER_X,.36,7),new THREE.Vector3(RULER_X,.36+MAX_HEIGHT,7)];
-    for(const value of rulerTicks){const y=.36+countHeight(value,scale,MAX_HEIGHT);points.push(new THREE.Vector3(RULER_X,y,7),new THREE.Vector3(RULER_X+.5,y,7));}
-    rulerGeometry.setFromPoints(points);
+    rulerMaximum=scale;rulerTicks=setRuler(rulerGeometry,scale);
   }
   const ruler=new THREE.LineSegments(rulerGeometry,rulerMaterial);root.add(ruler);sharedGeometries.push(rulerGeometry);
   let state={data,day:2,unfolded:false,selected:null,topView:false,metric:'count',maximum,comparison:null,highlightIds:[],resetKey:0};

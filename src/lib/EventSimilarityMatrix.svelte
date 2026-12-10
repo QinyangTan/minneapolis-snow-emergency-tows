@@ -17,7 +17,7 @@
   $: matrix=vectors.map(a=>vectors.map(b=>jsDivergence(a,b)??0));
   function fill(n:number):string {
     const t=Math.sqrt(Math.max(0,Math.min(1,n)));
-    return `rgb(${Math.round(244-65*t)},${Math.round(248-62*t)},${Math.round(250-56*t)})`;
+    return `rgb(${Math.round(240-100*t)},${Math.round(246-66*t)},${Math.round(250-38*t)})`;
   }
 </script>
 <div class="similarity-intro">
