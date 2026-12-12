@@ -67,7 +67,7 @@ def run(mode):
   # Seed only explicitly frozen context/legacy police comparison inputs; observations are rebuilt below.
   for p in ['neighborhood-context.json','fp2-context.json','fp2-geography.json']:
    dest=stage/'static/data'/p;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(stage/'datasetsForFP2/prepared/web-inputs'/p,dest)
-  shutil.copyfile(stage/'output/fp4-measurement/baseline-story.json',stage/'static/data/story.json')
+  shutil.copyfile(stage/'datasetsForFP2/prepared/web-inputs/comparison-story.json',stage/'static/data/story.json')
   env={**os.environ,'PYTHONUTF8':'1','PYTHONDONTWRITEBYTECODE':'1','DATA_PIPELINE_INTERNAL':'1'}
   commands=[[sys.executable,'scripts/build_profiles.py'],[sys.executable,'scripts/fp4_measurement.py'],[sys.executable,'demo/scripts/build_data.py'],[sys.executable,'demo/scripts/build_collection.py'],['node','scripts/build-data-manifest.mjs']]
   for command in commands:

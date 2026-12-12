@@ -30,12 +30,12 @@ test('mobile chapters, exact neighborhood values and full labels stay readable',
 test('all explorer charts fit a narrow phone with readable exact-value alternatives',async({page})=>{
  await page.setViewportSize({width:320,height:740});await open(page);
  const explorer=page.locator('.findings-explorer');
- for(const tab of ['By hour','Storm timeline','Snow map','Police-stop map','Gap map','Types map','Biggest swings','Neighborhood types','Per street-km','Who carries it','Income groups']){
-  await explorer.getByRole('tab',{name:tab,exact:true}).click();
+ for(const tab of ['By hour','Storm timeline','Snow map','Police-stop map','Difference map','Types map','Biggest differences','Neighborhood types','Per street-km','Who carries it','Poverty groups']){
+  await explorer.getByRole('button',{name:tab,exact:true}).click();
   await expect(explorer.locator('.mobile-data')).toBeVisible();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab).toBe(true);
  }
- await explorer.getByRole('tab',{name:'By hour',exact:true}).click();
+ await explorer.getByRole('button',{name:'By hour',exact:true}).click();
  await explorer.getByText('Read exact hourly counts',{exact:true}).click();
  await expect(explorer.locator('.mobile-data tbody tr')).toHaveCount(24);
  const viewport=explorer.locator('.chart-viewport');

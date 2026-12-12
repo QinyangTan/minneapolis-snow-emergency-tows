@@ -62,6 +62,17 @@ The [Saint Paul impound page](https://www.stpaul.gov/departments/police/administ
 
 No request has been submitted or sent. The existing draft is already suitable for a concrete next acquisition step.
 
+### Police-stop tows in the FP3 story are not a baseline
+
+The FP3 story maps City [Police Stop Data](https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services/Police_Stop_Data/FeatureServer/0) stops whose call disposition is TOW beside the snow tows. These records do not meet step 6 of the contract above: they come from a different source with a different tow definition. Of the 3,395 frozen records before 2026, `problem` is Suspicious Vehicle for 3,030 (89%), Traffic Law Enforcement for 295, Suspicious Person for 63 and Attempt Pick-Up for 7. The `reason` field holds 911 calls, investigations, and moving or equipment violations. No category is parking or snow enforcement, so there is no defensible parking subset.
+
+The site therefore calls them **police-stop tows**. It compares only where each kind of tow lands (share difference in percentage points). It makes no storm-effect, baseline or excess claim, and no longer reports the share difference's correlation with poverty (previously ρ −0.23).
+
+- **Kept:** November–March, from November 2016 through December 2025, with valid date and location; 1,262 records, five outside every neighborhood.
+- **Excluded windows:** the day before Day 1 through Day 3 of each of the 34 stored tow layers, plus three documented declarations without a layer: Xerxes (2022-01-22), Zenith (2022-03-06) and March 5, 2025. Other undocumented declarations may remain.
+- **2026 excluded:** no tow layer is published after December 2025, yet a Snow Emergency was declared on 2026-03-15.
+- **Street-km denominator:** Public Works centerline for City, County, Park Board and State surface streets. It drops freeways and ramps, University, private and Navy roads, and unbuilt segments. Each segment is split between the neighborhoods 12 m to either side of its length midpoint, so boundary streets count half to each side. The result is 1,752.6 km; it is not parkable curb length.
+
 ## Results already produced from the current package
 
 The new [`neighborhood_snow_context.csv`](../../output/professor-feedback/neighborhood_snow_context.csv) joins 87 map neighborhoods to source-backed ACS context and computes WGS84 ellipsoidal polygon areas. It retains count/percent margins of error, reliability and indicator-specific periods. `ordinary_day_baseline` and `baseline_adjusted_excess` remain empty, not zero. The file is analysis input; it is not a new outcome dataset.
@@ -104,7 +115,13 @@ Keep inferential units explicit: records are nested within neighborhoods, event 
 ```sh
 python3 -m venv .venv-research
 .venv-research/bin/pip install -r requirements-research.txt
-.venv-research/bin/python scripts/audit_professor_feedback.py
+.venv-research/bin/python scripts/audit_professor_feedback.py   # 1. ACS context CSV and context JSON
+python3 scripts/fp2_final_data.py                              # 2. FP2-final tables (offline)
+python3 scripts/fp3_export_web_data.py                         # 3. website story.json, streetKm
 ```
+
+Run the steps in this order after changing an upstream input. Each step reads only committed files, so any one step can be rerun alone. Steps 1 and 3 both write `static/data/neighborhood-context.json` in the same format, and step 1 keeps the `streetKm` values from step 3.
+
+Step 2 reads a frozen police-stop download from `data/fp2-final-raw/`, hash-checked against its `STORAGE_MANIFEST.json`. `--refresh` reruns the recorded query with its date cutoff and replaces that download. Offline reruns of steps 2 and 3 reproduce the committed outputs byte for byte.
 
 Outputs: [`audit.json`](../../output/professor-feedback/audit.json) and [`neighborhood_snow_context.csv`](../../output/professor-feedback/neighborhood_snow_context.csv). The script reads the existing research package, streams hash checks, preserves raw files, checks join/count reconciliation and ring-orientation invariance, and leaves baseline values missing. Research and initial UI verification were completed locally on November 10; the user authorized Commit and Push on November 11.

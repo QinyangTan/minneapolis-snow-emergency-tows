@@ -173,6 +173,9 @@ async function boot(){
   let lastUrl=location.href, lastUrlChangedAt=0;
   let pointerStart=null, lastViewportSignature='';
   const SETTLE_MS=750;
+  // A wheel/drag that never moves the map (zoom limit, side panel, search box, hover card)
+  // never changes the URL. Live Maps updates it ~0.5 s after a wheel, ~1.2 s after a drag.
+  const GESTURE_URL_TIMEOUT_MS=3000;
 
   function viewportSignature(viewport) {
     return viewport ? [viewport.left,viewport.top,viewport.width,viewport.height].join(':') : '';
@@ -206,7 +209,10 @@ async function boot(){
     }
   },{capture:true,passive:true});
   for(const eventName of ['pointerup','pointercancel']){
-    document.addEventListener(eventName,()=>{pointerStart=null;},{capture:true,passive:true});
+    document.addEventListener(eventName,()=>{
+      if(pointerStart&&motionPending)lastInteractionAt=performance.now(); // time out from release
+      pointerStart=null;
+    },{capture:true,passive:true});
   }
   document.addEventListener('wheel',event=>{
     if(hitMapSurface(event))invalidateCamera();
@@ -642,7 +648,8 @@ async function boot(){
       reason='Navigate to Minneapolis to see the layer';
     else if(!viewport)reason='Map canvas not detected · overlay paused';
     else if(motionPending && motionReason==='gesture' &&
-      location.href===motionStartedAtUrl)
+      location.href===motionStartedAtUrl &&
+      (pointerStart || time-lastInteractionAt<GESTURE_URL_TIMEOUT_MS))
       reason='Map moved, URL coordinates unchanged · overlay paused';
     else if(motionPending &&
       (time-lastInteractionAt<SETTLE_MS || time-lastUrlChangedAt<SETTLE_MS))

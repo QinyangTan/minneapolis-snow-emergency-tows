@@ -28,9 +28,12 @@ def main():
   assert polygon.is_valid
   names.append(f['attributes']['BDNAME']);polygons.append(transform(project,polygon))
  assert len(set(names))==len(names)
- tree=STRtree(polygons);km=defaultdict(float);route=defaultdict(float);source_km=0;skipped=[];crossing=0;multipart=0
+ tree=STRtree(polygons);km=defaultdict(float);route=defaultdict(float);source_km=0;skipped=[];crossing=0;multipart=0;excluded=0
  for f in streets['features']:
   a=f['attributes'];length=a.get('SEGMENT_LENGTH');paths=f.get('geometry',{}).get('paths',[])
+  if a['JURISDICTION'] not in ('CITY','COUNTY','PARK BOARD','STATE') or a['STREET_TYPE']=='Highway' or a['SYMBOL_NAME']=='ROAD_NONEX':
+   excluded+=1
+   continue
   if not paths or length is None or length<=0:skipped.append({'id':a['OBJECTID'],'sourceFeet':length,'reason':'missing geometry or nonpositive length'});continue
   projected=[[project(*p[:2]) for p in path] for path in paths];parts=allocate_paths(projected,polygons,tree);geometric=sum(parts.values())
   if not geometric:skipped.append({'id':a['OBJECTID'],'sourceFeet':length,'reason':'zero geometry length'});continue
@@ -62,15 +65,19 @@ def main():
  hoods=story['neighborhoods'];ranked=sorted((h for h in hoods if h['poverty'] is not None and h['population']),key=lambda h:(h['poverty'],h['name']))
  def group(rows,universe):
   out={'neighborhoods':len(rows),'perStreetKm':sum(h['snowTows'] for h in rows)/sum(h['streetKm'] for h in rows)}
-  for field,key in [('streetKm','streetShare'),('population','populationShare'),('snowTows','snowShare'),('ordinaryTows','ordinaryShare')]:out[key]=100*sum(h[field] for h in rows)/sum(h[field] for h in universe)
+  for field,key in [('streetKm','streetShare'),('population','populationShare'),('snowTows','snowShare'),('ordinaryTows','ordinaryShare')]:out[key]=100*sum(h[field] for h in rows)/sum(h[field] for h in universe if h[field] is not None)
   for key in ['renters','noVehicle','poverty','age1824']:out[key]=pooled([h['acs'][key] for h in rows])
   out['coverage']={key:sum(h['acs'][key] is not None and h['acs'][key].get('denominator',0)>0 for h in rows) for key in ['renters','noVehicle','poverty','age1824']}
   return out
  groups=[]
+ rates=[round(h['poverty'],6) for h in ranked]
+ for h in hoods:h.pop('povertyGroup',None)
+ for h,rate in zip(ranked,rates):
+  first=rates.index(rate);last=len(rates)-1-rates[::-1].index(rate)
+  h['povertyGroup']=int((first+last)/2*5/len(ranked))+1
  for i in range(5):
-  rows=ranked[i*len(ranked)//5:(i+1)*len(ranked)//5]
-  for h in rows:h['povertyGroup']=i+1
-  groups.append(dict(group(rows,ranked),group=i+1,povertyMin=rows[0]['poverty'],povertyMax=rows[-1]['poverty']))
+  rows=[h for h in ranked if h['povertyGroup']==i+1]
+  groups.append(dict(group(rows,hoods),group=i+1,povertyMin=rows[0]['poverty'],povertyMax=rows[-1]['poverty']))
  typed=[h for h in hoods if h['type'] and h['population']];types=[]
  for label in TYPE_ORDER:
   rows=[h for h in typed if h['type']==label];types.append(dict(group(rows,typed),type=label,examples=[h['name'] for h in sorted(rows,key=lambda h:-h['snowTows'])[:3]]))
@@ -80,9 +87,9 @@ def main():
   xs=[h[field] for h in hoods];ys=[h['perStreetKm'] for h in hoods];rho,n=spearman(xs,ys);low,high=bootstrap(xs,ys)
   associations.append(dict(key=key,label=label,rho=rho,n=n,low=low,high=high))
  story['associations']=sorted(associations,key=lambda a:-a['rho'])
- inputs=[street_path,boundary_path,'static/data/fp2-context.json','datasetsForFP2/prepared/city_acs2024_observations.json','output/fp4-measurement/baseline-story.json']
- audit={'schemaVersion':1,'method':'All paths clipped in EPSG:26915 against frozen full-resolution neighborhood rings; source SEGMENT_LENGTH feet allocated by clipped projected-length fractions. Shared boundary length split equally. Outside length retained separately. Final aggregate lengths rounded to 0.000001 km (1 mm) before derived statistics for cross-platform reproducibility; this is output precision, not a claim of source accuracy. No curb/parking-supply inference.', 'aggregation':'Sum ACS numerators / sum corresponding denominators; households for renters/noVehicle, persons in poverty universe for poverty, residents for age. Point estimates pooled; group MOE not inferred.', 'sourceHashes':{p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in inputs},'segments':len(streets['features']),'crossingSegments':crossing,'multipartSegments':multipart,'skipped':skipped,'sourceKm':source_km,'allocatedKm':story['totals']['streetKm'],'outsideKm':km['__outside__'],'baselineKm':baseline['totals']['streetKm'],'neighborhoods':[{'name':h['name'],'oldKm':old[h['name']]['streetKm'],'newKm':h['streetKm'],'oldRate':old[h['name']]['perStreetKm'],'newRate':h['perStreetKm'],'oldType':old[h['name']]['type'],'newType':h['type']} for h in hoods], 'baselineAssociations':baseline['associations']}
- story['measurement']=audit;story['definitions']['streetKm']=audit['method'];story['definitions']['groupContext']=audit['aggregation'];context['streetMethod']=audit['method']
+ inputs=[street_path,boundary_path,'datasetsForFP2/prepared/web-inputs/comparison-story.json','static/data/fp2-context.json','datasetsForFP2/prepared/city_acs2024_observations.json','output/fp4-measurement/baseline-story.json']
+ audit={'schemaVersion':1,'method':'City, County, Park Board and State surface streets only, excluding Highway and ROAD_NONEX. All eligible paths clipped in EPSG:26915 against frozen full-resolution neighborhood rings; source SEGMENT_LENGTH feet allocated by clipped projected-length fractions. Shared boundary length split equally. Outside length retained separately. Final aggregate lengths rounded to 0.000001 km (1 mm) before derived statistics for cross-platform reproducibility; this is output precision, not a claim of source accuracy. No curb/parking-supply inference.', 'aggregation':'Sum ACS numerators / sum corresponding denominators; households for renters/noVehicle, persons in poverty universe for poverty, residents for age. Point estimates pooled; group MOE not inferred.', 'sourceHashes':{p:hashlib.sha256((ROOT/p).read_bytes().replace(b'\r\n',b'\n')).hexdigest() for p in inputs},'excludedSegments':excluded,'segments':len(streets['features']),'crossingSegments':crossing,'multipartSegments':multipart,'skipped':skipped,'sourceKm':source_km,'allocatedKm':story['totals']['streetKm'],'outsideKm':km['__outside__'],'baselineKm':baseline['totals']['streetKm'],'neighborhoods':[{'name':h['name'],'oldKm':old[h['name']]['streetKm'],'newKm':h['streetKm'],'oldRate':old[h['name']]['perStreetKm'],'newRate':h['perStreetKm'],'oldType':old[h['name']]['type'],'newType':h['type']} for h in hoods], 'baselineAssociations':baseline['associations']}
+ story['definitions']['street_km']=audit['method'];story['measurement']=audit;story['definitions']['streetKm']=audit['method'];story['definitions']['groupContext']=audit['aggregation'];context['streetMethod']=audit['method']
  write('static/data/story.json',story);write('static/data/neighborhood-context.json',context);write('output/fp4-measurement/audit.json',audit)
  with (ROOT/'output/fp4-measurement/neighborhood-comparison.csv').open('w',newline='',encoding='utf-8') as f:
   writer=csv.DictWriter(f,fieldnames=list(audit['neighborhoods'][0]));writer.writeheader();writer.writerows(audit['neighborhoods'])

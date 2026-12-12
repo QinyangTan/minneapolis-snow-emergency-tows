@@ -23,7 +23,7 @@
 </script>
 
 <div class="city-stage" class:failed data-testid="city-stage">
-  {#if !failed}<button class="camera-reset" onclick={()=>controller?.resetView()} aria-label="Reset camera rotation and zoom">Reset view</button>{/if}
+  {#if !failed}<button class="camera-reset" onclick={()=>controller?.resetView()}>Reset view</button>{/if}
   <canvas bind:this={canvas} tabindex="0" style="touch-action:none;cursor:grab" aria-label="Interactive Minneapolis map. Drag to rotate, scroll to zoom, click to select. Arrow keys rotate, plus and minus zoom, Home resets the view. Use labeled controls for exact data."></canvas>
   {#if !failed}
     <div class="map-labels" aria-hidden="true">

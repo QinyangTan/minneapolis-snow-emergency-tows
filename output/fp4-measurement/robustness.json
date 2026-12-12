@@ -7,57 +7,57 @@
     "East Bde Maka Ska",
     "South Uptown",
     "Marcy Holmes",
-    "Powderhorn Park",
     "Loring Park",
+    "Powderhorn Park",
     "Lyndale",
     "Corcoran",
     "Whittier",
-    "Bancroft"
+    "Near - North"
   ],
   "indicators": [
     {
       "key": "noVehicle",
       "label": "Households without a vehicle",
-      "rho": 0.47029344954194446,
+      "rho": 0.48879964643612445,
       "n": 86,
-      "reliableRho": 0.20988324821231233,
+      "reliableRho": 0.239659698691765,
       "reliableN": 51,
       "excludedN": 35,
-      "omitMin": 0.4323291506902714,
-      "omitMax": 0.4822847097743978
+      "omitMin": 0.44827625978439267,
+      "omitMax": 0.5033591135845048
     },
     {
       "key": "renters",
       "label": "Renter households",
-      "rho": 0.3531595547979666,
+      "rho": 0.37274176302839607,
       "n": 86,
-      "reliableRho": 0.2765658672159246,
+      "reliableRho": 0.29695057786992274,
       "reliableN": 80,
       "excludedN": 6,
-      "omitMin": 0.30504435077565784,
-      "omitMax": 0.3710372580527535
+      "omitMin": 0.321831798332892,
+      "omitMax": 0.39559987730003954
     },
     {
       "key": "poverty",
       "label": "People below poverty",
-      "rho": 0.3079335290391638,
+      "rho": 0.34007327678091015,
       "n": 86,
-      "reliableRho": 0.1807783695442122,
+      "reliableRho": 0.22039101409362113,
       "reliableN": 69,
       "excludedN": 17,
-      "omitMin": 0.26212093601353786,
-      "omitMax": 0.32872473704964567
+      "omitMin": 0.29121819266032284,
+      "omitMax": 0.3658593842780539
     },
     {
       "key": "age1824",
       "label": "Residents aged 18–24",
-      "rho": 0.26509626831522054,
+      "rho": 0.3009183020790823,
       "n": 86,
-      "reliableRho": 0.13378528139428364,
+      "reliableRho": 0.1639241392860831,
       "reliableN": 62,
       "excludedN": 24,
-      "omitMin": 0.22109767123045623,
-      "omitMax": 0.28110701290782614
+      "omitMin": 0.25648098074791104,
+      "omitMax": 0.3180905527212663
     }
   ],
   "omitEvents": [
@@ -69,31 +69,31 @@
       "top10": [
         "Steven's Square - Loring Heights",
         "East Bde Maka Ska",
+        "Loring Park",
         "South Uptown",
         "Marcy Holmes",
-        "Loring Park",
         "Powderhorn Park",
         "Lyndale",
         "Corcoran",
         "Whittier",
-        "Como"
+        "Near - North"
       ],
-      "top10Overlap": 9,
+      "top10Overlap": 10,
       "associations": {
         "noVehicle": {
-          "rho": 0.4782545483420983,
+          "rho": 0.5009399770653693,
           "n": 86
         },
         "renters": {
-          "rho": 0.36499051664198745,
+          "rho": 0.3891677030368819,
           "n": 86
         },
         "poverty": {
-          "rho": 0.31331178072290045,
+          "rho": 0.35069197750063186,
           "n": 86
         },
         "age1824": {
-          "rho": 0.2715872457648364,
+          "rho": 0.30864633928576063,
           "n": 86
         }
       }
@@ -106,31 +106,31 @@
       "top10": [
         "Steven's Square - Loring Heights",
         "East Bde Maka Ska",
-        "South Uptown",
-        "Marcy Holmes",
         "Loring Park",
+        "Marcy Holmes",
+        "South Uptown",
         "Powderhorn Park",
         "Lyndale",
-        "Corcoran",
         "Whittier",
-        "Bancroft"
+        "Corcoran",
+        "Near - North"
       ],
       "top10Overlap": 10,
       "associations": {
         "noVehicle": {
-          "rho": 0.4822847097743978,
+          "rho": 0.5033591135845048,
           "n": 86
         },
         "renters": {
-          "rho": 0.3609017972034402,
+          "rho": 0.3824290077942691,
           "n": 86
         },
         "poverty": {
-          "rho": 0.3280067087392087,
+          "rho": 0.36558490968284857,
           "n": 86
         },
         "age1824": {
-          "rho": 0.2738204536599249,
+          "rho": 0.3131170547472187,
           "n": 86
         }
       }
@@ -145,29 +145,29 @@
         "East Bde Maka Ska",
         "South Uptown",
         "Marcy Holmes",
-        "Powderhorn Park",
         "Loring Park",
+        "Powderhorn Park",
         "Lyndale",
         "Corcoran",
         "Whittier",
         "Near - North"
       ],
-      "top10Overlap": 9,
+      "top10Overlap": 10,
       "associations": {
         "noVehicle": {
-          "rho": 0.45631938249940035,
+          "rho": 0.4786967736418527,
           "n": 86
         },
         "renters": {
-          "rho": 0.3361832720601112,
+          "rho": 0.35827698819280407,
           "n": 86
         },
         "poverty": {
-          "rho": 0.29233574311984395,
+          "rho": 0.32528748213826186,
           "n": 86
         },
         "age1824": {
-          "rho": 0.2567119862956346,
+          "rho": 0.2966506269970408,
           "n": 86
         }
       }
@@ -178,33 +178,33 @@
       "removedMapped": 453,
       "remainingMapped": 4902,
       "top10": [
-        "East Bde Maka Ska",
         "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
         "South Uptown",
         "Marcy Holmes",
-        "Powderhorn Park",
         "Loring Park",
+        "Powderhorn Park",
         "Lyndale",
-        "Corcoran",
         "Near - North",
-        "Bancroft"
+        "Corcoran",
+        "Hawthorne"
       ],
       "top10Overlap": 9,
       "associations": {
         "noVehicle": {
-          "rho": 0.47497444124173077,
+          "rho": 0.489957921705757,
           "n": 86
         },
         "renters": {
-          "rho": 0.3710372580527535,
+          "rho": 0.39559987730003954,
           "n": 86
         },
         "poverty": {
-          "rho": 0.3129372163716731,
+          "rho": 0.3307734568097023,
           "n": 86
         },
         "age1824": {
-          "rho": 0.2598252758300415,
+          "rho": 0.27717026388312505,
           "n": 86
         }
       }
@@ -215,33 +215,33 @@
       "removedMapped": 496,
       "remainingMapped": 4859,
       "top10": [
-        "East Bde Maka Ska",
         "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
         "South Uptown",
-        "Marcy Holmes",
         "Loring Park",
+        "Marcy Holmes",
         "Powderhorn Park",
         "Lyndale",
-        "Corcoran",
         "Near - North",
+        "Corcoran",
         "Whittier"
       ],
-      "top10Overlap": 9,
+      "top10Overlap": 10,
       "associations": {
         "noVehicle": {
-          "rho": 0.453581220714037,
+          "rho": 0.4717852756181079,
           "n": 86
         },
         "renters": {
-          "rho": 0.34186721099681255,
+          "rho": 0.3586168915179224,
           "n": 86
         },
         "poverty": {
-          "rho": 0.27957048490984365,
+          "rho": 0.308537801617152,
           "n": 86
         },
         "age1824": {
-          "rho": 0.24874314167341544,
+          "rho": 0.27584099009257285,
           "n": 86
         }
       }
@@ -252,33 +252,33 @@
       "removedMapped": 662,
       "remainingMapped": 4693,
       "top10": [
-        "East Bde Maka Ska",
         "Steven's Square - Loring Heights",
+        "East Bde Maka Ska",
         "South Uptown",
-        "Marcy Holmes",
         "Loring Park",
+        "Marcy Holmes",
         "Powderhorn Park",
         "Corcoran",
         "Lyndale",
         "Whittier",
-        "Bancroft"
+        "Hawthorne"
       ],
-      "top10Overlap": 10,
+      "top10Overlap": 9,
       "associations": {
         "noVehicle": {
-          "rho": 0.4323291506902714,
+          "rho": 0.44827625978439267,
           "n": 86
         },
         "renters": {
-          "rho": 0.33612999723786047,
+          "rho": 0.34852467279649096,
           "n": 86
         },
         "poverty": {
-          "rho": 0.26212093601353786,
+          "rho": 0.29121819266032284,
           "n": 86
         },
         "age1824": {
-          "rho": 0.2261366988162638,
+          "rho": 0.25648098074791104,
           "n": 86
         }
       }
@@ -289,33 +289,33 @@
       "removedMapped": 846,
       "remainingMapped": 4509,
       "top10": [
+        "Steven's Square - Loring Heights",
         "East Bde Maka Ska",
         "South Uptown",
-        "Steven's Square - Loring Heights",
         "Marcy Holmes",
-        "Powderhorn Park",
         "Loring Park",
+        "Powderhorn Park",
         "Lyndale",
         "Corcoran",
-        "Bancroft",
-        "Whittier"
+        "Whittier",
+        "Near - North"
       ],
       "top10Overlap": 10,
       "associations": {
         "noVehicle": {
-          "rho": 0.4733434646884343,
+          "rho": 0.49706777649228806,
           "n": 86
         },
         "renters": {
-          "rho": 0.3694292969566751,
+          "rho": 0.3823867577901889,
           "n": 86
         },
         "poverty": {
-          "rho": 0.32872473704964567,
+          "rho": 0.3658593842780539,
           "n": 86
         },
         "age1824": {
-          "rho": 0.28110701290782614,
+          "rho": 0.3180905527212663,
           "n": 86
         }
       }
@@ -330,29 +330,29 @@
         "East Bde Maka Ska",
         "South Uptown",
         "Marcy Holmes",
-        "Powderhorn Park",
         "Loring Park",
+        "Powderhorn Park",
         "Lyndale",
         "Corcoran",
-        "Bancroft",
-        "Near - North"
+        "Near - North",
+        "Bancroft"
       ],
       "top10Overlap": 9,
       "associations": {
         "noVehicle": {
-          "rho": 0.45204574824917604,
+          "rho": 0.46861638175100584,
           "n": 86
         },
         "renters": {
-          "rho": 0.33602607846412197,
+          "rho": 0.35270976522977854,
           "n": 86
         },
         "poverty": {
-          "rho": 0.29377837335879,
+          "rho": 0.32298899594056246,
           "n": 86
         },
         "age1824": {
-          "rho": 0.24748728323890476,
+          "rho": 0.28070350219023465,
           "n": 86
         }
       }
@@ -367,29 +367,29 @@
         "East Bde Maka Ska",
         "South Uptown",
         "Marcy Holmes",
-        "Powderhorn Park",
         "Loring Park",
+        "Powderhorn Park",
         "Lyndale",
-        "Corcoran",
         "Whittier",
-        "St. Anthony West"
+        "Corcoran",
+        "Near - North"
       ],
-      "top10Overlap": 9,
+      "top10Overlap": 10,
       "associations": {
         "noVehicle": {
-          "rho": 0.461701286698218,
+          "rho": 0.48160489029665243,
           "n": 86
         },
         "renters": {
-          "rho": 0.30504435077565784,
+          "rho": 0.321831798332892,
           "n": 86
         },
         "poverty": {
-          "rho": 0.308821054388084,
+          "rho": 0.34318905726116167,
           "n": 86
         },
         "age1824": {
-          "rho": 0.22109767123045623,
+          "rho": 0.2607719426789926,
           "n": 86
         }
       }
@@ -413,36 +413,36 @@
           "type": "Student area",
           "neighborhoods": 7,
           "snowShare": 16.58263305322129,
-          "streetShare": 9.596120102778167,
-          "perStreetKm": 4.7468621116579675
+          "streetShare": 8.2662524815417,
+          "perStreetKm": 6.114315641382002
         },
         {
           "type": "Young renter area",
           "neighborhoods": 12,
           "snowShare": 26.85340802987862,
-          "streetShare": 9.76243130066695,
-          "perStreetKm": 7.555969927702083
+          "streetShare": 8.989725235819302,
+          "perStreetKm": 9.104498380697217
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.95532593910932,
-          "perStreetKm": 3.8184321908198133
+          "streetShare": 18.437019084490924,
+          "perStreetKm": 4.355919684509412
         },
         {
           "type": "Mixed area",
           "neighborhoods": 14,
           "snowShare": 16.974789915966387,
-          "streetShare": 14.605081177629435,
-          "perStreetKm": 3.192634728658712
+          "streetShare": 14.724584288071044,
+          "perStreetKm": 3.513697711800422
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.08104147981613,
-          "perStreetKm": 0.7724840114304579
+          "streetShare": 49.58241891007703,
+          "perStreetKm": 0.8138831924048668
         }
       ]
     },
@@ -461,36 +461,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 13,
           "snowShare": 28.235294117647058,
-          "streetShare": 10.730157426180636,
-          "perStreetKm": 7.228280924480111
+          "streetShare": 9.992582458952468,
+          "perStreetKm": 8.612269378434862
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.95532593910932,
-          "perStreetKm": 3.8184321908198133
+          "streetShare": 18.437019084490924,
+          "perStreetKm": 4.355919684509412
         },
         {
           "type": "Mixed area",
           "neighborhoods": 14,
           "snowShare": 16.974789915966387,
-          "streetShare": 14.605081177629435,
-          "perStreetKm": 3.192634728658712
+          "streetShare": 14.724584288071044,
+          "perStreetKm": 3.513697711800422
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.08104147981613,
-          "perStreetKm": 0.7724840114304579
+          "streetShare": 49.58241891007703,
+          "perStreetKm": 0.8138831924048668
         }
       ]
     },
@@ -515,36 +515,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 18,
           "snowShare": 31.279178338001866,
-          "streetShare": 15.762604176661076,
-          "perStreetKm": 5.450999810669692
+          "streetShare": 14.813200731457101,
+          "perStreetKm": 6.43590253358544
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.95532593910932,
-          "perStreetKm": 3.8184321908198133
+          "streetShare": 18.437019084490924,
+          "perStreetKm": 4.355919684509412
         },
         {
           "type": "Mixed area",
           "neighborhoods": 9,
           "snowShare": 13.930905695611578,
-          "streetShare": 9.572634427148992,
-          "perStreetKm": 3.997575540097775
+          "streetShare": 9.903966015566414,
+          "perStreetKm": 4.287195034605192
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.08104147981613,
-          "perStreetKm": 0.7724840114304579
+          "streetShare": 49.58241891007703,
+          "perStreetKm": 0.8138831924048668
         }
       ]
     },
@@ -566,36 +566,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 11,
           "snowShare": 23.15592903828198,
-          "streetShare": 9.642295637219044,
-          "perStreetKm": 6.596758230646235
+          "streetShare": 8.785524977956594,
+          "perStreetKm": 8.033365417126344
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.95532593910932,
-          "perStreetKm": 3.8184321908198133
+          "streetShare": 18.437019084490924,
+          "perStreetKm": 4.355919684509412
         },
         {
           "type": "Mixed area",
           "neighborhoods": 16,
           "snowShare": 22.054154995331466,
-          "streetShare": 15.692942966591025,
-          "perStreetKm": 3.860422397808572
+          "streetShare": 15.931641769066921,
+          "perStreetKm": 4.219227276640556
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 37,
           "snowShare": 13.239962651727357,
-          "streetShare": 47.08104147981613,
-          "perStreetKm": 0.7724840114304579
+          "streetShare": 49.58241891007703,
+          "perStreetKm": 0.8138831924048668
         }
       ]
     },
@@ -626,36 +626,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 11,
           "snowShare": 16.88141923436041,
-          "streetShare": 8.954498000305827,
-          "perStreetKm": 5.178649427477392
+          "streetShare": 8.758873212760248,
+          "perStreetKm": 5.874403116942697
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 27,
           "snowShare": 49.93464052287582,
-          "streetShare": 30.543027693176683,
-          "perStreetKm": 4.490954369757216
+          "streetShare": 29.81867534684075,
+          "perStreetKm": 5.104069875564093
         },
         {
           "type": "Mixed area",
           "neighborhoods": 9,
           "snowShare": 6.38655462184874,
-          "streetShare": 9.156687691971891,
-          "perStreetKm": 1.9159184939589915
+          "streetShare": 8.8978013906462,
+          "perStreetKm": 2.1876959031306678
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 33,
           "snowShare": 11.596638655462185,
-          "streetShare": 42.71739263728111,
-          "perStreetKm": 0.7457206836580857
+          "streetShare": 45.26125479134428,
+          "perStreetKm": 0.7809236317288345
         }
       ]
     },
@@ -681,36 +681,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 16,
           "snowShare": 37.19887955182073,
-          "streetShare": 15.187478586389961,
-          "perStreetKm": 6.728108414712456
+          "streetShare": 14.452551017570434,
+          "perStreetKm": 7.844917450083936
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 10,
           "snowShare": 13.53874883286648,
-          "streetShare": 11.732666399512834,
-          "perStreetKm": 3.169790866467536
+          "streetShare": 11.166700645098905,
+          "perStreetKm": 3.695359440502396
         },
         {
           "type": "Mixed area",
           "neighborhoods": 16,
           "snowShare": 20.765639589169,
-          "streetShare": 17.12564171348752,
-          "perStreetKm": 3.3307900514788575
+          "streetShare": 17.464794928032397,
+          "perStreetKm": 3.623972152120468
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 38,
           "snowShare": 13.295985060690944,
-          "streetShare": 47.3258193233452,
-          "perStreetKm": 0.7717402967518118
+          "streetShare": 49.65255815088974,
+          "perStreetKm": 0.8161724291726253
         }
       ]
     },
@@ -734,36 +734,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 13,
           "snowShare": 28.235294117647058,
-          "streetShare": 10.730157426180636,
-          "perStreetKm": 7.228280924480111
+          "streetShare": 9.992582458952468,
+          "perStreetKm": 8.612269378434862
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.95532593910932,
-          "perStreetKm": 3.8184321908198133
+          "streetShare": 18.437019084490924,
+          "perStreetKm": 4.355919684509412
         },
         {
           "type": "Mixed area",
           "neighborhoods": 18,
           "snowShare": 20.18674136321195,
-          "streetShare": 20.11317795509773,
-          "perStreetKm": 2.756984492485062
+          "streetShare": 20.456119375629477,
+          "perStreetKm": 3.00777953132963
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 33,
           "snowShare": 10.028011204481793,
-          "streetShare": 41.57294470234783,
-          "perStreetKm": 0.6626021237528316
+          "streetShare": 43.850883822518604,
+          "perStreetKm": 0.6970107714396194
         }
       ]
     },
@@ -784,36 +784,36 @@
           "type": "Student area",
           "neighborhoods": 6,
           "snowShare": 15.200746965452847,
-          "streetShare": 8.62839397726448,
-          "perStreetKm": 4.839313565605403
+          "streetShare": 7.263395258408533,
+          "perStreetKm": 6.37864278686696
         },
         {
           "type": "Young renter area",
           "neighborhoods": 13,
           "snowShare": 28.235294117647058,
-          "streetShare": 10.730157426180636,
-          "perStreetKm": 7.228280924480111
+          "streetShare": 9.992582458952468,
+          "perStreetKm": 8.612269378434862
         },
         {
           "type": "Lower-income area",
           "neighborhoods": 16,
           "snowShare": 26.349206349206348,
-          "streetShare": 18.95532593910932,
-          "perStreetKm": 3.8184321908198133
+          "streetShare": 18.437019084490924,
+          "perStreetKm": 4.355919684509412
         },
         {
           "type": "Mixed area",
           "neighborhoods": 13,
           "snowShare": 16.65732959850607,
-          "streetShare": 13.877020411236332,
-          "perStreetKm": 3.297296129196875
+          "streetShare": 13.916750789724492,
+          "perStreetKm": 3.6481321269042186
         },
         {
           "type": "Homeowner / family area",
           "neighborhoods": 38,
           "snowShare": 13.557422969187675,
-          "streetShare": 47.80910224620923,
-          "perStreetKm": 0.7789603596547104
+          "streetShare": 50.39025240842358,
+          "perStreetKm": 0.8200373658949042
         }
       ]
     }
@@ -1486,5 +1486,5 @@
     "static/data/neighborhoods.geojson": "c89d219d6d3ed0f503bc3ce37a17fd28cdb1465693e81209fa1fcbcea485e85a",
     "static/data/summary.json": "bb2336dcd00853648b08b3b035a8c5974a7e8b221d657e3abb4f6bc5a84ed0ae"
   },
-  "measurementHash": "1ffcf6c4ada72cb3188188f244cdab64ff958c94c3ef1e4fd7dd666ef28c4c2d"
+  "measurementHash": "f9a6c280242fc0856768892c587a7513cd1df5c42e19f435fecfce550e55164f"
 }

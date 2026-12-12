@@ -53,7 +53,7 @@ test('the graphic remains accessible by keyboard, with semantic alternatives',as
   await page.keyboard.press('ArrowLeft');
   await page.keyboard.press('+');
   await page.keyboard.press('Home');
-  await expect(page.getByRole('button',{name:'Reset camera rotation and zoom'})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Reset view'})).toBeVisible();
   const count=await page.locator('.selected-count').innerText();
   expect(count).toContain('62');
   const audit=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21a','wcag21aa']).analyze();

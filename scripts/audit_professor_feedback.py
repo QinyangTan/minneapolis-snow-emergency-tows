@@ -1,4 +1,8 @@
-"""Audit the FP2 package and prepare descriptive neighborhood context; no normal-day imputation."""
+"""Audit the FP2 package and prepare descriptive neighborhood context; no normal-day imputation.
+
+First of three steps: this script -> scripts/fp2_final_data.py -> scripts/fp3_export_web_data.py.
+Needs requirements-research.txt (pyproj); see docs/research/professor-feedback-response.md.
+"""
 import collections
 import csv
 import gzip
@@ -130,7 +134,12 @@ for row in rows:
     public_context.append({'name': row['neighborhood'], 'areaKm2': row['gross_polygon_km2'],
                            'population': source['population'], 'attributes': attributes})
 public = ROOT / 'static/data'
-(public / 'neighborhood-context.json').write_text(json.dumps({
+# streetKm comes from scripts/fp3_export_web_data.py; carry it over so either script can be rerun alone.
+context_path = public / 'neighborhood-context.json'
+street_km = {r['name']: r.get('streetKm') for r in json.loads(context_path.read_text())['neighborhoods']} if context_path.exists() else {}
+for row in public_context:
+    row['streetKm'] = street_km.get(row['name'])
+context_path.write_text(json.dumps({
     'schemaVersion': 1, 'sourceCommit': 'f54d514f01575a6da5b38e6e1c5b93ba50e7f2e8',
     'areaMethod': 'WGS84 ellipsoidal gross polygon area; not land-only or parkable area',
     'ordinaryDayBaseline': None, 'neighborhoods': public_context}, separators=(',', ':'), allow_nan=False) + '\n')

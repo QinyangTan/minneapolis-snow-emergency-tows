@@ -1,88 +1,88 @@
 name,oldKm,newKm,oldRate,newRate,oldType,newType
-Armatage,29.05,30.375327,0.0,0.0,Homeowner / family area,Homeowner / family area
+Armatage,29.05,28.406183,0.0,0.0,Homeowner / family area,Homeowner / family area
 Audubon Park,26.52,26.136103,0.07542854273986395,0.07652250222613524,Homeowner / family area,Homeowner / family area
 Bancroft,13.4,14.032121,7.539929675897095,7.1977714559331405,Homeowner / family area,Homeowner / family area
-Beltrami,4.89,6.845455,0.20459216107589945,0.14608232761737533,Lower-income area,Lower-income area
+Beltrami,4.89,6.004854,0.20459216107589945,0.16653194232532548,Lower-income area,Lower-income area
 Bottineau,8.38,8.529448,2.386499287152664,2.3448176247747803,Young renter area,Young renter area
-Bryant,12.2,12.176008,1.6396411179755235,1.6425744792546129,Homeowner / family area,Homeowner / family area
-Bryn - Mawr,30.07,31.596924,0.0,0.0,Homeowner / family area,Homeowner / family area
-Camden Industrial,3.99,4.771806,0.7513373805373565,0.6286927842414382,Lower-income area,Lower-income area
-Cedar - Isles - Dean,17.86,17.831401,0.0,0.0,Mixed area,Mixed area
-Cedar Riverside,23.63,24.494276,0.33852319863935354,0.3266069182857252,Student area,Student area
-Central,26.23,25.550973,5.109451622232588,5.244418676345515,Mixed area,Mixed area
-Cleveland,16.21,15.871132,0.1850445513261774,0.18902243393854956,Homeowner / family area,Homeowner / family area
+Bryant,12.2,11.302453,1.6396411179755235,1.7695273760483676,Homeowner / family area,Homeowner / family area
+Bryn - Mawr,30.07,24.388027,0.0,0.0,Homeowner / family area,Homeowner / family area
+Camden Industrial,3.99,1.232303,0.7513373805373565,2.4344661986540648,Lower-income area,Lower-income area
+Cedar - Isles - Dean,17.86,17.427541,0.0,0.0,Mixed area,Mixed area
+Cedar Riverside,23.63,14.998443,0.33852319863935354,0.5333886990802978,Student area,Student area
+Central,26.23,22.491123,5.109451622232588,5.957906148127863,Mixed area,Mixed area
+Cleveland,16.21,15.659417,0.1850445513261774,0.1915780134088006,Homeowner / family area,Homeowner / family area
 Columbia Park,24.79,22.65914,0.3631077491744626,0.39719071421068936,Homeowner / family area,Homeowner / family area
-Como,32.68,31.8332,6.4878650238119295,6.659713757963384,Student area,Student area
+Como,32.68,28.813394,6.4878650238119295,7.357689274647756,Student area,Student area
 Cooper,22.31,21.166939,0.13448821049449164,0.14173045994038155,Homeowner / family area,Homeowner / family area
 Corcoran,17.36,17.607836,9.214871734053643,9.086863371512548,Mixed area,Mixed area
-Diamond Lake,39.58,39.491777,0.15159246367162407,0.1519303626170076,Homeowner / family area,Homeowner / family area
-Downtown East,14.89,12.971781,0.0,0.0,Mixed area,Mixed area
-Downtown West,36.47,35.850729,0.19193092978339646,0.19525404908781632,Young renter area,Young renter area
+Diamond Lake,39.58,33.507615,0.15159246367162407,0.17906377401077336,Homeowner / family area,Homeowner / family area
+Downtown East,14.89,8.979836,0.0,0.0,Mixed area,Mixed area
+Downtown West,36.47,28.530366,0.19193092978339646,0.24535261832953703,Young renter area,Young renter area
 East Bde Maka Ska,8.81,9.19452,27.028033749156226,25.884983664182577,Young renter area,Young renter area
 East Harriet,21.91,21.575939,0.6846112963273729,0.6952188732087163,Homeowner / family area,Homeowner / family area
 East Isles,12.57,12.012732,2.705519195499545,2.830330352828982,Young renter area,Young renter area
-East Phillips,13.26,13.568872,1.583198625747406,1.5476599676082137,Lower-income area,Lower-income area
-Elliot Park,18.85,21.293757,1.2202347604350232,1.0801287908000454,Lower-income area,Lower-income area
+East Phillips,13.26,13.144142,1.583198625747406,1.5976698973580779,Lower-income area,Lower-income area
+Elliot Park,18.85,14.19114,1.2202347604350232,1.6207295537920139,Lower-income area,Lower-income area
 Ericsson,21.7,22.056173,0.6452177126788752,0.6347429356851707,Homeowner / family area,Homeowner / family area
-Field,15.07,15.364282,0.6635063593368904,0.6508602224301793,Homeowner / family area,Homeowner / family area
+Field,15.07,13.744092,0.6635063593368904,0.7275853508547527,Homeowner / family area,Homeowner / family area
 Folwell,20.74,20.712022,1.543085036677396,1.5449964276785724,Homeowner / family area,Homeowner / family area
 Fulton,30.84,32.013854,0.12971335527668218,0.12494590623172079,Homeowner / family area,Homeowner / family area
 Hale,17.58,17.59525,0.7393249776416759,0.7388357653343942,Homeowner / family area,Homeowner / family area
 Harrison,18.68,19.178571,1.2313857308306437,1.199255147841828,Lower-income area,Lower-income area
-Hawthorne,37.06,36.63027,6.4759277138816,6.551958257473941,Lower-income area,Lower-income area
+Hawthorne,37.06,31.161505,6.4759277138816,7.701810294464276,Lower-income area,Lower-income area
 Hiawatha,32.65,33.821857,0.5819535826471489,0.5617669071216285,Homeowner / family area,Homeowner / family area
 Holland,20.0,20.880629,0.8999697970136127,0.8620429968848161,Mixed area,Mixed area
 Howe,38.11,38.081897,0.6559843033976738,0.6564799017233832,Homeowner / family area,Homeowner / family area
 Humboldt Industrial Area,2.43,2.389236,0.0,0.0,,
-Jordan,31.12,31.461479,1.285520010584458,1.2713960459392262,Lower-income area,Lower-income area
+Jordan,31.12,31.224345,1.285520010584458,1.2810516921972261,Lower-income area,Lower-income area
 Keewaydin,21.28,21.20026,0.32893923150322074,0.3301846298111438,Homeowner / family area,Homeowner / family area
-Kenny,23.59,23.654271,0.0,0.0,Homeowner / family area,Homeowner / family area
-Kenwood,10.94,11.013461,0.18287847798289422,0.18159595789189248,Homeowner / family area,Homeowner / family area
-King Field,34.21,32.710542,0.9355284760601306,0.9782778897396442,Homeowner / family area,Homeowner / family area
-Lind - Bohanon,31.22,30.235535,1.2493190250298958,1.289872992159722,Homeowner / family area,Homeowner / family area
+Kenny,23.59,23.296918,0.0,0.0,Homeowner / family area,Homeowner / family area
+Kenwood,10.94,10.944308,0.18287847798289422,0.1827433950141023,Homeowner / family area,Homeowner / family area
+King Field,34.21,29.726866,0.9355284760601306,1.0764673275682677,Homeowner / family area,Homeowner / family area
+Lind - Bohanon,31.22,26.858699,1.2493190250298958,1.452043526009953,Homeowner / family area,Homeowner / family area
 Linden Hills,43.53,42.492398,0.36760110868494394,0.3765379397980787,Homeowner / family area,Homeowner / family area
 Logan Park,10.5,10.045101,1.427942154862955,1.4932652245109332,Young renter area,Young renter area
-Longfellow,28.2,28.095676,1.2766189954438316,1.2813359607364492,Mixed area,Mixed area
-Loring Park,25.51,24.980024,13.251483389869332,13.530811659748606,Young renter area,Young renter area
-Lowry Hill,30.94,29.299793,3.3940726226034053,3.5836430653281406,Mixed area,Mixed area
-Lowry Hill East,18.64,18.865275,3.9709866407852803,3.922550824199488,Young renter area,Young renter area
-Lyndale,16.76,18.278903,10.91843279178384,10.01154172107593,Lower-income area,Lower-income area
+Longfellow,28.2,28.082003,1.2766189954438316,1.2819598374090337,Mixed area,Mixed area
+Loring Park,25.51,15.6255,13.251483389869332,21.63130779815046,Young renter area,Young renter area
+Lowry Hill,30.94,20.286163,3.3940726226034053,5.175941847652511,Mixed area,Mixed area
+Lowry Hill East,18.64,17.61958,3.9709866407852803,4.199873095726459,Young renter area,Young renter area
+Lyndale,16.76,16.30588,10.91843279178384,11.222945342416356,Lower-income area,Lower-income area
 Lynnhurst,33.76,33.484159,0.0,0.0,Homeowner / family area,Homeowner / family area
-Marcy Holmes,31.4,30.610346,18.374792469934913,18.849835934556246,Student area,Student area
+Marcy Holmes,31.4,26.671898,18.374792469934913,21.63325609598537,Student area,Student area
 Marshall Terrace,13.07,14.193134,1.3003725307226013,1.1977622419403635,Mixed area,Mixed area
-McKinley,20.24,19.268902,5.238432079161763,5.501091862940608,Mixed area,Homeowner / family area
-Mid - City Industrial,26.98,26.707099,0.0,0.0,Student area,Student area
+McKinley,20.24,15.574858,5.238432079161763,6.805840541210713,Mixed area,Homeowner / family area
+Mid - City Industrial,26.98,19.10368,0.0,0.0,Student area,Student area
 Midtown Phillips,11.86,13.035501,0.33729206281619445,0.30685433570984344,Lower-income area,Lower-income area
 Minnehaha,25.71,24.992035,0.5055582788294842,0.5201657247999212,Homeowner / family area,Homeowner / family area
-Morris Park,21.65,21.974244,0.13858019380828138,0.13652346811112137,Homeowner / family area,Homeowner / family area
-Near - North,43.5,43.039862,7.103226067355576,7.179391049162751,Lower-income area,Lower-income area
+Morris Park,21.65,17.098283,0.13858019380828138,0.1754562139368029,Homeowner / family area,Homeowner / family area
+Near - North,43.5,36.708039,7.103226067355576,8.417774646038705,Lower-income area,Lower-income area
 Nicollet Island - East Bank,7.64,8.2091,1.178368547175278,1.0963443008368763,Mixed area,Mixed area
-North Loop,34.75,35.255258,1.0935653349458239,1.0778534084192493,Young renter area,Young renter area
-Northeast Park,19.14,18.544002,0.0,0.0,Mixed area,Mixed area
+North Loop,34.75,23.146403,1.0935653349458239,1.6417237702117258,Young renter area,Young renter area
+Northeast Park,19.14,12.851355,0.0,0.0,Mixed area,Mixed area
 Northrop,23.99,24.648085,2.1256251463555444,2.06912626275023,Homeowner / family area,Homeowner / family area
-Page,12.33,12.742585,0.08110652134713907,0.07847701231735947,Homeowner / family area,Homeowner / family area
-Phillips West,15.77,14.81663,0.0,0.0,Lower-income area,Lower-income area
+Page,12.33,11.566241,0.08110652134713907,0.08645851318505295,Homeowner / family area,Homeowner / family area
+Phillips West,15.77,12.11137,0.0,0.0,Lower-income area,Lower-income area
 Powderhorn Park,26.19,24.882214,13.400532997609904,14.10646174813865,Mixed area,Mixed area
-Prospect Park - East River Road,38.28,38.446196,0.4179247507679629,0.4161660102861672,Student area,Student area
-Regina,11.28,11.467695,1.6839364094561928,1.6568281594513978,Homeowner / family area,Homeowner / family area
-Seward,37.12,38.071428,1.697223039224085,1.6547842649873812,Lower-income area,Lower-income area
+Prospect Park - East River Road,38.28,27.070028,0.4179247507679629,0.5910596028936504,Student area,Student area
+Regina,11.28,10.12849,1.6839364094561928,1.8758966045284144,Homeowner / family area,Homeowner / family area
+Seward,37.12,34.27736,1.697223039224085,1.8379478466252943,Lower-income area,Lower-income area
 Sheridan,13.7,13.467665,3.796423395359883,3.8610999011335667,Mixed area,Mixed area
 Shingle Creek,16.15,17.264793,0.12387305865523114,0.11584268632702402,Homeowner / family area,Homeowner / family area
 South Uptown,14.52,15.20678,24.522948740754867,23.410610267262367,Young renter area,Young renter area
 St. Anthony East,7.43,7.598131,3.497410302187012,3.421894147389667,Young renter area,Young renter area
 St. Anthony West,15.07,15.051654,6.372238451074508,6.378036593187699,Young renter area,Young renter area
 Standish,31.54,31.868939,1.8388936404209633,1.819953905588134,Homeowner / family area,Homeowner / family area
-Steven's Square - Loring Heights,9.41,9.635455,28.691674925618422,28.021510141451543,Young renter area,Young renter area
-Sumner - Glenwood,10.33,10.544161,4.356382274287124,4.267764879538542,Lower-income area,Lower-income area
-Tangletown,27.56,28.503092,0.07257772777075563,0.07016782600287716,Homeowner / family area,Homeowner / family area
-University of Minnesota,17.06,16.114557,0.05862935175777129,0.06205569287446126,Student area,Student area
-Ventura Village,27.8,25.152611,0.7193720032041402,0.7951460784727279,Lower-income area,Lower-income area
+Steven's Square - Loring Heights,9.41,6.050007,28.691674925618422,44.628047537796235,Young renter area,Young renter area
+Sumner - Glenwood,10.33,9.215021,4.356382274287124,4.883331247970026,Lower-income area,Lower-income area
+Tangletown,27.56,25.830497,0.07257772777075563,0.07742785591775489,Homeowner / family area,Homeowner / family area
+University of Minnesota,17.06,10.955911,0.05862935175777129,0.09127492912273566,Student area,Student area
+Ventura Village,27.8,16.222377,0.7193720032041402,1.2328649494460644,Lower-income area,Lower-income area
 Victory,26.48,26.726904,0.5287048037453809,0.523816750342651,Homeowner / family area,Homeowner / family area
 Waite Park,33.16,33.217632,0.06030456846424699,0.06020898780503077,Homeowner / family area,Homeowner / family area
-Webber - Camden,27.61,28.6571,1.9923615610829513,1.919245143437403,Homeowner / family area,Homeowner / family area
-Wenonah,25.78,26.968972,0.42667753003173686,0.40787613261640077,Homeowner / family area,Homeowner / family area
+Webber - Camden,27.61,26.102483,1.9923615610829513,2.1070792384004235,Homeowner / family area,Homeowner / family area
+Wenonah,25.78,21.250447,0.42667753003173686,0.5176361701944434,Homeowner / family area,Homeowner / family area
 West Maka Ska,7.2,6.95326,0.0,0.0,Young renter area,Young renter area
-Whittier,31.45,30.542631,7.440483571908304,7.661422488455562,Lower-income area,Lower-income area
-Willard - Hay,41.58,42.291451,4.857724651777134,4.776379036983148,Lower-income area,Lower-income area
-Windom,28.93,28.649545,0.7259719062976864,0.7329959341413624,Mixed area,Mixed area
+Whittier,31.45,27.775644,7.440483571908304,8.424647147695298,Lower-income area,Lower-income area
+Willard - Hay,41.58,42.138949,4.857724651777134,4.793664882339614,Lower-income area,Lower-income area
+Windom,28.93,24.809152,0.7259719062976864,0.8464618218309113,Mixed area,Mixed area
 Windom Park,22.96,24.534071,0.2613624994367638,0.24455786404139776,Mixed area,Mixed area

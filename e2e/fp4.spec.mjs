@@ -67,8 +67,8 @@ test('hidden page shuts down capture',async({page})=>{
 });
 test('rendered comparison maps match shared scale and legend',async({page})=>{
  await open(page);const explorer=page.locator('.findings-explorer');
- for(const [tab,metric,key] of [['Snow map','snow','snowShare'],['Police-stop map','ordinary','ordinaryShare'],['Gap map','gap','gap']]){
-  await explorer.getByRole('tab',{name:tab,exact:true}).click();
+ for(const [tab,metric,key] of [['Snow map','snow','snowShare'],['Police-stop map','ordinary','ordinaryShare'],['Difference map','gap','gap']]){
+  await explorer.getByRole('button',{name:tab,exact:true}).click();
   const areas=explorer.locator('path.area');
   const row=story.neighborhoods.find(h=>h.name==='Marcy Holmes');
   const path=areas;
@@ -77,6 +77,6 @@ test('rendered comparison maps match shared scale and legend',async({page})=>{
   expect((await explorer.locator('.legend-bar').getAttribute('style')).replaceAll(' ', '')).toContain(mapLegend(metric,scales).gradient.replaceAll(' ', ''));
   if(metric!=='gap')await expect(explorer.locator('.map-scale-note')).toContainText(`same 0–${scales.share}% range`);
  }
- await explorer.getByRole('tab',{name:'Snow map',exact:true}).click();
+ await explorer.getByRole('button',{name:'Snow map',exact:true}).click();
  await explorer.screenshot({path:'artifacts/fp4-shared-map-scale.png'});
 });

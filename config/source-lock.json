@@ -3,6 +3,7 @@
   "files": {
     "config/data-profiles.json": "c584ed58c6644f122a6c62ca901ceaa8a16880a07683280b8315b47c3fb2736d",
     "datasetsForFP2/prepared/city_acs2024_observations.json": "5b404fe6fe4b097f4e1b271b1ce83014fa154087c779eb3e54245f023897dd15",
+    "datasetsForFP2/prepared/web-inputs/comparison-story.json": "d3f0160286de0efc20deaeb27425df05048236ec09059db078a09ef1ecfab8ee",
     "datasetsForFP2/prepared/web-inputs/fp2-context.json": "16c53672a8b62dd7069966ec12259515568c8d5cbee01d2f5d9a4b9058428308",
     "datasetsForFP2/prepared/web-inputs/fp2-geography.json": "50530121f324969a7a7d6c58f63b95ec450ddfd6dbfb5eb994c967d5dfc034e8",
     "datasetsForFP2/prepared/web-inputs/map-boundaries.geojson": "088e0541c132330217924d47d36780425ee2e0fb9d49b65c446913274c3bdcd5",

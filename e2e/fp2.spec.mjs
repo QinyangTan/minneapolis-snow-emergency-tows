@@ -19,6 +19,16 @@ test('FP2 linked selections, indicators, missing data and responsive layout',asy
  await expect(page.locator('.numbers')).toContainText('Unavailable');
  await page.getByLabel('Neighborhood indicator',{exact:true}).selectOption('salePrice');
  await expect(page.locator('.scatter circle')).toHaveCount(54);
+ const note=page.locator('.numbers .detail-note').first();
+ await page.getByLabel('Choose neighborhood',{exact:true}).selectOption('Armatage');
+ await expect(note).toContainText('n = 23 sales.');
+ await page.getByLabel('Neighborhood indicator',{exact:true}).selectOption('traffic');
+ await expect(note).toContainText('n = 8 matched sites.');
+ await expect(note).not.toContainText('sales');
+ await page.getByLabel('Choose neighborhood',{exact:true}).selectOption('Bancroft');
+ await expect(note).toContainText('Matched MnDOT sites: 2; at least 3 required.');
+ await expect(note).not.toContainText('ACS');
+ await page.getByLabel('Neighborhood indicator',{exact:true}).selectOption('salePrice');
  await page.getByLabel('Lower bound',{exact:true}).fill('25');
  await expect(page.getByLabel('Lower bound',{exact:true})).toHaveValue('25');
  await page.getByRole('button',{name:'Clear range',exact:true}).click();
@@ -50,6 +60,6 @@ test('FP2 linked selections, indicators, missing data and responsive layout',asy
 });
 test('FP2 exposes load failure rather than fabricated defaults',async({page})=>{
  await page.route('**/data/fp2-context.json',r=>r.fulfill({status:503,body:'unavailable'}));
- await page.goto('fp2/');await expect(page.getByRole('alert')).toContainText('Could not load');
+ await page.goto('fp2/');await expect(page.getByRole('alert')).toContainText('fp2-context.json');
  await expect(page.locator('.scatter circle')).toHaveCount(0);
 });
