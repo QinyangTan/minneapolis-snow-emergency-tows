@@ -35,7 +35,7 @@ select:disabled{color:var(--muted);cursor:not-allowed}
 .skip-link{position:absolute;left:12px;top:-60px;z-index:10;background:var(--paper);color:var(--ink);padding:10px 14px;border-radius:var(--r-ctl);font-weight:700}.skip-link:focus{top:12px}
 .topbar{display:flex;align-items:center;gap:32px;padding:0 5%;min-height:64px;background:var(--paper);color:var(--ink);border-bottom:1px solid var(--line)}
 .brand{font:600 15px 'Geist',sans-serif;text-decoration:none;letter-spacing:.04em;white-space:nowrap}
-.brand span{font-weight:400;color:var(--muted)}.topbar nav{display:flex;gap:24px;margin-left:auto}
+.brand span{font-weight:400;color:var(--muted)}.topbar nav{display:flex;align-items:center;gap:16px;margin-left:auto}
 .topbar nav a{text-decoration:none;white-space:nowrap;font-size:13px;font-weight:500;color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
 .topbar nav a:hover{color:var(--ink);border-bottom-color:var(--day-2)}
 .tag{border:1px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--muted);font:500 11px var(--mono);white-space:nowrap}
@@ -129,10 +129,10 @@ footer span:first-child{color:#fff;font-weight:500;letter-spacing:.04em}
 /* Text column (~580px) + 460px chart need ~1220px; below that the chart sits under the text
    (and the dashboard-first view drops it, so the dashboard stays near the top). */
 @media(max-width:1220px){.hero{grid-template-columns:1fr}.hero-storms{grid-column:1;grid-row:auto;max-width:460px;margin-top:32px}.focus-view .hero-storms{display:none}}
-/* Brand + 8 links + tag need ~1090px on one row; below that the nav gets its own row. */
-@media(max-width:1100px){
+/* Give the navigation its own row before the links crowd the brand. */
+@media(max-width:1360px){
   .topbar{gap:12px 16px;flex-wrap:wrap;padding-top:14px}.topbar .tag{margin-left:auto}
-  .topbar nav{margin-left:0;order:3;width:100%;overflow-x:auto;gap:20px;scrollbar-width:none}
+  .topbar nav{margin-left:0;order:3;width:100%;overflow-x:auto;gap:20px;padding-block:5px;scrollbar-width:none}
   .topbar nav::-webkit-scrollbar{display:none}
 }
 @media(max-width:760px){
@@ -219,6 +219,8 @@ footer span:first-child{color:#fff;font-weight:500;letter-spacing:.04em}
 .topbar{background:#f4f8fb;color:#0b1d32;border-bottom:1px solid #d5e2ec}
 .brand span{color:#4a6178}
 .topbar nav a{color:#2b3f55}.topbar nav a:hover{color:#0b1d32}
+.topbar nav .explore-3d{display:inline-flex;align-items:center;gap:6px;padding:0 15px;min-height:44px;border:0;border-radius:var(--r-ctl);background:var(--accent);color:var(--paper);font-weight:600}
+.topbar nav .explore-3d:hover{background:var(--ink);color:var(--paper)}
 .topbar .tag{border-color:#b9d3e6;color:#2b3f55}
 .hero{background:#f4f8fb;color:#0b1d32;border-bottom:1px solid #dde7ef}
 .hero:before{content:none}

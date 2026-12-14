@@ -1,5 +1,16 @@
 import { test, expect } from '@playwright/test';
 
+test('3D map link is visible without scrolling on desktop and mobile',async ({page})=>{
+  await page.goto('./');
+  const link=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Explore in 3D'});
+  await expect(link).toHaveAttribute('href','https://minneapolis-snow-emergency-demo.vercel.app/');
+  await expect(link).toHaveAttribute('target','_blank');
+  for(const width of [1440,390,320]){
+    await page.setViewportSize({width,height:800});
+    await expect(link).toBeInViewport({ratio:1});
+  }
+});
+
 // Works from / locally and from /minneapolis-snow-emergency-tows/ in a
 // deployed project-path preview. Does not assume root-mounted /data URLs.
 test('static project-path preview loads the official City data and maps',async ({page})=>{
