@@ -10,6 +10,7 @@
   import CameraDayControl from '$lib/CameraDayControl.svelte';
   import NeighborhoodMap from '$lib/NeighborhoodMap.svelte';
   import DaySmallMultiples from '$lib/DaySmallMultiples.svelte';
+  import NeedleCity3D from '$lib/NeedleCity3D.svelte';
   import NeighborhoodMatrix from '$lib/NeighborhoodMatrix.svelte';
   import DaySignatures from '$lib/DaySignatures.svelte';
   import EventComparison from '$lib/EventComparison.svelte';
@@ -161,6 +162,7 @@
       <a href="#findings-explorer">Findings</a>
       <a href="#constellation" onclick={showFullStory}>Brush &amp; link</a>
       <a href="#geography" onclick={showFullStory}>Day maps</a>
+      <a href="#needle-city" onclick={showFullStory}>3D view</a>
       <a href="#comparison" onclick={showFullStory}>Compare</a>
       <a href="#methods" onclick={showFullStory}>Methods</a>
     </nav>
@@ -420,6 +422,20 @@
         </div>
       </section>
 
+    {/if}
+    <div id="needle-city" class="story-anchor" aria-hidden="true"></div>
+    {#if geography && story}
+      <section class="section needle-city-section" aria-labelledby="needle-city-title">
+        <div class="section-heading">
+          <h2 id="needle-city-title">Raise the map.<br /><em>Watch each day shift.</em></h2>
+          <p>The same street-km rate as the dashboard, drawn as needles in 3D. Switch days or set them side by side: on Day 1 the tallest needles stand at the edge of downtown and in Marcy Holmes; on Days 2 and 3 they move southwest into Uptown (East Bde Maka Ska, South Uptown). Height is a tow rate, not snow depth.</p>
+        </div>
+        <div class="panel">
+          <NeedleCity3D {geography} {story} {selectedDay} {selectedEvent} {selectedNeighborhood}
+            onselectDay={(day: number) => { selectedDay = day; storyDay = 0; }}
+            onselectNeighborhood={(name: string) => selectedNeighborhood = name} />
+        </div>
+      </section>
     {/if}
     <div id="recurrence" class="story-anchor" aria-hidden="true"></div>
     {#if geography && summary}

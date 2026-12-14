@@ -10,7 +10,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "qa:browser": "playwright test",
     "demo:gifs": "node scripts/record-demos.mjs",
-    "qa:research": "node --test tests/test_event_analysis.mjs tests/test_comparison_evidence.mjs tests/test_event_constellation.mjs tests/test_constellation_brush.mjs tests/test_evaluate_study.mjs tests/test_study_answer_key.mjs tests/test_neighborhood_context.mjs tests/test_story_model.mjs tests/test_fp4_controls.mjs",
+    "qa:research": "node --test tests/test_event_analysis.mjs tests/test_comparison_evidence.mjs tests/test_event_constellation.mjs tests/test_constellation_brush.mjs tests/test_evaluate_study.mjs tests/test_study_answer_key.mjs tests/test_neighborhood_context.mjs tests/test_story_model.mjs tests/test_fp4_controls.mjs tests/test_needle_city.mjs",
     "build:pages": "PAGES_BASE_PATH=/minneapolis-snow-emergency-tows-demo npm run build",
     "qa:pages": "node scripts/check-pages-build.mjs",
     "demo:winter-gifs": "node scripts/record-winter-demos.mjs",
@@ -34,7 +34,8 @@
   "dependencies": {
     "@sveltejs/kit": "^2.20.0",
     "d3-geo": "^3.1.1",
-    "svelte": "^5.20.0"
+    "svelte": "^5.20.0",
+    "three": "^0.180.0"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.8",
