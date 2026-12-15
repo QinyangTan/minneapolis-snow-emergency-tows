@@ -200,6 +200,13 @@
     : view === 'map-gap' || isDumbbell ? `${SRC_TOWS} · ${SRC_STOP}`
     : view === 'map-street' || view === 'explore' ? `${SRC_TOWS} · Public Works street centerline`
     : SRC_CONTEXT);
+  // Focus can scroll a different mark under a stationary pointer. Only actual
+  // pointer movement should replace the keyboard readout. Taps use click.
+  function previewMark(event: PointerEvent) {
+    if (event.pointerType === 'touch') return;
+    const label = (event.currentTarget as SVGElement).getAttribute('aria-label');
+    if (label) hover = label;
+  }
   function pick(name: string) { onselect(name); hover = readoutFor(name); }
   function hourReadout(day: number, h: number, counts: number[]) {
     const total = counts.reduce((sum, value) => sum + value, 0);
@@ -262,7 +269,7 @@
       {#each stormGeo.columns as c, i (c.id)}
         <g class="column" class:grown={isStorms} style={`transition-delay:${isStorms ? i * 18 : 0}ms`}
           role="button" tabindex={isStorms ? 0 : -1} aria-label={stormReadout(c)}
-          onmouseenter={() => hover = stormReadout(c)} onfocus={() => hover = stormReadout(c)} onclick={() => onevent(c.id)} onkeydown={(event) => {if(event.key==='Enter'||event.key===' '){event.preventDefault();onevent(c.id);}}}>
+          onpointermove={previewMark} onfocus={() => hover = stormReadout(c)} onclick={() => onevent(c.id)} onkeydown={(event) => {if(event.key==='Enter'||event.key===' '){event.preventDefault();onevent(c.id);}}}>
           {#each c.segments as s}<rect x={c.x} y={s.y} width={c.width} height={s.h} fill={dayColor[s.day]} />{/each}
           <rect class="hit" x={c.x - 2} y="100" width={c.width + 4} height="330" fill="transparent" />
         </g>
@@ -297,7 +304,7 @@
       {#each areas as a (a.name)}
         <path class="area" d={a.d} fill={isGlyph ? (a.row?.type ? tint(typeColor[a.row.type], 0.42) : '#eef2f6') : fillFor(a.row)} stroke="#ffffff" stroke-width="0.8"
           role="button" tabindex={(isMap || isGlyph) && a.name === (selected ?? areas[0]?.name) ? 0 : -1} aria-label={readoutFor(a.name)}
-          onmouseenter={() => hover = readoutFor(a.name)} onfocus={() => hover = readoutFor(a.name)}
+          onpointermove={previewMark} onfocus={() => hover = readoutFor(a.name)}
           onclick={() => pick(a.name)} onkeydown={(e) => keyPick(e, a.name)} />
       {/each}
       <!-- Selection and Phillips outlines sit in their own layer above every shape, so neighbors never cover them. -->
@@ -311,7 +318,7 @@
           {#if days && a.row?.snowTows}
             {@const r = 2.5 + 15.5 * Math.sqrt(a.row.snowTows / 577)}
             <g class="pie" role="button" tabindex="-1" aria-label={readoutFor(a.name)}
-              onmouseenter={() => hover = readoutFor(a.name)} onfocus={() => hover = readoutFor(a.name)}
+              onpointermove={previewMark} onfocus={() => hover = readoutFor(a.name)}
               onclick={() => pick(a.name)} onkeydown={(e) => keyPick(e, a.name)}>
               {#each pieSlices([days['1'] ?? 0, days['2'] ?? 0, days['3'] ?? 0], a.cx, a.cy, r) as sl}{#if sl.d}<path d={sl.d} fill={dayColor[sl.i + 1]} stroke="#ffffff" stroke-width="0.8" />{/if}{/each}
               {#if selected === a.name}<circle cx={a.cx} cy={a.cy} r={r + 3} fill="none" stroke="#cc5a61" stroke-width="2.5" />{/if}
@@ -374,7 +381,7 @@
           <rect class="cell" x={hourLeft + j * hourStep} y={rowY} width="24" height="72" fill={ramp(Math.sqrt(counts[h] / hourMax), [22, 62, 104])}
             role="button" tabindex={isHours && d === 1 && j === 0 ? 0 : -1}
             aria-label={text + (peak.hours.includes(h) ? ', peak hour' : '')}
-            onmouseenter={() => hover = text} onfocus={() => hover = text} onclick={() => hover = text}
+            onpointermove={previewMark} onfocus={() => hover = text} onclick={() => hover = text}
             onkeydown={(event) => moveHour(event, d, j, text)} />
         {/each}
         </g>
@@ -407,7 +414,7 @@
         {@const rowY = 112 + i * 80}
         {@const pts = starPoints(t, 64, rowY + 34, 30, typeAxes)}
         <g role="button" class="type-row" tabindex={isTypes && i === 0 ? 0 : -1} aria-label={typeReadout(t)}
-          onfocus={() => hover = typeReadout(t)} onmouseenter={() => hover = typeReadout(t)}
+          onfocus={() => hover = typeReadout(t)} onpointermove={previewMark}
           onclick={() => hover = typeReadout(t)}
           onkeydown={(event) => {
             arrowNav(event);
@@ -439,7 +446,7 @@
       {#each movers as h, i (h.name)}
         {@const yy = 136 + i * 36 + (i >= 6 ? 18 : 0)}
         <g class="row" class:sel={selected === h.name} role="button" tabindex={isDumbbell ? 0 : -1} aria-label={readoutFor(h.name)}
-          onmouseenter={() => hover = readoutFor(h.name)} onfocus={() => hover = readoutFor(h.name)}
+          onpointermove={previewMark} onfocus={() => hover = readoutFor(h.name)}
           onclick={() => pick(h.name)} onkeydown={(e) => keyPick(e, h.name)}>
           <rect x="40" y={yy - 16} width="700" height="32" fill="transparent" />
           <line x1={dx(0)} x2="700" y1={yy} y2={yy} class="guide" />
@@ -473,7 +480,7 @@
             stroke={selected === a.name ? '#cc5a61' : '#ffffff'} stroke-width={selected === a.name ? 3 : 1}
             style={`transform:translate(${isScatter ? p.x : a.cx}px, ${isScatter ? p.y : a.cy}px);opacity:${isScatter ? 0.88 : 0};pointer-events:${isScatter ? 'auto' : 'none'}`}
             role="button" tabindex={isScatter && a.name === dotStop ? 0 : -1} aria-label={readoutFor(a.name)}
-            onmouseenter={() => hover = readoutFor(a.name)} onfocus={() => hover = readoutFor(a.name)}
+            onpointermove={previewMark} onfocus={() => hover = readoutFor(a.name)}
             onclick={() => pick(a.name)} onkeydown={(e) => keyPick(e, a.name)} />
         {/if}
       {/each}

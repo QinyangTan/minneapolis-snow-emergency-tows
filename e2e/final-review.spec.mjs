@@ -43,10 +43,15 @@ test('selected point, correlation and pie reflect their active encodings',async(
     await view.locator('.x-select select').first().selectOption(key);
     const mark=view.locator('circle.dot[aria-label^="Marcy Holmes"]');
     await mark.focus();
+    // Reflow can put a different dot under a stationary mouse after focus scrolls the chart.
+    await view.locator('circle.dot[aria-label^="Loring Park"]').dispatchEvent('mouseenter');
+    await expect(mark).toBeFocused();
     await expect(mark).toHaveAttribute('aria-label',new RegExp(value));
     await expect(view.locator('.readout')).toContainText(value);
     await expect(view.locator('.explorer-notes')).toContainText('ρ = '+rho);
   }
+  await view.locator('circle.dot[aria-label^="Steven"]').first().hover();
+  await expect(view.locator('.readout')).toContainText("Steven");
   await view.getByRole('button',{name:'Types map',exact:true}).click();
   await expect(view.locator('.readout')).toContainText('Day 1 · 171, Day 2 · 257, Day 3 · 149');
   await view.getByRole('button',{name:'Snow map',exact:true}).click();
