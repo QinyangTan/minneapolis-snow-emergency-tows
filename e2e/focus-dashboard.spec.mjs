@@ -25,10 +25,23 @@ test('brush is linked with detailed constellation',async({page})=>{
   for(let i=0;i<9;i++)await max.press('ArrowLeft');
   await expect(page.locator('.focus-brush')).toContainText('40%–55%');
   const muted=await page.locator('.focus-event-list button.muted').count();
-  expect(muted).toBeGreaterThan(0);
+  expect(muted).toBe(6);
+  await expect(page.locator('.focus-brush')).toContainText('3 matching events');
+  const status = page.locator('.focus-map .brush-status');
+  await expect(status).toContainText('Map shows all 9 events');
+  await page.locator('.focus-event-list button').filter({hasText:'Bridge'}).click();
+  await expect(status).toContainText('inside the 40%–55% range');
+  await page.locator('.focus-event-list button').filter({hasText:'Glenwood'}).press('Enter');
+  await expect(status).toContainText('Glenwood. Its Day 2 share (62.3%) is outside the 40%–55% range');
+  await expect(page.locator('.focus-brush')).toContainText('3 matching events');
+  await expect(page.locator('.focus-event-list button.selected')).toHaveCSS('opacity', '1');
   await page.getByRole('button',{name:'Explore all charts ↗'}).click();
   await expect(page.locator('.constellation-brush-title')).toContainText('40%–55%');
   await expect(page.locator('.constellation-roster-muted')).toHaveCount(muted);
+  await expect(page.locator('.constellation-section .brush-status')).toContainText('outside');
+  await page.getByRole('slider',{name:'Minimum Day 2 share percentage'}).press('End');
+  await expect(page.locator('.constellation-brush-title')).toContainText('0 of 9 emergencies');
+  await expect(page.locator('.filterbar select')).toHaveValue('Glenwood');
 });
 test('compact mobile view has no horizontal overflow',async({page})=>{
   await page.setViewportSize({width:390,height:844});await ready(page);

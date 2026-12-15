@@ -1,6 +1,6 @@
 <script lang="ts">
   import { comparisonScales, mapLegend } from './mapScales.mjs';
-  import { TYPE_ORDER, TYPE_COLORS, DAY_COLORS, HOUR_ORDER, hourLabel, fmt, fmt0, X_ATTRIBUTES, PHILLIPS, topMovers } from './storyModel.mjs';
+  import { TYPE_ORDER, TYPE_COLORS, DAY_COLORS, HOUR_ORDER, hourlyPeak, hourLabel, fmt, fmt0, X_ATTRIBUTES, PHILLIPS, topMovers } from './storyModel.mjs';
   let {story, view, onevent=()=>{}, selected = null, onselect = () => {}, xKey = 'noVehicle', colorBy = 'type'}: {story:any;view:string;onevent?:(id:string)=>void;selected?:string|null;onselect?:(name:string)=>void;xKey?:string;colorBy?:string} = $props();
   const isMap = $derived(['map-snow','map-ordinary','map-gap','map-street','phillips','explore'].includes(view));
   const hasNeighborhood = $derived(isMap || ['glyphmap','dumbbell'].includes(view) || view.startsWith('scatter'));
@@ -60,7 +60,9 @@
     <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to scroll this bounded table.) -->
     <div class="table-scroll" tabindex="0" role="region" aria-label="Storm counts"><table><thead><tr><th>Storm / start date</th><th>Day 1</th><th>Day 2</th><th>Day 3</th><th>Total</th></tr></thead><tbody>{#each story.storms as row}<tr><th><button onclick={()=>onevent(row.id)} aria-label={`Explore ${row.name} ${row.start} on the map`}>{row.name}</button><small>{row.start}</small></th><td>{row.day1}</td><td>{row.day2}</td><td>{row.day3}</td><td>{row.tows}</td></tr>{/each}</tbody></table></div></details>
   {:else if view==='hours'}
-    <p>Darker cells mean more recorded tows. Red lines mark rule starts: Day 1 at 9 pm; Days 2–3 at 8 am.</p>
+    <p>Peak tow calls by hour</p>
+    {#each [1,2,3] as day}<div><strong>Day {day}</strong> · {hourlyPeak(story.hours.byDay[day]).label}</div>{/each}
+    <p>Parking rules start at 9 pm on Day 1 and 8 am on Days 2 and 3.</p>
     <details><summary>Read exact hourly counts</summary><table><thead><tr><th>Hour</th><th>Day 1</th><th>Day 2</th><th>Day 3</th></tr></thead><tbody>{#each HOUR_ORDER as hour}<tr><th>{hourLabel(hour)}</th>{#each [1,2,3] as day}<td>{story.hours.byDay[day][hour]}</td>{/each}</tr>{/each}</tbody></table></details>
   {:else if view==='types' || view==='groups'}
     <details><summary>Read exact group shares</summary><table><thead><tr><th>Group</th><th>Street share</th><th>Snow share</th><th>Police-stop share</th></tr></thead><tbody>{#each (view==='types'?story.neighborhoodTypes:story.povertyGroups) as row,i}<tr><th>{row.type ?? ['Richest fifth','Second','Middle','Fourth','Poorest fifth'][i]}</th><td>{number(row.streetShare,'%')}</td><td>{number(row.snowShare,'%')}</td><td>{number(row.ordinaryShare,'%')}</td></tr>{/each}</tbody></table></details>

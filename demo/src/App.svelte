@@ -2,6 +2,7 @@
   import { onMount } from 'svelte';
   import City from './lib/City.svelte';
   import WeatherComparison from './lib/WeatherComparison.svelte';
+  import { dashboardName, readView, viewLink } from './lib/viewLink.mjs';
   import { summarize } from './lib/model.js';
   import { eventById, globalCountMaximum, metricValue, concentration, neighborhoodHistory, profileSummary } from './lib/analysis.js';
 
@@ -9,6 +10,7 @@
   let eventId=$state('bridge-2025'),comparisonId=$state(''),comparisonOpen=$state(false),metric=$state('count');
   let day=$state(2),unfolded=$state(false),selected=$state(''),topView=$state(false);
   let canUnfold=$state(false),focusLeaders=$state(false),resetKey=$state(0),sort=$state('total');
+  let originalView=$state({});
   const rules=[
     {title:'The routes go first.',time:'Day 1 · Starts at 9 p.m.',text:'Snow Emergency routes are cleared first. Parking restrictions apply on both sides of those routes.'},
     {title:'Then the even side.',time:'Day 2 · Starts at 8 a.m.',text:'Restrictions move to the even-address side of non-emergency routes, and to parkways.'},
@@ -18,6 +20,10 @@
   let comparison=$derived(collection&&comparisonId&&comparisonId!==eventId?eventById(collection,comparisonId):null);
   let current=$derived(data?summarize(data,selected,day):null);
   let comparisonCurrent=$derived(comparison?summarize(comparison,selected,day):null);
+  const dashboardLink=$derived(viewLink('2d', originalView));
+  const currentLink=$derived(data && current && data.event.name !== 'Omega'
+    ? viewLink('2d', {...originalView, event:dashboardName(data.event.name), day, neighborhood:current.name})
+    : null);
   let currentValue=$derived(current?metricValue(current,day,metric):null);
   let currentShare=$derived(current?metricValue(current,day,'share'):null);
   let cityShare=$derived(current&&data.event.dayTotals[day-1]?100*current.count/data.event.dayTotals[day-1]:null);
@@ -57,9 +63,17 @@
       if(!response.ok)throw new Error('Data files could not be loaded.');return response.json();
     })).then(([datasets,regions,lakes])=>{
       collection=datasets;geography=regions;water=lakes;
-      const initial=datasets.events.find(dataset=>dataset.event.name==='Bridge')??datasets.events.at(-1);
+      const events=datasets.events;
+      const view=readView(location.search, events.map(e=>dashboardName(e.event.name)), events[0].neighborhoods.map(n=>n.name));
+      originalView=view;
+      // An aggregate in 2D needs a concrete example in the single-event 3D map.
+      const initial=events.find(e=>dashboardName(e.event.name)===view.event)
+        ?? events.find(e=>e.event.name==='Bridge') ?? events.at(-1);
       eventId=initial.event.id;
-      selected=initial.neighborhoods.find(n=>n.name==='Marcy Holmes')?.id??initial.neighborhoods[0].id;
+      day=view.day || 2;
+      const area=initial.neighborhoods.find(n=>n.name===view.neighborhood)
+        ?? initial.neighborhoods.find(n=>n.name==='Marcy Holmes') ?? initial.neighborhoods[0];
+      selected=area.id;
     }).catch(e=>{if(e.name!=='AbortError')error='The data could not be loaded. Reload the page to try again.';});
     return ()=>abort.abort();
   });
@@ -87,9 +101,19 @@
     {/if}
     <p class="sample-note">
       <strong>10 emergencies, 2022–2025.</strong>
-      This map adds Omega to the nine events in the <a href="https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#focus-dashboard">main dashboard</a>.
+      This map adds Omega to the nine events in the <a href={dashboardLink}>main dashboard</a>.
       Of 6,118 records, 6,050 are mapped and 68 have no neighborhood match.
     </p>
+    {#if data && current}
+      <div class="map-links">
+        <a href={dashboardLink}>Back to original 2D view</a>
+        {#if currentLink}
+          <a href={currentLink}>Show {dashboardName(data.event.name)} · Day {day} · {current.name} in 2D</a>
+        {:else}
+          <span>Omega is available only in 3D.</span>
+        {/if}
+      </div>
+    {/if}
     <div class="surface">
       <div class="intro">
         <h1 id="story-title">Snow in <br />Minneapolis.</h1>

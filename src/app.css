@@ -201,7 +201,10 @@ footer span:first-child{color:#fff;font-weight:500;letter-spacing:.04em}
 .focus-event-list button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .focus-event-list button span,.focus-event-list button strong{position:relative;z-index:1;font-variant-numeric:tabular-nums}
 .focus-event-list button i{position:absolute;bottom:0;left:0;height:3px;background:var(--accent-2)}
-.focus-event-list button.muted{opacity:.35}
+.focus-event-list button.muted:not(.selected){opacity:.5}
+.brush-hint,.brush-status{margin:6px 0;font-size:13px;line-height:1.45;color:var(--ink)}
+.brush-status{padding:8px 12px;border-left:3px solid var(--accent);background:var(--accent-soft)}
+.focus-map-footer a{font-weight:700;color:var(--accent);padding:7px 0}
 .focus-event-list button.selected{border:2px solid var(--accent);background:var(--accent-soft)}
 .focus-clear-brush{margin-top:8px;border:0;background:none;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .focus-map .map-visual{max-height:495px;overflow:hidden}.focus-map .map-visual svg{max-height:460px;width:100%}

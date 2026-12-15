@@ -36,6 +36,18 @@ test('all explorer charts fit a narrow phone with readable exact-value alternati
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),tab).toBe(true);
  }
  await explorer.getByRole('button',{name:'By hour',exact:true}).click();
+ await expect(explorer.locator('.layer.on .peak-hour')).toHaveCount(3);
+ await expect(explorer.locator('.layer.on .peak-label')).toHaveText([
+   'Day 1 · 11 pm · 801 calls', 'Day 2 · 12 pm · 1,254 calls', 'Day 3 · 11 am · 1,088 calls'
+ ]);
+ await expect(explorer.locator('.mobile-data')).toContainText('12 pm · 1,254 calls');
+ await page.evaluate(() => document.fonts.ready);
+ const clipped = await explorer.locator('.layer.on text').evaluateAll(nodes => nodes.filter(node => {
+   const {x,y,width,height} = node.getBBox();
+   const view = node.ownerSVGElement.viewBox.baseVal;
+   return x < -1 || y < -1 || x + width > view.width + 1 || y + height > view.height + 1;
+ }).map(node => node.textContent));
+ expect(clipped).toEqual([]);
  await explorer.getByText('Read exact hourly counts',{exact:true}).click();
  await expect(explorer.locator('.mobile-data tbody tr')).toHaveCount(24);
  const viewport=explorer.locator('.chart-viewport');

@@ -95,3 +95,22 @@ test('3D failure degrades to labeled SVG and HTML values without losing controls
   await page.getByRole('combobox',{name:'Neighborhood'}).selectOption({label:'Central'});
   await expect(page.getByTestId('inspection')).toContainText('Central');
 });
+
+test('3D keeps the incoming dashboard view separate from the current 3D selection', async ({page}) => {
+  const home = 'https://qinyangtan.github.io/minneapolis-snow-emergency-tows/';
+  const query = '?event=Jefferson&day=3&neighborhood=Lowry+Hill+East&brushMin=40&brushMax=55';
+  await page.goto('/' + query);
+  const event = page.getByLabel('Snow Emergency event');
+  await expect(event).toHaveValue('jefferson-2025');
+  await expect(page.getByTestId('day-3')).toHaveAttribute('aria-pressed','true');
+  await expect(page.getByTestId('inspection')).toContainText('Lowry Hill East');
+  await expect(page.locator('.selected-count b')).toHaveText('39');
+  await event.selectOption('victory1-2023');
+  await page.getByTestId('day-1').click();
+  await expect(page.locator('.map-links a').last()).toHaveAttribute('href',
+    home + '?event=Victory+1&day=1&neighborhood=Lowry+Hill+East&brushMin=40&brushMax=55#focus-dashboard');
+  await event.selectOption('omega-2025');
+  await expect(page.locator('.map-links')).toContainText('Omega is available only in 3D');
+  await expect(page.locator('.map-links a')).toHaveCount(1);
+  await expect(page.locator('.map-links a')).toHaveAttribute('href', home + query + '#focus-dashboard');
+});

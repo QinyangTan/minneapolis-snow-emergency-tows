@@ -15,6 +15,8 @@
   import EventComparison from '$lib/EventComparison.svelte';
   import EventFingerprints from '$lib/EventFingerprints.svelte';
   import EventConstellation from '$lib/EventConstellation.svelte';
+  import { brushByDayTwo, brushStatus } from '$lib/constellationBrush.mjs';
+  import { readView, viewLink } from '../../demo/src/lib/viewLink.mjs';
   import { constellationRows } from '$lib/eventConstellation.mjs';
   import RankSensitivity from '$lib/RankSensitivity.svelte';
   import NeighborhoodContext from '$lib/NeighborhoodContext.svelte';
@@ -71,12 +73,31 @@
       story = result.data['story.json']; neighborhoodContext = result.data['neighborhood-context.json'];
       history=result.data['history.json'];historicalEvent=history.events[0].id;
       resetFilters();
+      if (summary && geography) {
+        const view = readView(location.search, summary.events.map(e => e.id), geography.features.map(f => f.properties.name));
+        selectedEvent = view.event;
+        selectedDay = view.day;
+        selectedNeighborhood = view.neighborhood;
+        brushMin = view.brushMin;
+        brushMax = view.brushMax;
+        contextMeasure = view.measure as ContextMeasure;
+        contextAttribute = view.attribute as ContextAttribute;
+      }
     } catch (error) { if (attempt === generation) loadError = dataErrorMessage(error); }
     finally { if (attempt === generation) loading = false; }
+    if (location.hash === '#focus-dashboard') {
+      await tick();
+      if (attempt === generation) document.getElementById('focus-dashboard')?.scrollIntoView({block:'start',behavior:'instant'});
+    }
   }
   onMount(() => { reload(); return () => { generation++; request?.abort(); }; });
   function selectFromStory(name: string) { selectedNeighborhood = name; }
 
+  $: mapPreview = `Open ${selectedEvent === 'all' ? 'Bridge' : selectedEvent} · Day ${selectedDay || 2} · ${selectedNeighborhood === 'all' ? 'Marcy Holmes' : selectedNeighborhood} in 3D`;
+  $: mapLink = viewLink('3d', {
+    event: selectedEvent, day: selectedDay, neighborhood: selectedNeighborhood,
+    brushMin, brushMax, measure: contextMeasure, attribute: contextAttribute
+  });
   $: events = (summary?.events ?? []) as EventRow[];
   $: overallDays = (summary?.days ?? []) as DayRow[];
   $: chartDays = eventDays(summary, selectedEvent, overallDays);
@@ -101,7 +122,7 @@
       excluded: story.quarantined.filter((q: any) => q.start > early.at(-1).start && q.start < late[0].start).length };
   }
   $: overviewEvents = geography ? constellationRows(events, geography) : [];
-  $: brushedEvents = overviewEvents.filter(event => event.day2Share*100 >= brushMin-1e-8 && event.day2Share*100 <= brushMax+1e-8);
+  $: brushedEvents = brushByDayTwo(overviewEvents, brushMin, brushMax);
   $: brushedEventIds = new Set(brushedEvents.map(event => event.id));
   $: brushActive = brushMin>0 || brushMax<100;
   $: contextMapValues = geography && neighborhoodContext
@@ -153,7 +174,7 @@
     <a href="#home" class="brand"><span class="brand-flake" aria-hidden="true">❄︎</span> MINNEAPOLIS <span>/ DATA STORIES</span></a>
     <nav aria-label="Main navigation">
       <a href="#story">Story</a>
-      <a class="explore-3d" href="https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/" target="_blank" rel="noopener noreferrer" aria-label="Explore in 3D (opens in a new tab)">Explore in 3D <span aria-hidden="true">↗</span></a>
+      <a class="explore-3d" href={mapLink} title={mapPreview} target="_blank" rel="noopener noreferrer" aria-label="Explore in 3D (opens in a new tab)">Explore in 3D <span aria-hidden="true">↗</span></a>
       <a href="#sources-credits">Sources &amp; Credits</a>
       <a href={`${base}/fp2/`}>FP2 · Neighborhoods</a>
       <a href="#history-explorer">Historical maps</a>
@@ -270,7 +291,8 @@
             {/each}
           </div>
           <div class="focus-brush">
-            <div class="focus-panel-title"><h3>Brush events by Day 2 share</h3><span aria-live="polite">{brushMin}%–{brushMax}% · {brushedEvents.length} selected</span></div>
+            <div class="focus-panel-title"><h3>Brush events by Day 2 share</h3><span aria-live="polite">{brushMin}%–{brushMax}% · {brushedEvents.length} matching {brushedEvents.length===1?'event':'events'}</span></div>
+            <p class="brush-hint">The range highlights matches. Choose any event to update the map.</p>
             <div class="focus-brush-ranges">
               <label>FROM {brushMin}%<input type="range" min="0" max={brushMax} step="5" bind:value={brushMin} aria-label="Dashboard minimum Day 2 share" disabled={!summary}/></label>
               <label>TO {brushMax}%<input type="range" min={brushMin} max="100" step="5" bind:value={brushMax} aria-label="Dashboard maximum Day 2 share" disabled={!summary}/></label>
@@ -291,6 +313,7 @@
         </div>
         <div class="focus-map">
           <div class="focus-panel-title"><h3>Where does it happen?</h3><span>{selectedDay?'Day '+selectedDay:'All days'} · {titleScope}</span></div>
+          {#if brushActive}<p class="brush-status" role="status">{brushStatus(overviewEvents, selectedEvent, brushMin, brushMax)}</p>{/if}
           {#if geography && summary}
             <NeighborhoodMap {geography} {selectedDay} {selectedEvent} {selectedNeighborhood}
               metricValues={contextMapValues} maxDomain={contextMapDomain}
@@ -299,6 +322,7 @@
             <div class="focus-map-footer" aria-live="polite"><strong>{selectedArea?.name??'Choose a neighborhood'}</strong>
               <span>{selectedArea?fmt.format(selectedAreaCount)+' mapped tows in scope':`Color shows ${measureLabels[contextMeasure].toLowerCase()}.`}</span>
               {#if selectedArea}<button onclick={()=>selectedNeighborhood='all'}>Clear area ×</button>{/if}
+              <a href={mapLink} title={mapPreview} target="_blank" rel="noopener noreferrer" aria-label="View in 3D (opens in a new tab)">View in 3D ↗</a>
             </div>
           {:else}<p class="focus-data-loading" role="status">Map awaits verified neighborhood data. No synthetic geography.</p>{/if}
         </div>
@@ -308,7 +332,7 @@
           measure={contextMeasure} measureLabel={measureLabels[contextMeasure]} bind:attribute={contextAttribute} on:select={event=>selectedNeighborhood=event.detail}/>
 
       {:else}<p class="focus-evidence-note" role="status">{neighborhoodContext ? 'Context needs verified neighborhood tow data.' : 'Loading neighborhood context…'}</p>{/if}
-      <p class="focus-evidence-note">9 selected historic emergencies · City of Minneapolis tow records · unmatched locations excluded from mapped counts. Brushing highlights events; click one event to inspect its linked geography. No towing-risk or causal claims.</p>
+      <p class="focus-evidence-note">9 historical emergencies · City of Minneapolis tow records · unmatched locations excluded from mapped counts. No towing-risk or causal claims.</p>
     </section>
 
     <div id="findings-explorer" class="anchor-target">

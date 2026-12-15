@@ -23,8 +23,8 @@ export const steps = [
     title: 'Snowfall has a weak association in this sample',
     body: 'The gray squares show MSP airport snowfall on Day 1 and the two preceding days. Darker means more snow. Across these selected events the association with recorded tows is weak (Spearman ρ = −0.21); this does not rule out a weather effect.' },
   { id: 'hours', scene: 2, view: 'hours', answer: true,
-    title: 'Tow counts peak after each rule starts',
-    body: 'Hour by hour across 19 storms with exact times: Day 1 tows peak from 10 pm to 2 am, right after the 9 pm start. Days 2 and 3 peak in late morning, after the 8 am start.' },
+    title: 'When do tow calls peak?',
+    body: 'Compare the busiest clock hour on each rule day with the start of parking restrictions.' },
   { id: 'map-snow', scene: 3, sceneTitle: 'Where', view: 'map-snow', question: 'Where do snow tows land?',
     title: 'Where snow tows land',
     body: 'Darker areas hold a bigger share of the 5,355 snow tows we could map from the nine FP1 study-sample storms. Marcy Holmes, next to the University, holds 10.8% by itself.' },
@@ -76,6 +76,24 @@ export function hourLabel(h) {
   if (h === 12) return '12p';
   return h < 12 ? `${h}a` : `${h - 12}p`;
 }
+// Group ties in display order. A row without calls has no peak hour.
+export function hourlyPeak(counts) {
+  const count = Math.max(0, ...counts);
+  const hours = HOUR_ORDER.filter(h => count > 0 && counts[h] === count);
+  const time = hours.map(h => `${h % 12 || 12} ${h < 12 ? 'am' : 'pm'}`).join(' and ');
+  const label = count ? `${time} · ${fmt0.format(count)} ${count === 1 ? 'call' : 'calls'}${hours.length > 1 ? ' each' : ''}` : 'No calls';
+  return { count, hours, time, label };
+}
+
+export function hourlyNarrative(hours) {
+  const peaks = [1, 2, 3].map(d => {
+    const peak = hourlyPeak(hours.byDay[d]);
+    if (!peak.count) return `Day ${d} has no calls`;
+    return `Day ${d} at ${peak.time} (${fmt0.format(peak.count)}${peak.hours.length > 1 ? ' each' : ''})`;
+  });
+  return `Across ${hours.storms.length} storms with call times, the busiest hours were ${peaks[0]}, ${peaks[1]} and ${peaks[2]}. Counts reflect the hour of the call.`;
+}
+
 /** Share of a day's tows in the first four hours after its rule starts (9 pm Day 1, 8 am Days 2–3). */
 export function firstHoursShare(counts, day) {
   const start = day === 1 ? 21 : 8;
@@ -256,4 +274,12 @@ export function measurementNarrative(story) {
   association:`${strongest.label} has the strongest positive association among tested indicators (ρ = ${strongest.rho.toFixed(2)}). Street length has ρ = ${street.rho.toFixed(2)}. ${story.robustness ? `For ${strongest.label.toLowerCase()}, retaining High/Medium ACS reliability gives ρ = ${story.robustness.indicators.find(i=>i.label===strongest.label)?.reliableRho?.toFixed(2) ?? 'unavailable'}.` : ''} These associations do not establish causation; check sample and ACS sensitivity below.`
  };
 }
-export function measuredSteps(story){const text=measurementNarrative(story);return steps.map(s=>s.id==='types'?{...s,title:text.title,body:text.types}:s.id==='scatter-notes'?{...s,body:text.association}:s);}
+export function measuredSteps(story) {
+  const text = measurementNarrative(story);
+  return steps.map(step => {
+    if (step.id === 'hours') return { ...step, body: hourlyNarrative(story.hours) };
+    if (step.id === 'types') return { ...step, title: text.title, body: text.types };
+    if (step.id === 'scatter-notes') return { ...step, body: text.association };
+    return step;
+  });
+}

@@ -3,7 +3,7 @@
   import type {EventRow} from './preliminary';
   import type {NeighborhoodGeoJSON} from './analytics';
   import {constellationRows,constellationScale,bubbleDiameter} from './eventConstellation.mjs';
-  import {brushByDayTwo} from './constellationBrush.mjs';
+  import {brushByDayTwo, brushStatus} from './constellationBrush.mjs';
 
   export let events:EventRow[]=[];
   export let geography:NeighborhoodGeoJSON;
@@ -55,7 +55,8 @@
         </label>
         <button type="button" onclick={()=>{brushMin=0;brushMax=100;}} disabled={!brushActive}>Clear range ↺</button>
       </div>
-      <p class="constellation-brush-hint">The same range highlights matching dots and rows below. Choose one highlighted event to filter the other charts.</p>
+      <p class="constellation-brush-hint">The range highlights matching dots and rows. Select any event to update the map.</p>
+      {#if brushActive}<p class="brush-status" role="status">{brushStatus(rows, selectedEvent, brushMin, brushMax)}</p>{/if}
     </div>
     <div class="constellation-scroll" role="region" aria-label="Scrollable multivariate event constellation plot">
       <div class="constellation-figure">

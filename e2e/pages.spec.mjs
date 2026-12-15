@@ -49,3 +49,17 @@ test('FP4 credits display the five team roles at mobile width', async ({page}) =
   await expect(credits).toContainText('Professor Qianwen Wang');
   expect(await credits.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });
+
+test('a dashboard link restores the map, range and measure on the project path', async ({page}) => {
+  const query = '?event=Jefferson&day=3&neighborhood=Lowry+Hill+East&brushMin=40&brushMax=55&measure=count&attribute=poverty';
+  await page.goto('./' + query + '#focus-dashboard');
+  await expect(page.getByLabel('Dashboard Snow Emergency')).toHaveValue('Jefferson');
+  await expect(page.locator('.focus-day-picker .active')).toContainText('Day 3');
+  await expect(page.locator('.focus-map-footer')).toContainText('Lowry Hill East');
+  await expect(page.locator('.focus-map-footer')).toContainText('39 mapped tows');
+  await expect(page.getByLabel('Map and plot measure')).toHaveValue('count');
+  await expect(page.locator('.focus-brush')).toContainText('3 matching events');
+  await expect(page.locator('.explore-3d')).toHaveAttribute('href', 'https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/' + query);
+  await page.locator('.focus-reset').click();
+  await expect(page.locator('.explore-3d')).toHaveAttribute('href', 'https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/');
+});

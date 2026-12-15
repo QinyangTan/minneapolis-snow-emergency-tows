@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import ScopeNote from './ScopeNote.svelte';
   import StoryGraphic from './StoryGraphic.svelte';
-  import { X_ATTRIBUTES, measurementNarrative } from './storyModel.mjs';
+  import { X_ATTRIBUTES, hourlyNarrative, measurementNarrative } from './storyModel.mjs';
 
   type Props = { story: any; geography: any; selected?: string | null; onevent?: (id:string)=>void; onselect?: (name: string) => void };
   let { story, geography, selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
@@ -17,8 +17,8 @@
   const homeowner = $derived(story.neighborhoodTypes.find((t: any) => t.type === 'Homeowner / family area'));
   const views = $derived([
     { id: 'hours', label: 'By hour', finding: 'Finding 1 · When',
-      how: 'Each row is a rule day and each column is one clock hour. Hover a cell for its count. The red line marks when that day’s rule starts.',
-      takeaway: 'Counts peak in the hours after a rule starts: 10 pm–2 am on Day 1, late morning on Days 2 and 3.' },
+      how: 'Each row is a rule day and each column is one clock hour. Gold outlines mark peak calls. Red lines show when parking rules start.',
+      takeaway: hourlyNarrative(story.hours) },
     { id: 'storms-snow', label: 'Storm timeline', finding: 'Finding 1 · When',
       how: 'Hover or tab to a column to see the storm, its date, tows per rule day and snowfall.',
       takeaway: 'Recorded mean tows are 46% lower in the selected 2022–25 events than in 2015–20. Missing records may contribute. Snowfall has a weak sample association (ρ = −0.21), not proof of no weather effect.' },

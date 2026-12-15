@@ -43,6 +43,6 @@
 .constellation-brush-sliders button:disabled{opacity:.5;cursor:default}
 .constellation-brush-sliders button:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
 .constellation-brush-hint{margin:6px 0 0;font-size:11px;line-height:1.5;color:var(--muted)}
-.constellation-point.constellation-brush-out{opacity:.18;filter:grayscale(.8)}
+.constellation-point.constellation-brush-out:not(.constellation-active){opacity:.18;filter:grayscale(.8)}
 .constellation-roster>button.constellation-roster-muted:not(.roster-selected){opacity:.34}
 @media(max-width:550px){.constellation-brush-sliders{grid-template-columns:1fr 1fr}.constellation-brush-sliders button{grid-column:1/-1}}

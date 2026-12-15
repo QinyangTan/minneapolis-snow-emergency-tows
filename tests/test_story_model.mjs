@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { steps, stormLayout, scatterLayout, placeLabels, topMovers, gapCategory, diverging, firstHoursShare, pieSlices, starAxes, starPoints, HOUR_ORDER, TYPE_ORDER } from '../src/lib/story/storyModel.mjs';
+import { steps, hourlyPeak, hourlyNarrative, measuredSteps, stormLayout, scatterLayout, placeLabels, topMovers, gapCategory, diverging, firstHoursShare, pieSlices, starAxes, starPoints, HOUR_ORDER, TYPE_ORDER } from '../src/lib/story/storyModel.mjs';
 
 const story = JSON.parse(readFileSync(new URL('../static/data/story.json', import.meta.url)));
 
@@ -85,6 +85,13 @@ test('hour profile covers timed storms and peaks right after each rule starts', 
   const byDay = story.hours.byDay;
   assert.equal([1, 2, 3].reduce((n, d) => n + byDay[d].reduce((a, b) => a + b, 0), 0), story.hours.tows);
   assert.equal(story.hours.storms.length, 19);
+  const peaks = [1, 2, 3].map(d => hourlyPeak(byDay[d]));
+  assert.deepEqual(peaks.map(p => p.label), ['11 pm · 801 calls', '12 pm · 1,254 calls', '11 am · 1,088 calls']);
+  assert.equal(measuredSteps(story).find(s => s.id === 'hours').body, hourlyNarrative(story.hours));
+  const counts = Array(24).fill(0);
+  assert.deepEqual(hourlyPeak(counts).hours, []);
+  counts[0] = counts[23] = 5;
+  assert.deepEqual(hourlyPeak(counts).hours, [23, 0]);
   const peak = (d) => byDay[d].indexOf(Math.max(...byDay[d]));
   assert.ok([22, 23, 0, 1].includes(peak(1)));
   assert.ok(peak(2) >= 9 && peak(2) <= 14 && peak(3) >= 9 && peak(3) <= 14);

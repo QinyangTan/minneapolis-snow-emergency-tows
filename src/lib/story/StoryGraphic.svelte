@@ -6,7 +6,7 @@
   import {
     W, H, DAY_COLORS, PHILLIPS, stormLayout, mean, snowColor, gapCategory, ramp, diverging,
     scatterLayout, placeLabels, topMovers, linear, fmt, fmt0, X_ATTRIBUTES,
-    TYPE_ORDER, TYPE_COLORS, HOUR_ORDER, hourLabel, firstHoursShare, pieSlices, starAxes, starPoints
+    TYPE_ORDER, TYPE_COLORS, HOUR_ORDER, hourLabel, hourlyPeak, firstHoursShare, pieSlices, starAxes, starPoints
   } from './storyModel.mjs';
   import { arrowNav } from '../roving.mjs';
 
@@ -162,6 +162,8 @@
   const zoomed = $derived(compact && (isMap || isScatter || isGroups));
   const viewBox = $derived(!zoomed ? `0 0 ${W} ${H}` : isMap ? '0 24 480 512' : isScatter ? `44 48 548 ${sb + 6}` : `24 52 536 ${gb - 4}`);
 
+  // Reserve space on both edges for the larger phone labels.
+  const hourLeft = 96, hourStep = 25;
   const hourMax = $derived(Math.max(...Object.values(story.hours.byDay as Record<string, number[]>).flat()));
   const typeAxes = $derived(starAxes(story.neighborhoodTypes));
   const tx = linear(0, 50, 330, 690);
@@ -327,30 +329,36 @@
 
     <!-- HOURS: 3 rule days x 24 clock hours -->
     <g class="layer" class:on={isHours} aria-hidden={!isHours}>
-      <text x="40" y="70" class="chart-title">Snow tows by hour of the day, {fmt0.format(story.hours.tows)} tows from {story.hours.storms.length} storms</text>
-      <text x="40" y="90" class="note">Darker = more tows in that hour. Red line = when that day’s parking rule starts.</text>
+      <text x="40" y="70" class="chart-title">Tow calls by hour · {fmt0.format(story.hours.tows)} calls across {story.hours.storms.length} storms</text>
+      <text x="40" y="90" class="note">Darker cells show more calls. Gold outlines mark peaks. Red lines mark rule starts.</text>
       {#each [1, 2, 3] as d}
         {@const counts = story.hours.byDay[String(d)]}
+        {@const peak = hourlyPeak(counts)}
         {@const rowY = 120 + (d - 1) * 104}
-        <text x="96" y={rowY + 30} text-anchor="end" class="axis-label big">Day {d}</text>
-        <text x="96" y={rowY + 50} text-anchor="end" class="note">{['routes', 'even side', 'odd side'][d - 1]}</text>
-        <g role="list" aria-label={`Day ${d} snow tows by clock hour`}>
+        <text x={hourLeft - 10} y={rowY + 30} text-anchor="end" class="axis-label big">Day {d}</text>
+        <text x={hourLeft - 10} y={rowY + 50} text-anchor="end" class="note">{['routes', 'even side', 'odd side'][d - 1]}</text>
+        <g role="list" aria-label={`Day ${d} tow calls by clock hour`}>
         {#each HOUR_ORDER as h, j}
-          <rect class="cell" x={110 + j * 25} y={rowY} width="24" height="72" fill={ramp(Math.sqrt(counts[h] / hourMax), [22, 62, 104])}
-            role="listitem" aria-label={`Day ${d}, ${hourLabel(h)}: ${fmt0.format(counts[h])} tows`}
-            onmouseenter={() => hover = `Day ${d} · ${hourLabel(h)}–${hourLabel((h + 1) % 24)} · ${fmt0.format(counts[h])} tows (${fmt.format(100 * counts[h] / counts.reduce((a: number, b: number) => a + b, 0))}% of Day ${d})`} />
+          <rect class="cell" x={hourLeft + j * hourStep} y={rowY} width="24" height="72" fill={ramp(Math.sqrt(counts[h] / hourMax), [22, 62, 104])}
+            role="listitem" aria-label={`Day ${d}, ${hourLabel(h)}: ${fmt0.format(counts[h])} calls${peak.hours.includes(h) ? ', peak hour' : ''}`}
+            onmouseenter={() => hover = `Day ${d} · ${hourLabel(h)}–${hourLabel((h + 1) % 24)} · ${fmt0.format(counts[h])} calls (${fmt.format(100 * counts[h] / counts.reduce((a: number, b: number) => a + b, 0))}% of Day ${d})`} />
         {/each}
         </g>
+        {#each peak.hours as hour}
+          <rect class="peak-hour" x={hourLeft + HOUR_ORDER.indexOf(hour) * hourStep + 2} y={rowY + 2} width="20" height="68"
+            stroke="#ffcc55" stroke-width="3" fill="none" pointer-events="none" aria-hidden="true"/>
+        {/each}
+        <text x={148 + (d - 1) * 240} y="507" text-anchor="middle" class="peak-label">Day {d} · {peak.hours.length > 1 ? peak.hours.length + ' tied peaks' : peak.label}</text>
         {@const startCol = HOUR_ORDER.indexOf(d === 1 ? 21 : 8)}
-        <line x1={110 + startCol * 25 - 1} x2={110 + startCol * 25 - 1} y1={rowY - 6} y2={rowY + 78} stroke="#cc5a61" stroke-width="3" />
-        <text x={110 + startCol * 25 + 3} y={rowY - 9} class="note" fill="#a8343e">{d === 1 ? '9 pm start' : '8 am start'}</text>
-        <text x="712" y={rowY + 30} class="list-val">{fmt0.format(firstHoursShare(counts, d))}%</text>
-        <text x="712" y={rowY + 48} class="note">in first</text>
-        <text x="712" y={rowY + 62} class="note">4 hours</text>
+        <line x1={hourLeft + startCol * hourStep - 1} x2={hourLeft + startCol * hourStep - 1} y1={rowY - 6} y2={rowY + 78} stroke="#cc5a61" stroke-width="3" />
+        <text x={hourLeft + startCol * hourStep + 3} y={rowY - 9} class="note" fill="#a8343e">{d === 1 ? '9 pm start' : '8 am start'}</text>
+        <text x={hourLeft + HOUR_ORDER.length * hourStep + 5} y={rowY + 25} class="list-val">{fmt0.format(firstHoursShare(counts, d))}%</text>
+        <text x={hourLeft + HOUR_ORDER.length * hourStep + 5} y={rowY + 43} class="note">in first</text>
+        <text x={hourLeft + HOUR_ORDER.length * hourStep + 5} y={rowY + 62} class="note">4 hours</text>
       {/each}
-      {#each HOUR_ORDER as h, j}{#if j % 3 === 0}<text x={110 + j * 25 + 12} y="448" text-anchor="middle" class="axis-label">{hourLabel(h)}</text>{/if}{/each}
-      <text x="410" y="472" text-anchor="middle" class="note">clock hour (6 am → 5 am the next morning)</text>
-      <text x="40" y="508" class="note">Only older storm layers keep the time of day ({story.hours.storms.length} of 29 storms). Day 1 runs overnight, so its 10 pm–2 am peak sits on the right.</text>
+      {#each HOUR_ORDER as h, j}{#if j % 3 === 0}<text x={hourLeft + j * hourStep + 12} y="448" text-anchor="middle" class="axis-label">{hourLabel(h)}</text>{/if}{/each}
+      <text x="396" y="472" text-anchor="middle" class="note">clock hour (6 am → 5 am the next morning)</text>
+      <text x="396" y="532" text-anchor="middle" class="note">Call times are available for {story.hours.storms.length} of {story.storms.length} storms. Times refer to the start of each hour.</text>
     </g>
 
     <!-- TYPES: star glyph + street share vs tow shares -->
@@ -553,6 +561,7 @@
   .axis-label.big { font: 600 18px 'Geist', sans-serif; fill: #0b1d32; }
   .axis-label.strong { font-weight: 700; fill: #0b1d32; }
   .bar-text { font-size: 13px; fill: #2b3f55; }
+  .peak-label { font: 650 15px 'Geist', sans-serif; fill: #163e68; }
   .note { font-size: 11.5px; fill: #4a6278; }
   .annot { font-size: 13px; font-weight: 700; font-style: italic; fill: #0b1d32; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; }
   .annot.accent { font: 600 22px 'Geist', sans-serif; font-style: normal; fill: #1f5a8a; }

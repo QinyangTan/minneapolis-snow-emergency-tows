@@ -12,10 +12,21 @@ The new Methods & sensitivity panel accompanies the current corrected web data a
 
 ## Results in the frozen sample
 
-No-vehicle association is 0.470 across 86 neighborhoods; leave-one-event-out range 0.432–0.482; High/Medium subset 0.210 across 51 neighborhoods. Renter subset 0.277 (80), poverty subset 0.181 (69), age subset 0.134 (62). Do not generalize a subset change to the whole population. Forty-one neighborhoods permit multiple classifications within the ACS range envelope; one lacks required data. All results are descriptive, not evidence identifying who was towed or why.
+<!-- Generated from static/data/story.json by npm run docs:robustness -->
+Spearman correlations use mapped tow records per corrected street kilometer. Coefficients are rounded to three decimals.
+
+| ACS indicator | All pairs | ρ | Leave-one-event-out ρ | High/Medium pairs | High/Medium ρ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Households without a vehicle | 86 | 0.489 | 0.448 to 0.503 | 51 | 0.240 |
+| Renter households | 86 | 0.373 | 0.322 to 0.396 | 80 | 0.297 |
+| People below poverty | 86 | 0.340 | 0.291 to 0.366 | 69 | 0.220 |
+| Residents aged 18–24 | 86 | 0.301 | 0.256 to 0.318 | 62 | 0.164 |
+
+Neighborhoods with multiple possible classifications within the ACS margins of error: 41. Missing required data: 1.
+Filtering on reliability changes the sample. Neighborhood associations cannot identify individual drivers or explain why their vehicles were towed.
 
 ## Reproduction and verification
 
-Use the Python environment described in FP4_MEASUREMENT.md. `python scripts/fp4_measurement.py` now also regenerates robustness; `python scripts/fp4_robustness.py` reruns sensitivity only. Then run `npm run qa:data`. Outputs are in `story.json` and `output/fp4-measurement/robustness.json`; input hashes and formulas are retained. A complete repeat regeneration was byte-identical for story, context, precision audit and robustness output.
+Use the Python environment in [FP4_MEASUREMENT.md](FP4_MEASUREMENT.md). Run `python scripts/fp4_measurement.py` to regenerate measurement and robustness together or `python scripts/fp4_robustness.py` for sensitivity alone. The results are in `static/data/story.json` and `output/fp4-measurement/robustness.json`.
 
-Final validation: 9 Python cases, 43 Node cases, 18 Edge browser cases; Svelte zero errors/warnings; project-subpath production build and Pages preflight; mobile precision and sensitivity screenshots inspected. No human participant evaluation, merge to main or public deployment was performed. Camera regression uses synthetic video, not a physical-camera usability study.
+Run `npm run docs:robustness` after updating the data. The command refreshes only the results section above. Run `npm run qa:data` to validate the release and `npm run qa:research` to check the analysis and catch outdated results before deployment.
