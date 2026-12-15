@@ -1,5 +1,9 @@
 # AI and Codex assistance
 
+The FP4 site identifies ChatGPT and Codex assistance with code, data preparation, testing and documentation. Codex also helped review the interface, refine chart precision, implement shareable views, regenerate the analysis export and test failure recovery. See [team roles](TEAM_CONTRIBUTIONS.md) for the responsibilities described by the team. Individual course-account usage and participant outcomes cannot be inferred from source code.
+
+## Earlier course guidance and development notes
+
 Checked the CSCI 5609 Canvas page [Using Coding Agents](https://canvas.umn.edu/courses/579493/pages/using-coding-agents) on October 7, 2026. The team must edit and approve this document before submission.
 
 - **Course toolchain**: Svelte plus the instructor-funded **Codex key**; official Codex session logs record prompts/responses/file edits/times. These are part of oversight and reflection assessment, not a competition on transcript length.

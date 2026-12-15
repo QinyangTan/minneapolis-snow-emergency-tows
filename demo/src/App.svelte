@@ -2,7 +2,7 @@
   import { onMount } from 'svelte';
   import City from './lib/City.svelte';
   import WeatherComparison from './lib/WeatherComparison.svelte';
-  import { dashboardName, readView, viewLink } from './lib/viewLink.mjs';
+  import { applyView, dashboardName, readView, viewLink } from './lib/viewLink.mjs';
   import { summarize } from './lib/model.js';
   import { eventById, globalCountMaximum, metricValue, concentration, neighborhoodHistory, profileSummary } from './lib/analysis.js';
 
@@ -11,12 +11,15 @@
   let day=$state(2),unfolded=$state(false),selected=$state(''),topView=$state(false);
   let canUnfold=$state(false),focusLeaders=$state(false),resetKey=$state(0),sort=$state('total');
   let originalView=$state({});
+  let failed3D=$state(false), loading=$state(true);
+  let request;
   const rules=[
     {title:'The routes go first.',time:'Day 1 · Starts at 9 p.m.',text:'Snow Emergency routes are cleared first. Parking restrictions apply on both sides of those routes.'},
     {title:'Then the even side.',time:'Day 2 · Starts at 8 a.m.',text:'Restrictions move to the even-address side of non-emergency routes, and to parkways.'},
     {title:'Then the odd side.',time:'Day 3 · Starts at 8 a.m.',text:'Restrictions move to the odd-address side of non-emergency routes.'}
   ];
   let data=$derived(collection?eventById(collection,eventId):null);
+  const mapReady=$derived(Boolean(data && geography && water && !failed3D));
   let comparison=$derived(collection&&comparisonId&&comparisonId!==eventId?eventById(collection,comparisonId):null);
   let current=$derived(data?summarize(data,selected,day):null);
   let comparisonCurrent=$derived(comparison?summarize(comparison,selected,day):null);
@@ -56,27 +59,79 @@
     const rows=[['Event','Start','End','Neighborhood','Day 1','Day 2','Day 3','Total'],...dataset.neighborhoods.map(n=>[dataset.event.name,dataset.event.start,dataset.event.end,n.name,...n.counts,total(n.counts)]),[dataset.event.name,dataset.event.start,dataset.event.end,'Unmatched records',...dataset.quality.unmatchedByDay,dataset.quality.unmatched],[dataset.event.name,dataset.event.start,dataset.event.end,'All published records',...dataset.event.dayTotals,dataset.event.total]];
     return rows.map(row=>row.map(escape).join(',')).join('\r\n');
   }
-  onMount(()=>{
-    const abort=new AbortController();
-    Promise.all(['snow-emergencies.json','neighborhoods.geojson','water.geojson'].map(async file=>{
-      const response=await fetch(`./data/${file}`,{signal:abort.signal});
-      if(!response.ok)throw new Error('Data files could not be loaded.');return response.json();
-    })).then(([datasets,regions,lakes])=>{
-      collection=datasets;geography=regions;water=lakes;
-      const events=datasets.events;
-      const view=readView(location.search, events.map(e=>dashboardName(e.event.name)), events[0].neighborhoods.map(n=>n.name));
-      originalView=view;
-      // An aggregate in 2D needs a concrete example in the single-event 3D map.
-      const initial=events.find(e=>dashboardName(e.event.name)===view.event)
-        ?? events.find(e=>e.event.name==='Bridge') ?? events.at(-1);
-      eventId=initial.event.id;
-      day=view.day || 2;
-      const area=initial.neighborhoods.find(n=>n.name===view.neighborhood)
-        ?? initial.neighborhoods.find(n=>n.name==='Marcy Holmes') ?? initial.neighborhoods[0];
-      selected=area.id;
-    }).catch(e=>{if(e.name!=='AbortError')error='The data could not be loaded. Reload the page to try again.';});
-    return ()=>abort.abort();
+  function restoreView(events) {
+    const names=events.map(e=>dashboardName(e.event.name));
+    const areas=events[0].neighborhoods.map(n=>n.name);
+    const params=new URLSearchParams(location.search);
+    const view=readView(params, names, areas);
+    // The return snapshot can contain only dashboard filters, never a redirect.
+    originalView=readView(params.get('back') ?? location.search, names.filter(n=>n!=='Omega'), areas);
+    const initial=events.find(e=>dashboardName(e.event.name)===view.event)
+      ?? events.find(e=>e.event.name==='Bridge') ?? events.at(-1);
+    eventId=initial.event.id;
+    day=view.day || 2;
+    const area=initial.neighborhoods.find(n=>n.name===view.neighborhood)
+      ?? initial.neighborhoods.find(n=>n.name==='Marcy Holmes') ?? initial.neighborhoods[0];
+    selected=area.id;
+    metric=params.get('metric')==='share'?'share':'count';
+    comparisonId=events.find(e=>e.event.id===params.get('compare')&&e!==initial)?.event.id??'';
+  }
+
+  $effect(()=>{
+    if (!data || !current || loading) return;
+    const url=applyView(new URL(location.href), {
+      ...originalView, event:dashboardName(data.event.name), day, neighborhood:current.name
+    });
+    // Do not overwrite the original 2D filters when the 3D selection changes.
+    const back=new URL(dashboardLink).search;
+    url.searchParams.set('back',back);
+    if(metric==='share')url.searchParams.set('metric','share');
+    else url.searchParams.delete('metric');
+    if(comparison)url.searchParams.set('compare',comparison.event.id);
+    else url.searchParams.delete('compare');
+    if(url.href!==location.href)historyReplace(url);
   });
+  function historyReplace(url){ window.history.replaceState(window.history.state,'',url); }
+
+  async function loadMap() {
+    request?.abort();
+    request=new AbortController();
+    const {signal}=request;
+    loading=true;
+    error='';
+    const [records,regions,lakes]=await Promise.allSettled(
+      ['snow-emergencies.json','neighborhoods.geojson','water.geojson'].map(async file=>{
+        const response=await fetch('./data/'+file,{signal});
+        if(!response.ok)throw Error(file);
+        const json=await response.json();
+        if(file.endsWith('.geojson') ? !Array.isArray(json?.features) :
+          !json?.events?.length || !json.events.every(e=>e.event?.id && e.neighborhoods?.length && e.quality))throw Error(file);
+        return json;
+      })
+    );
+    if(signal.aborted)return;
+    if(records.status==='fulfilled'){
+      if(!collection)restoreView(records.value.events);
+      collection=records.value;
+    }
+    if(regions.status==='fulfilled')geography=regions.value;
+    if(lakes.status==='fulfilled')water=lakes.value;
+    if(!collection)error='Tow records could not be loaded.';
+    else if(!geography || !water)error='Map geometry could not be loaded. The record tables below are available.';
+    loading=false;
+  }
+  onMount(()=>{
+    const restore=()=>{if(collection)restoreView(collection.events)};
+    window.addEventListener('popstate',restore);
+    void loadMap();
+    return ()=>{request?.abort();window.removeEventListener('popstate',restore)};
+  });
+  function useFallback(){
+    failed3D=true;
+    unfolded=false;
+    topView=false;
+    canUnfold=false;
+  }
   function select(id){selected=id;}
   function changeEvent(){if(comparisonId===eventId)comparisonId='';}
   function reset(){day=2;unfolded=false;topView=false;comparisonId='';comparisonOpen=false;metric='count';focusLeaders=false;resetKey+=1;selected=data.neighborhoods.find(n=>n.name==='Marcy Holmes')?.id??data.neighborhoods[0].id;}
@@ -91,7 +146,7 @@
 </header>
 
 <main>
-  <section id="story" class="story" class:unfolded={canUnfold&&(unfolded||!!comparison)} aria-labelledby="story-title">
+  <section id="story" class="story" class:unfolded={mapReady&&canUnfold&&(unfolded||!!comparison)} aria-labelledby="story-title">
     {#if data}
       <div class="event-controls" role="group" aria-label="Event and map metric">
         <label>Snow Emergency<select bind:value={eventId} onchange={changeEvent} aria-label="Snow Emergency event">{#each collection.events as dataset}<option value={dataset.event.id}>{dataset.event.name} · {date(dataset.event.start)}</option>{/each}</select></label>
@@ -119,15 +174,27 @@
         <h1 id="story-title">Snow in <br />Minneapolis.</h1>
         <p class="thesis">Three days of parking rules.<br />{collection?.events.length??'Ten'} events of tow records.</p>
         {#if data}<p class="event-note"><time datetime={data.event.start}>{date(data.event.start)}</time> – <time datetime={data.event.end}>{date(data.event.end)}</time>{#if comparison}<br />Compared with {comparison.event.name} · {date(comparison.event.start)}{/if}</p>{/if}
-        <div class="opening-caption"><span class="needle-key" aria-hidden="true"></span><p>One needle per neighborhood.<br /><strong>{metric==='count'?`Height = tow records · 0–${maxCount}`:'Height = share of its three-day total · 0–100%'}</strong></p></div>
-        {#if canUnfold&&!comparison}<button class="open-comparison" onclick={()=>unfolded=!unfolded} aria-pressed={unfolded}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6 2 6-2 6 2v13l-6-2-6 2-6-2V5ZM9 7v13M15 5v13" /></svg>{unfolded?'Show one day':'Unfold three days'}</button>{/if}
+        {#if mapReady}<div class="opening-caption"><span class="needle-key" aria-hidden="true"></span><p>One needle per neighborhood.<br /><strong>{metric==='count'?`Height = tow records · 0–${maxCount}`:'Height = share of its three-day total · 0–100%'}</strong></p></div>{/if}
+        {#if mapReady&&canUnfold&&!comparison}<button class="open-comparison" onclick={()=>unfolded=!unfolded} aria-pressed={unfolded}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l6 2 6-2 6 2v13l-6-2-6 2-6-2V5ZM9 7v13M15 5v13" /></svg>{unfolded?'Show one day':'Unfold three days'}</button>{/if}
       </div>
       <div class="visual">
         {#if data&&geography&&water}
-          <City {data} {geography} {water} {day} unfolded={unfolded&&!comparison} {selected} {topView} {metric} maximum={maxCount} {comparison} {highlightIds} {resetKey} onselect={select} onlayout={wide=>{canUnfold=wide;if(!wide)unfolded=false;}} />
+          <City {data} {geography} {water} {day} unfolded={unfolded&&!comparison} {selected} {topView} {metric} maximum={maxCount} {comparison} {highlightIds} {resetKey} onselect={select} onfailure={useFallback} onlayout={wide=>{canUnfold=wide&&!failed3D;if(!wide)unfolded=false;}} />
+          {#if mapReady}
           <div class="view-controls"><button onclick={()=>topView=!topView} aria-pressed={topView} aria-label={topView?'Show angled view':'Show top view'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5ZM3 14l9 5 9-5" /></svg>{topView?'Angled view':'Top view'}</button><button onclick={reset} aria-label="Reset map, day, metric and neighborhood"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6" /></svg>Reset</button></div>
           <div class="scale-note"><span class="wide-note">Drag to rotate · Scroll to zoom</span><span class="narrow-note">Drag to rotate · Pinch to zoom</span><span class="mobile-legend">{metric==='count'?`Height = tow records · 0–${maxCount}`:'Height = three-day share · 0–100%'}</span></div>
-        {:else}<div class="load-state" role="status">{error||'Loading the city and its records…'}</div>{/if}
+          {:else}
+            <button class="fallback-reset" onclick={reset}>Reset data selection</button>
+          {/if}
+        {:else}
+          <div class="load-state" role="status">
+            {#if error}
+              <p>{error}</p>
+              <button class="retry-map" onclick={loadMap}>Retry data</button>
+              <a href={dashboardLink}>Return to dashboard</a>
+            {:else}Loading the city and its records…{/if}
+          </div>
+        {/if}
       </div>
     </div>
     {#if data}

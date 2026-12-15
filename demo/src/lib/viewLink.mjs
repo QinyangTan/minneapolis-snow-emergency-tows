@@ -13,7 +13,7 @@ export function readView(search, events, neighborhoods) {
   const query = new URLSearchParams(search);
   const view = { ...defaults };
   const event = dashboardName(query.get('event'));
-  if (event !== 'Omega' && events.includes(event)) view.event = event;
+  if (events.includes(event)) view.event = event;
   const area = query.get('neighborhood');
   if (neighborhoods.includes(area)) view.neighborhood = area;
   const day = query.get('day');
@@ -32,13 +32,20 @@ export function readView(search, events, neighborhoods) {
     view.brushMin = Number(min);
     view.brushMax = Number(max);
   }
+  if (query.get('fit') === '1') Object.assign(view, {fit: '1'});
   return view;
 }
 
 export function viewLink(destination, view) {
   const url = new URL(destination === '3d' ? '3d/' : '#focus-dashboard', home);
-  for (const key of Object.keys(defaults)) {
-    if (view[key] != null && view[key] !== defaults[key]) url.searchParams.set(key, view[key]);
+  return applyView(url, view).href;
+}
+
+// Preserve unrelated parameters, the host and the current section.
+export function applyView(url, view) {
+  for (const key of [...Object.keys(defaults), 'fit']) {
+    if (view[key] == null || view[key] === defaults[key]) url.searchParams.delete(key);
+    else url.searchParams.set(key, view[key]);
   }
-  return url.href;
+  return url;
 }

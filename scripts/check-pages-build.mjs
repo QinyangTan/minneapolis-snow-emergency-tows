@@ -25,6 +25,11 @@ for(const relative of [...DATA_FILES.map(f=>'data/'+f),'data/quality.json','data
   if(!existsSync(file))throw Error('Public artifact missing required processed data '+relative);
   JSON.parse(readFileSync(file,'utf8'));
 }
+// The analysis export is CSV. Verify that the built copy matches the tested source.
+const analysisCsv = 'data/neighborhood-analysis.csv';
+if (!readFileSync(path.join(root, analysisCsv)).equals(readFileSync(path.join('static', analysisCsv)))) {
+  throw Error('Built analysis CSV differs from the source export');
+}
 const manifest=JSON.parse(readFileSync(path.join(root,'data/dataset-manifest.json'),'utf8'));
 const bundle={};
 for(const file of DATA_FILES){const bytes=readFileSync(path.join(root,'data',file));if(createHash('sha256').update(bytes).digest('hex')!==manifest.files[file]?.sha256)throw Error('Built data fingerprint mismatch: '+file);bundle[file]=JSON.parse(bytes.toString('utf8'));}

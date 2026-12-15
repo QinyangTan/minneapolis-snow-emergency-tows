@@ -30,7 +30,9 @@ Canvas showed FP1 **unsubmitted** on October 7. Deadlines derived from Canvas UT
 - Ask concrete feedback questions. Five real members should be ready to explain any code/analytic finding.
 - **No Canvas submission has been performed by this assistant.**
 
-## FP3/FP4 product readiness
+## FP3/FP4 product readiness · October 2026 snapshot
+
+For the December implementation see [the release overview](../README.md) and [current team roles](TEAM_CONTRIBUTIONS.md).
 
 The project already includes official City ArcGIS neighborhood aggregates, Svelte/D3 linked maps, event comparison, disclosed hotspot top-K metric and browser tests. Gaps: empirically tested narrative comprehension, prominent annotated insights, documented sketches and design rationale, **live public GitHub Pages demo** (Oct 8 release; live URL independently checked), final illustrated reflection report and rehearsal. Screenshots/tests do not replace an actual user study.
 

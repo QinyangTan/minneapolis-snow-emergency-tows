@@ -1,6 +1,10 @@
 # FP4 sample scope, narrative precision and sources
 
-Implemented locally after cdfe55f. Team names, contribution allocation and personal acknowledgments were explicitly skipped at the user's request.
+The current FP4 release includes [team roles](TEAM_CONTRIBUTIONS.md), acknowledgements and [AI assistance](AI_DISCLOSURE.md). See the [published site](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#sources-credits) for individual sources and [Pages history](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/workflows/pages.yml) for deployment status.
+
+## Historical implementation notes after cdfe55f
+
+The following notes describe the scope of the earlier local change.
 
 - Sample guide distinguishes 29 timeline events, 19 timed events, the frozen nine-event neighborhood dashboard, and the separate ten-event 3D collection. The latter adds Omega and totals 6,118 records (6,050 mapped, 68 unmatched), reconciled directly with its checked-in JSON.
 - Each story/explorer view has an appropriate scope note. The dashboard introduction explains the transition from the 29-event timeline to nine events and distinguishes 5,423 citywide records from 5,355 mapped records. Annual totals are separately identified.

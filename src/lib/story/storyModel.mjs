@@ -1,3 +1,4 @@
+import { displayNumber } from '../displayNumber.mjs';
 /** Pure story model: scroll steps, scales and layouts for the FP3 scroll story. */
 
 export const W = 760;
@@ -30,7 +31,7 @@ export const steps = [
     body: 'Darker areas hold a bigger share of the 5,355 snow tows we could map from the nine FP1 study-sample storms. Marcy Holmes, next to the University, holds 10.8% by itself.' },
   { id: 'map-ordinary', scene: 3, view: 'map-ordinary',
     title: 'Where police-stop tows land',
-    body: 'The same map for 1,262 winter tows that followed a police stop, outside any Snow Emergency (2016–2025). Most began as suspicious-vehicle calls, not parking violations. They cluster in North Minneapolis and Phillips.' },
+    body: 'The same map for 1,262 winter tows that followed a police stop, outside the documented Snow Emergency windows (2016–2025). Most began as suspicious-vehicle calls, not parking violations. They cluster in North Minneapolis and Phillips.' },
   { id: 'map-gap', scene: 3, view: 'map-gap',
     title: 'Two different maps',
     body: 'Blue areas hold a larger share of snow tows than of police-stop tows; orange areas the reverse. Only 3 neighborhoods make both top-10 lists. These are different kinds of tows, so the map compares where each lands, not a storm effect.' },
@@ -143,7 +144,7 @@ export function starPoints(row, cx, cy, r, axes = starAxes([row])) {
   });
 }
 
-export const fmt = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+export const fmt = { format: value => displayNumber(value, 1, 3) };
 export const fmt0 = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
 
 /** Linear scale. */
@@ -282,4 +283,13 @@ export function measuredSteps(story) {
     if (step.id === 'scatter-notes') return { ...step, body: text.association };
     return step;
   });
+}
+
+export function selectedAssociation(story, key) {
+  const field = { noVehicle: 'no_vehicle_pct', renters: 'renter_pct', poverty: 'poverty_pct', age1824: 'age_18_24_pct' }[key];
+  const stat = story.associations.find(a => a.key === field);
+  if (!stat) return 'No correlation available for this indicator.';
+  const sub = story.robustness.indicators.find(a => a.key === key);
+  const result = `${stat.label} and tows per street-km · Spearman ρ = ${stat.rho.toFixed(3)} across ${stat.n} neighborhoods. 95% bootstrap interval ${stat.low.toFixed(2)} to ${stat.high.toFixed(2)}.`;
+  return sub ? result + ` High/Medium reliability only · ρ = ${sub.reliableRho.toFixed(3)} across ${sub.reliableN} neighborhoods.` : result;
 }

@@ -2,19 +2,15 @@
   import { onMount } from 'svelte';
   import ScopeNote from './ScopeNote.svelte';
   import StoryGraphic from './StoryGraphic.svelte';
-  import { X_ATTRIBUTES, hourlyNarrative, measurementNarrative } from './storyModel.mjs';
+  import { X_ATTRIBUTES, hourlyNarrative, measurementNarrative, selectedAssociation } from './storyModel.mjs';
 
   type Props = { story: any; geography: any; selected?: string | null; onevent?: (id:string)=>void; onselect?: (name: string) => void };
   let { story, geography, selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
 
   // Numbers in the notes come from story.json so they follow the data.
-  const rho = (v: number) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
   const pp = (v: number) => Math.abs(v).toFixed(1);
-  const pct = (v: number) => Math.round(v);
   const byDiff = $derived([...story.neighborhoods].sort((a: any, b: any) => b.gap - a.gap));
-  const carFree = $derived(story.associations.find((a: any) => a.key === 'no_vehicle_pct'));
-  const youngRenter = $derived(story.neighborhoodTypes.find((t: any) => t.type === 'Young renter area'));
-  const homeowner = $derived(story.neighborhoodTypes.find((t: any) => t.type === 'Homeowner / family area'));
+  let xKey = $state('noVehicle');
   const views = $derived([
     { id: 'hours', label: 'By hour', finding: 'Finding 1 · When',
       how: 'Each row is a rule day and each column is one clock hour. Gold outlines mark peak calls. Red lines show when parking rules start.',
@@ -26,7 +22,7 @@
       how: 'Snow and police-stop share maps use identical colors and a shared percentage scale. The gap map uses a separate, zero-centered scale in percentage points. Click a neighborhood to select it everywhere.',
       takeaway: 'Snow tows cluster around the University, Uptown, Loring Park and Powderhorn.' },
     { id: 'map-ordinary', label: 'Police-stop map', finding: 'Finding 2 · Where',
-      how: 'Same map for winter tows that followed a police stop, outside any Snow Emergency. Most began as suspicious-vehicle calls, not parking violations.',
+      how: 'Same map for winter tows that followed a police stop, outside the documented Snow Emergency windows. Most began as suspicious-vehicle calls, not parking violations.',
       takeaway: 'Police-stop tows cluster in North Minneapolis, Phillips and Downtown West.' },
     { id: 'map-gap', label: 'Difference map', finding: 'Finding 2 · Where',
       how: 'Blue: a larger share of snow tows than of police-stop tows; orange: the reverse. Hover for exact values.',
@@ -39,13 +35,13 @@
       takeaway: `${byDiff[0].name}’s share is ${pp(byDiff[0].gap)} points higher for snow tows than for police-stop tows; ${byDiff.at(-1).name}’s is ${pp(byDiff.at(-1).gap)} points lower.` },
     { id: 'types', label: 'Neighborhood types', finding: 'Finding 3 · Why',
       how: 'Each star glyph shows a type’s profile: renters, no car, poverty, age 18–24 and tows per km. Bars compare its share of streets with its share of tows.',
-      takeaway: `Young renter areas have ${pct(youngRenter.streetShare)}% of streets but ${pct(youngRenter.snowShare)}% of snow tows; homeowner and family areas have ${pct(homeowner.streetShare)}% of streets but ${pct(homeowner.snowShare)}%.` },
+      takeaway: measurementNarrative(story).types },
     { id: 'map-street', label: 'Per street-km', finding: 'Finding 3 · Why',
       how: 'Color shows snow tows per kilometer of public surface street, a fairer yardstick than residents.',
       takeaway: 'Steven’s Square, South Uptown, East Bde Maka Ska and Marcy Holmes lead; tiny-population artifacts disappear.' },
     { id: 'scatter-notes', label: 'Who carries it', finding: 'Finding 3 · Why',
       how: 'Choose the x-axis trait and the color. Each dot is a neighborhood; size is residents.',
-      takeaway: `Car-free households show the strongest link with snow tows per street-km (ρ ${rho(carFree.rho)}, 95% interval ${carFree.low.toFixed(2)}–${carFree.high.toFixed(2)}); street length alone shows none.` },
+      takeaway: selectedAssociation(story, xKey) },
     { id: 'groups', label: 'Poverty groups', finding: 'Finding 3 · Why',
       how: 'Compare each group’s share of streets with its share of snow tows and of police-stop tows.',
       takeaway: 'Snow tows per street-km peak in the second-poorest group; police-stop tows are most concentrated in the poorest.' }
@@ -60,10 +56,9 @@
     sync(); motion.addEventListener('change', sync);
     return () => motion.removeEventListener('change', sync);
   });
-  let xKey = $state('noVehicle');
   let colorBy = $state<'type' | 'gap'>('type');
   const copy = $derived(measurementNarrative(story));
-  const info = $derived({...views.find(v=>v.id===current)??views[0], ...(current==='types'?{takeaway:copy.types}:current==='scatter-notes'?{takeaway:copy.association}:{})});
+  const info = $derived(views.find(v => v.id === current) ?? views[0]);
 </script>
 
 <section class="findings-explorer" aria-labelledby="explorer-title">
@@ -96,7 +91,7 @@
   <ScopeNote {story} view={current} />
   <div class="explorer-layout">
     <div class="explorer-chart">
-      <StoryGraphic {story} {geography} {onevent} view={current} {replayToken} {xKey} {colorBy} {selected} {onselect} />
+      <StoryGraphic chartName="Findings" {story} {geography} {onevent} view={current} {replayToken} {xKey} {colorBy} {selected} {onselect} />
     </div>
     <aside class="explorer-notes">
       <p class="finding-tag">{info.finding}</p>
@@ -104,6 +99,7 @@
       <p>{info.how}</p>
       <h3>What it shows</h3>
       <p>{info.takeaway}</p>
+      {#if current === 'scatter-notes'}<details><summary>Across all indicators</summary><p>{copy.association}</p></details>{/if}
       {#if selected}<p class="selected-note">Selected: <strong>{selected}</strong> <button type="button" onclick={() => onselect('all')}>Clear</button></p>{/if}
       <p class="source-note">Sources: City of Minneapolis Snow Emergency tow layers and Police Stop Data, City ACS neighborhood profiles, Public Works street centerline, NOAA MSP snowfall. Descriptive associations only, not causes or individual risk.</p>
     </aside>

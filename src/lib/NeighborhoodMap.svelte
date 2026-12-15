@@ -9,6 +9,7 @@
 </script>
 
 <script lang="ts">
+  import { displayNumber as format } from './displayNumber.mjs';
   import { createEventDispatcher } from 'svelte';
   import { geoMercator, geoPath } from 'd3-geo';
   import { countInScope, type NeighborhoodGeoJSON } from './analytics';
@@ -52,7 +53,7 @@
     shapeOf.has(selectedNeighborhood) ? { name: selectedNeighborhood, color: '#0b1d32', width: 2.4, halo: 5 } : null,
     focusRing ? { name: focusRing, color: '#2c78b2', width: 3, halo: 6 } : null
   ].filter((r): r is { name: string; color: string; width: number; halo: number } => r !== null);
-  const format = (value: number | null) => value === null ? 'Not available' : new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(value);
+
 
   function fillFor(value: number | null): string {
     if (value === null) return 'url(#missing-neighborhood-context)';

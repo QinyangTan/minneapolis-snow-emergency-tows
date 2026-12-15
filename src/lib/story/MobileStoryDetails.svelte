@@ -1,6 +1,7 @@
 <script lang="ts">
+  import { displayNumber } from '../displayNumber.mjs';
   import { comparisonScales, mapLegend } from './mapScales.mjs';
-  import { TYPE_ORDER, TYPE_COLORS, DAY_COLORS, HOUR_ORDER, hourlyPeak, hourLabel, fmt, fmt0, X_ATTRIBUTES, PHILLIPS, topMovers } from './storyModel.mjs';
+  import { TYPE_ORDER, TYPE_COLORS, DAY_COLORS, HOUR_ORDER, hourlyPeak, hourLabel, fmt0, X_ATTRIBUTES, PHILLIPS, topMovers } from './storyModel.mjs';
   let {story, view, onevent=()=>{}, selected = null, onselect = () => {}, xKey = 'noVehicle', colorBy = 'type'}: {story:any;view:string;onevent?:(id:string)=>void;selected?:string|null;onselect?:(name:string)=>void;xKey?:string;colorBy?:string} = $props();
   const isMap = $derived(['map-snow','map-ordinary','map-gap','map-street','phillips','explore'].includes(view));
   const hasNeighborhood = $derived(isMap || ['glyphmap','dumbbell'].includes(view) || view.startsWith('scatter'));
@@ -16,7 +17,7 @@
     const sorted=[...story.neighborhoods].filter((h:any)=>h[info.key]!=null).sort((a:any,b:any)=>b[info.key]-a[info.key]);
     return metric==='gap'?[...sorted.slice(0,3),...sorted.slice(-3)]:sorted.slice(0,6);
   });
-  const number = (value:any,unit='') => value==null ? 'Unavailable' : `${fmt.format(value)}${unit}`;
+  const number = (value:any,unit='') => value==null ? 'Unavailable' : `${displayNumber(value, 2, unit === '%' ? 3 : 4)}${unit}`;
 </script>
 <div class="mobile-data">
   {#if isMap}

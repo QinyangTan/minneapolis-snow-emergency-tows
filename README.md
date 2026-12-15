@@ -4,6 +4,14 @@
 
 Start with the 29-event timeline, compare the historical maps, or go directly to the [linked dashboard](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#focus-dashboard). The dashboard covers nine emergencies. The 3D view includes a tenth event, Omega.
 
+### FP4 release · December 2026
+
+[Current main branch checks](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions?query=branch%3Amain) · [Pages deployment history](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/workflows/pages.yml) · [Team roles](docs/TEAM_CONTRIBUTIONS.md) · [AI assistance](docs/AI_DISCLOSURE.md)
+
+Use [Findings](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#findings-explorer) to change indicators and [Methods](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#methods) for interpretation. To compare small values within a single day, choose **Fit current selection** in the scatterplot. Switch back to **Shared scale** before comparing across filters. Dashboard links preserve filters. In 3D you can return to the original dashboard or send your current selection back. Omega belongs to the 3D collection.
+
+[Download the analysis CSV](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/data/neighborhood-analysis.csv) for the nine-event sample. It includes corrected street kilometers, unrounded ACS percentages, survey periods, margins and reliability. Divide mapped snow tows by street kilometers and use complete pairs to reproduce the Spearman coefficients. The separate legacy CSV retains rounded source percentages. After a data rebuild run `npm run data:csv`, `npm run docs:robustness` and `npm run qa:research`. The Python test in `tests/test_analysis_csv.py` independently checks the four estimates and their reliability subsets.
+
 **Visualizing Minneapolis Snow Emergency Tows** · CSCI 5609 Final Project
 
 An interactive, evidence-driven visual story about how Minneapolis towing patterns change between Snow Emergency Days 1, 2, and 3, and which neighborhoods repeatedly appear or rank prominently across separate emergencies.
@@ -35,11 +43,11 @@ The new `/fp2/` explorer links a neighborhood map, socioeconomic scatterplot and
 | **Brush the Day 2 share from 40% to 55%** | **3 of 9** historic events remain highlighted; the other six fade, without inventing a combined storm |
 | Select **Explore all charts ↗** | Reveal the event constellation, three comparable day maps, recurrence matrix, threshold sensitivity, and pairwise comparisons; the brush state is shared |
 
-The default view is a compact workspace rather than nine long sections. Blue / orange / teal distinguish the three days; strong text and selected states supplement color. Keyboard interactions and 390px mobile layout are covered by browser QA.
+The default view includes the guided story and a compact dashboard. Three shades of blue identify the rule days. Labels, selection outlines and accessible controls supplement color.
 
 **Scope:** 5,423 City tow records from nine historical emergencies, with 87 neighborhood polygons and 68 records without a matched map neighborhood. **Citywide totals and mapped counts have different denominators.** Brushing is an event-selection highlight, not a causality, significance, or individual towing-risk claim.
 
-**Verified:** [22/22 Chromium end-to-end cases plus a Pages-subpath smoke test](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/runs/38190904017), with a static production build and data integrity checks. The new GIF is captured from real browser interactions and validated in [the dedicated recording workflow](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/runs/38192041066).
+For current results, use [Chromium regression checks](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/workflows/browser-qa.yml) and [3D checks](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/workflows/winter-3d-qa.yml). Earlier GIF recordings illustrate prior releases.
 
 [Interaction design rationale](docs/VISUAL_STORY_REDESIGN.md) · [Data limitations](docs/FINDINGS.md) · [Course rubric alignment](docs/RUBRIC_TRACEABILITY.md)
 
@@ -49,10 +57,11 @@ This is a **descriptive interactive data story**, not a live parking predictor. 
 
 The recurrence matrix reports both *ANY RECORD* (one or more tows) and *PROMINENT* (top 5/10/15 neighborhoods by observed event-specific tows, with at least five records, retaining cutoff ties). The selector lets readers assess threshold sensitivity. Event comparisons use a symmetric 0–1 Jensen–Shannon divergence of either three-day shares or mapped neighborhood shares; each mode states its denominator. **Neither descriptive measure establishes towing risk or causation.**
 
-For a larger team, maintain [verifiable contribution records](docs/TEAM_CONTRIBUTIONS.md), mutually review all analytical claims, and confirm the required [AI contribution disclosure](docs/AI_DISCLOSURE.md) before submitting to the course.
+Team roles and acknowledgements are available in [Team contributions](docs/TEAM_CONTRIBUTIONS.md). The [AI disclosure](docs/AI_DISCLOSURE.md) distinguishes automated assistance from team responsibilities.
 
 
-**Usability study (new):** The [moderated facilitator kit](docs/USER_EVALUATION_SESSION_KIT.md) provides six unbiased participant tasks, exact answers grounded in the official City data, a [blank TSV observation sheet](docs/evaluation/evaluation-template.tsv), and an offline aggregation script. Use `npm run evaluation:report -- /path/to/private-study.tsv` to summarize only genuinely recorded anonymous outcomes. No participants have been evaluated yet. This is not a claim of real-user success.
+**Evaluation resources** · The [facilitator kit](docs/USER_EVALUATION_SESSION_KIT.md) includes six tasks and an [observation template](docs/evaluation/evaluation-template.tsv). Use `npm run evaluation:report -- /path/to/private-study.tsv` with genuine anonymous observations. Automated checks measure program behavior. Participant outcomes require separate evidence.
+
 ## Optional Google Maps browser overlay (experimental)
 
 <details>

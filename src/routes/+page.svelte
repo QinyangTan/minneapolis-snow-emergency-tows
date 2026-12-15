@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount, tick } from 'svelte';
+  import { afterNavigate, replaceState } from '$app/navigation';
   import { base } from '$app/paths';
   import DataStatus from '$lib/DataStatus.svelte';
   import { loadDataset, dataErrorMessage } from '$lib/dataLoader.mjs';
@@ -16,7 +17,7 @@
   import EventFingerprints from '$lib/EventFingerprints.svelte';
   import EventConstellation from '$lib/EventConstellation.svelte';
   import { brushByDayTwo, brushStatus } from '$lib/constellationBrush.mjs';
-  import { readView, viewLink } from '../../demo/src/lib/viewLink.mjs';
+  import { applyView, readView, viewLink } from '../../demo/src/lib/viewLink.mjs';
   import { constellationRows } from '$lib/eventConstellation.mjs';
   import RankSensitivity from '$lib/RankSensitivity.svelte';
   import NeighborhoodContext from '$lib/NeighborhoodContext.svelte';
@@ -36,6 +37,7 @@
   let selectedEvent = 'all';
   let selectedNeighborhood = 'all';
   let storyMode = false;
+  let fitScope = false;
   let brushMin = 0;
   let brushMax = 100;
   let loadError = '';
@@ -72,36 +74,83 @@
       summary = result.data['summary.json']; geography = result.data['neighborhoods.geojson'];
       story = result.data['story.json']; neighborhoodContext = result.data['neighborhood-context.json'];
       history=result.data['history.json'];historicalEvent=history.events[0].id;
-      resetFilters();
-      if (summary && geography) {
-        const view = readView(location.search, summary.events.map(e => e.id), geography.features.map(f => f.properties.name));
-        selectedEvent = view.event;
-        selectedDay = view.day;
-        selectedNeighborhood = view.neighborhood;
-        brushMin = view.brushMin;
-        brushMax = view.brushMax;
-        contextMeasure = view.measure as ContextMeasure;
-        contextAttribute = view.attribute as ContextAttribute;
-      }
+      restoreFilters();
     } catch (error) { if (attempt === generation) loadError = dataErrorMessage(error); }
     finally { if (attempt === generation) loading = false; }
-    if (location.hash === '#focus-dashboard') {
-      await tick();
-      if (attempt === generation) document.getElementById('focus-dashboard')?.scrollIntoView({block:'start',behavior:'instant'});
-    }
+    if (attempt === generation && !loadError) await locateSection();
   }
-  onMount(() => { reload(); return () => { generation++; request?.abort(); }; });
+
+  function restoreFilters() {
+    if (!summary || !geography) return;
+    const view = readView(location.search, summary.events.map(e => e.id), geography.features.map(f => f.properties.name));
+    selectedEvent = view.event;
+    selectedDay = view.day;
+    selectedNeighborhood = view.neighborhood;
+    brushMin = view.brushMin;
+    brushMax = view.brushMax;
+    contextMeasure = view.measure as ContextMeasure;
+    contextAttribute = view.attribute as ContextAttribute;
+    fitScope = 'fit' in view && view.fit === '1';
+  }
+
+  const deepSections = new Set(['constellation','geography','comparison','methods']);
+  let pendingJump = 0;
+  async function locateSection() {
+    const requestId = ++pendingJump;
+    const id = location.hash.slice(1);
+    if (!id || !summary) return;
+    if (deepSections.has(id)) storyMode = true;
+    await tick();
+    await document.fonts.ready;
+    await new Promise<void>(resolve => requestAnimationFrame(() => resolve()));
+    if (requestId !== pendingJump || location.hash.slice(1) !== id) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const heading = target.querySelector<HTMLElement>('h1,h2') ?? target.nextElementSibling?.querySelector<HTMLElement>('h2');
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({preventScroll:true});
+    }
+    target.scrollIntoView({block:'start',behavior:'instant'});
+  }
+
+  function navigateSection() {
+    if (loading || !summary) return;
+    restoreFilters();
+    void locateSection();
+  }
+  afterNavigate(navigateSection);
+  onMount(() => {
+    void reload();
+    window.addEventListener('hashchange', navigateSection);
+    window.addEventListener('popstate', navigateSection);
+    return () => {
+      pendingJump++;
+      generation++;
+      request?.abort();
+      window.removeEventListener('hashchange', navigateSection);
+      window.removeEventListener('popstate', navigateSection);
+    };
+  });
   function selectFromStory(name: string) { selectedNeighborhood = name; }
 
   $: mapPreview = `Open ${selectedEvent === 'all' ? 'Bridge' : selectedEvent} · Day ${selectedDay || 2} · ${selectedNeighborhood === 'all' ? 'Marcy Holmes' : selectedNeighborhood} in 3D`;
-  $: mapLink = viewLink('3d', {
+  $: viewState = {
     event: selectedEvent, day: selectedDay, neighborhood: selectedNeighborhood,
-    brushMin, brushMax, measure: contextMeasure, attribute: contextAttribute
-  });
+    brushMin, brushMax, measure: contextMeasure, attribute: contextAttribute,
+    fit: fitScope ? '1' : undefined
+  };
+  $: mapLink = viewLink('3d', viewState);
+  $: if (!loading && summary && geography) {
+    const nextUrl = applyView(new URL(location.href), viewState);
+    if (nextUrl.href !== location.href) replaceState(nextUrl, {});
+  }
   $: events = (summary?.events ?? []) as EventRow[];
   $: overallDays = (summary?.days ?? []) as DayRow[];
   $: chartDays = eventDays(summary, selectedEvent, overallDays);
   $: chartTotal = chartDays.reduce((total, row) => total + row.count, 0);
+  $: scopeDay = selectedDay ? 'Day ' + selectedDay : 'All days';
+  $: cityInScope = selectedDay ? chartDays.find(row => row.day === selectedDay)?.count ?? 0 : chartTotal;
   $: maxDayCount = Math.max(1, ...chartDays.map((row) => row.count));
   $: selectedArea = geography?.features.find((feature) => feature.properties.name === selectedNeighborhood)?.properties;
   $: selectedAreaCount = selectedArea ? countInScope(selectedArea, selectedEvent, selectedDay) : 0;
@@ -159,6 +208,7 @@
     brushMin = 0; brushMax = 100;
     contextMeasure = 'street';
     contextAttribute = 'renters';
+    fitScope = false;
   }
   function showFullStory() { storyMode = true; }
 </script>
@@ -273,10 +323,10 @@
       </div>
       <CameraDayControl {selectedDay} onselect={(day) => selectedDay = day} />
       <div class="focus-stats" aria-live="polite">
-        <div><span>OBSERVED RECORDS</span><strong>{fmt.format(chartTotal)}</strong><small>{titleScope}</small></div>
-        <div><span>BUSIEST RULE DAY</span><strong>Day {peakRow?.day??'—'}</strong><small>{peakShare.toFixed(1)}% of citywide event records</small></div>
-        <div><span>DAY 2 BRUSH</span><strong>{brushedEvents.length}<small> / {overviewEvents.length} events</small></strong><small>matching share interval</small></div>
-        <div><span>NEIGHBORHOOD FOCUS</span><strong>{selectedArea?fmt.format(selectedAreaCount):'—'}</strong><small>{selectedArea?.name??'Choose an area'}</small></div>
+        <div><span>Citywide · all days</span><strong>{fmt.format(chartTotal)}</strong><small>{titleScope} · three-day total</small></div>
+        <div><span>Citywide peak day</span><strong>Day {peakRow?.day??'—'}</strong><small>{titleScope} · {peakShare.toFixed(1)}% of all three days</small></div>
+        <div><span>Citywide · {scopeDay}</span><strong>{fmt.format(cityInScope)}</strong><small>{titleScope} · including unmatched records</small></div>
+        <div><span>Neighborhood · {scopeDay}</span><strong>{selectedArea?fmt.format(selectedAreaCount):'—'}</strong><small>{selectedArea ? selectedArea.name + ' · ' + titleScope : 'Choose an area'}</small></div>
       </div>
       <div class="focus-content">
         <div class="focus-analysis">
@@ -320,7 +370,7 @@
               metricLabel={contextMeasure === 'count' ? 'observed tows' : measureLabels[contextMeasure].toLowerCase()}
               on:select={event=>selectedNeighborhood=event.detail}/>
             <div class="focus-map-footer" aria-live="polite"><strong>{selectedArea?.name??'Choose a neighborhood'}</strong>
-              <span>{selectedArea?fmt.format(selectedAreaCount)+' mapped tows in scope':`Color shows ${measureLabels[contextMeasure].toLowerCase()}.`}</span>
+              <span>{selectedArea?fmt.format(selectedAreaCount)+(selectedAreaCount === 1 ? ' mapped tow in scope' : ' mapped tows in scope'):`Color shows ${measureLabels[contextMeasure].toLowerCase()}.`}</span>
               {#if selectedArea}<button onclick={()=>selectedNeighborhood='all'}>Clear area ×</button>{/if}
               <a href={mapLink} title={mapPreview} target="_blank" rel="noopener noreferrer" aria-label="View in 3D (opens in a new tab)">View in 3D ↗</a>
             </div>
@@ -329,7 +379,7 @@
       </div>
       {#if geography && summary && neighborhoodContext}
         <NeighborhoodContext {geography} context={neighborhoodContext} {selectedEvent} {selectedDay} {selectedNeighborhood}
-          measure={contextMeasure} measureLabel={measureLabels[contextMeasure]} bind:attribute={contextAttribute} on:select={event=>selectedNeighborhood=event.detail}/>
+          measure={contextMeasure} measureLabel={measureLabels[contextMeasure]} bind:attribute={contextAttribute} bind:fitScope on:select={event=>selectedNeighborhood=event.detail}/>
 
       {:else}<p class="focus-evidence-note" role="status">{neighborhoodContext ? 'Context needs verified neighborhood tow data.' : 'Loading neighborhood context…'}</p>{/if}
       <p class="focus-evidence-note">9 historical emergencies · City of Minneapolis tow records · unmatched locations excluded from mapped counts. No towing-risk or causal claims.</p>

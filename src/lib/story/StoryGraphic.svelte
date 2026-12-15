@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { displayNumber, signedPoints as signed } from '../displayNumber.mjs';
   import { onMount } from 'svelte';
   import MobileStoryDetails from './MobileStoryDetails.svelte';
   import { comparisonScales, mapColor, mapLegend } from './mapScales.mjs';
@@ -14,6 +15,7 @@
     story: any;
     geography: any;
     view: string;
+    chartName?: string;
     replayToken?: number;
     xKey?: string;
     colorBy?: 'type' | 'gap';
@@ -21,7 +23,7 @@
     onselect?: (name: string) => void;
     onevent?: (id:string)=>void;
   };
-  let { story, geography, view: requestedView, replayToken = 0, xKey = 'noVehicle', colorBy = 'type', selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
+  let { story, geography, view: requestedView, chartName = 'Story', replayToken = 0, xKey = 'noVehicle', colorBy = 'type', selected = null, onevent = () => {}, onselect = () => {} }: Props = $props();
 
   let compact = $state(false);
   let replaying = $state(false);
@@ -47,10 +49,9 @@
     return () => { cancelAnimationFrame(first); cancelAnimationFrame(second); };
   });
   let hover = $state('');
-  $effect(() => { requestedView; hover = ''; });
+  $effect(() => { requestedView; xKey; colorBy; selected; hover = ''; });
   const dayColor = DAY_COLORS as Record<number, string>;
   const xAttr = X_ATTRIBUTES as Record<string, string>;
-  const signed = (v: number, digits = 1) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(digits);
   const rho = (v: number) => (v < 0 ? '−' : '') + Math.abs(v).toFixed(2);
 
   const GAP_COLORS = { gain: '#2c78b2', loss: '#3a4656', flat: '#c9d3dd' };
@@ -173,7 +174,16 @@
   function readoutFor(name: string) {
     const h: any = byName.get(name);
     if (!h) return name;
-    return `${name}${h.type ? ' (' + h.type.toLowerCase() + ')' : ''} · snow share ${fmt.format(h.snowShare)}% · police-stop share ${fmt.format(h.ordinaryShare)}% · difference ${signed(h.gap)} pp · ${fmt.format(h.perStreetKm ?? 0)} snow tows per street-km`;
+    if (isScatter) {
+      const value = h[xKey] == null ? 'Unavailable' : displayNumber(h[xKey]) + '%';
+      return `${name} · ${xAttr[xKey].replace(' (%)', '')} ${value} · ${displayNumber(h.population)} residents · ${displayNumber(h.perStreetKm)} snow tows per street-km · ${h.type ?? 'Unclassified'} · difference ${signed(h.gap)} pp`;
+    }
+    if (isGlyph) {
+      const days = areas.find((area: any) => area.name === name)?.props.days;
+      const daily = [1, 2, 3].map(d => `Day ${d} · ${days?.[d] ?? 0}`).join(', ');
+      return `${name} · ${h.type ?? 'Unclassified'} · ${daily} · ${fmt0.format(h.snowTows)} snow tows in total`;
+    }
+    return `${name}${h.type ? ' (' + h.type.toLowerCase() + ')' : ''} · snow share ${fmt.format(h.snowShare)}% · police-stop share ${fmt.format(h.ordinaryShare)}% · difference ${signed(h.gap)} pp · ${displayNumber(h.perStreetKm)} snow tows per street-km`;
   }
   function stormReadout(c: any) {
     return `${c.name} · ${monthFmt.format(new Date(c.start))} · ${fmt0.format(c.tows)} tows (Day 1 ${c.day1}, Day 2 ${c.day2}, Day 3 ${c.day3}) · ${fmt.format(c.snowMm / 10)} cm of snow`;
@@ -191,6 +201,27 @@
     : view === 'map-street' || view === 'explore' ? `${SRC_TOWS} · Public Works street centerline`
     : SRC_CONTEXT);
   function pick(name: string) { onselect(name); hover = readoutFor(name); }
+  function hourReadout(day: number, h: number, counts: number[]) {
+    const total = counts.reduce((sum, value) => sum + value, 0);
+    const share = total ? fmt.format(100 * counts[h] / total) + '%' : 'Unavailable';
+    return `Day ${day} · ${hourLabel(h)}–${hourLabel((h + 1) % 24)} · ${fmt0.format(counts[h])} calls (${share} of Day ${day})`;
+  }
+  function moveHour(event: KeyboardEvent, day: number, column: number, text: string) {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); hover = text; return; }
+    let row = day - 1, col = column;
+    switch (event.key) {
+      case 'ArrowLeft': col = (col + 23) % 24; break;
+      case 'ArrowRight': col = (col + 1) % 24; break;
+      case 'ArrowUp': row = (row + 2) % 3; break;
+      case 'ArrowDown': row = (row + 1) % 3; break;
+      case 'Home': col = 0; break;
+      case 'End': col = 23; break;
+      default: return;
+    }
+    event.preventDefault();
+    const svg = (event.currentTarget as SVGElement).ownerSVGElement;
+    svg?.querySelectorAll<SVGRectElement>('rect.cell')[row * 24 + col]?.focus();
+  }
   function keyPick(event: KeyboardEvent, name: string) {
     arrowNav(event);
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); pick(name); }
@@ -200,7 +231,7 @@
 <figure class="story-graphic" class:replay-reset={replaying}>
   {#if compact && !mapLayout}<p class="chart-pan-hint">Swipe across the chart for full-size labels. Exact values are below.</p>{/if}
   <!-- svelte-ignore a11y_no_noninteractive_tabindex (Keyboard users need to pan the full-size chart.) -->
-  <div class="chart-viewport" class:wide-chart={compact && !mapLayout} tabindex={compact && !mapLayout ? 0 : undefined} role="region" aria-label="Chart viewport">
+  <div class="chart-viewport" class:wide-chart={compact && !mapLayout} tabindex={compact && !mapLayout ? 0 : undefined} role="region" aria-label={chartName + " chart viewport"}>
   <svg viewBox={`0 0 ${compact && mapLayout ? 480 : W} ${H}`} role="group" aria-label={`Scroll story chart: ${view}`}>
     <!-- YEAR BARS -->
     <g class="layer" class:on={isYear} aria-hidden={!isYear}>
@@ -337,11 +368,14 @@
         {@const rowY = 120 + (d - 1) * 104}
         <text x={hourLeft - 10} y={rowY + 30} text-anchor="end" class="axis-label big">Day {d}</text>
         <text x={hourLeft - 10} y={rowY + 50} text-anchor="end" class="note">{['routes', 'even side', 'odd side'][d - 1]}</text>
-        <g role="list" aria-label={`Day ${d} tow calls by clock hour`}>
+        <g role="group" aria-label={`Day ${d} tow calls by clock hour`}>
         {#each HOUR_ORDER as h, j}
+          {@const text = hourReadout(d, h, counts)}
           <rect class="cell" x={hourLeft + j * hourStep} y={rowY} width="24" height="72" fill={ramp(Math.sqrt(counts[h] / hourMax), [22, 62, 104])}
-            role="listitem" aria-label={`Day ${d}, ${hourLabel(h)}: ${fmt0.format(counts[h])} calls${peak.hours.includes(h) ? ', peak hour' : ''}`}
-            onmouseenter={() => hover = `Day ${d} · ${hourLabel(h)}–${hourLabel((h + 1) % 24)} · ${fmt0.format(counts[h])} calls (${fmt.format(100 * counts[h] / counts.reduce((a: number, b: number) => a + b, 0))}% of Day ${d})`} />
+            role="button" tabindex={isHours && d === 1 && j === 0 ? 0 : -1}
+            aria-label={text + (peak.hours.includes(h) ? ', peak hour' : '')}
+            onmouseenter={() => hover = text} onfocus={() => hover = text} onclick={() => hover = text}
+            onkeydown={(event) => moveHour(event, d, j, text)} />
         {/each}
         </g>
         {#each peak.hours as hour}
@@ -368,11 +402,17 @@
       <rect x="410" y="82" width="12" height="12" fill="#2f7db8" /><text x="428" y="93" class="note">snow tows</text>
       <rect x="506" y="82" width="12" height="12" fill="#8a9bad" /><text x="524" y="93" class="note">police-stop tows</text>
       {#each [0, 25, 50] as t}<line x1={tx(t)} x2={tx(t)} y1="104" y2="504" class="grid" /><text x={tx(t)} y="516" text-anchor="middle" class="axis-label">{t}%</text>{/each}
-      <g role="list" aria-label="Five neighborhood types">
+      <g role="group" aria-label="Five neighborhood types">
       {#each story.neighborhoodTypes as t, i (t.type)}
         {@const rowY = 112 + i * 80}
         {@const pts = starPoints(t, 64, rowY + 34, 30, typeAxes)}
-        <g role="listitem" aria-label={typeReadout(t)} onmouseenter={() => hover = typeReadout(t)}>
+        <g role="button" class="type-row" tabindex={isTypes && i === 0 ? 0 : -1} aria-label={typeReadout(t)}
+          onfocus={() => hover = typeReadout(t)} onmouseenter={() => hover = typeReadout(t)}
+          onclick={() => hover = typeReadout(t)}
+          onkeydown={(event) => {
+            arrowNav(event);
+            if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); hover = typeReadout(t); }
+          }}>
           <rect x="30" y={rowY - 4} width="710" height="76" fill="transparent" />
           {#each pts as p}<line x1="64" y1={rowY + 34} x2={p.ax} y2={p.ay} stroke="#dbe6ee" />{/each}
           <polygon points={pts.map((p) => `${p.x},${p.y}`).join(' ')} fill={tint(typeColor[t.type], 0.55)} stroke={typeColor[t.type]} stroke-width="2" />
@@ -387,7 +427,7 @@
         </g>
       {/each}
       </g>
-      <text x="40" y="536" class="note">Outer limits clockwise from top · {typeAxes.map((a) => `${a.label} ${a.max}${a.unit}`).join(' · ')}</text>
+      <text x="22" y="532" class="note">Outer limits clockwise from top · {typeAxes.map((a) => `${a.label} ${a.max}${a.unit}`).join(' · ')}</text>
     </g>
 
     <!-- DUMBBELL -->
@@ -500,10 +540,14 @@
   {#if compact}<MobileStoryDetails {onevent} {story} view={requestedView} {selected} {onselect} {xKey} {colorBy} />{/if}
   {#if isMap}<p class="map-scale-note">{metric === 'snow' || metric === 'ordinary' ? `Both share maps use the same 0–${scales.share}% range and colors. Snow: 5,355 mapped records from nine events. Comparison: ${fmt0.format(story.totals.ordinaryTows)} winter police-stop tows, not all ordinary towing.` : metric === 'gap' ? 'Difference in percentage points: snow share minus police-stop tow share. Blue is positive, orange is negative; zero is neutral.' : 'Street intensity uses public street centerline length, not parkable curb length.'} Pale gray means unavailable data.</p>{/if}
   <p class="source-line">Source · {source}</p>
-  <figcaption class="readout">{hover || 'Hover, tap or tab to any mark for its exact values.'}</figcaption>
+  <figcaption class="readout">{hover || (selected && (isGlyph || isScatter || isMap || isDumbbell) ? readoutFor(selected) :
+      isHours || isTypes ? 'Tab into the chart, then use arrow keys to read exact values.' :
+      'Hover, tap or tab to any mark for its exact values.')}</figcaption>
 </figure>
 
 <style>
+  .cell:focus-visible,.type-row:focus-visible > rect:first-child{outline:none;stroke:#a8343e;stroke-width:3px}
+  .cell:focus-visible{stroke:#0b1d32;outline:2px solid white;outline-offset:-5px}
   .source-line { margin: 8px 0 0; font-size: 12px; color: #415b70; }
   .map-scale-note { font-size: 13px; line-height: 1.5; color: #38566d; margin: 8px 0; }
   .story-graphic { margin: 0; background: #ffffff; border: 1px solid #d5e2ec; border-radius: 10px; padding: 10px 12px 12px; }

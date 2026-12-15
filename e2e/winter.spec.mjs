@@ -114,3 +114,59 @@ test('3D keeps the incoming dashboard view separate from the current 3D selectio
   await expect(page.locator('.map-links a')).toHaveCount(1);
   await expect(page.locator('.map-links a')).toHaveAttribute('href', home + query + '#focus-dashboard');
 });
+
+test('3D-only event, current URL and original selection survive reloads',async({page})=>{
+  await page.goto('/?event=Omega&day=3');
+  const picker=page.getByLabel('Snow Emergency event');
+  await expect(picker).toHaveValue('omega-2025');
+  await expect(page.locator('.map-links')).toContainText('Omega is available only in 3D');
+  await picker.selectOption('jefferson-2025');
+  await page.getByLabel('Neighborhood',{exact:true}).selectOption({label:'Lowry Hill East'});
+  await page.getByRole('button',{name:'Share',exact:true}).click();
+  await expect(page).toHaveURL(/event=Jefferson/);
+  await page.reload();
+  await expect(picker).toHaveValue('jefferson-2025');
+  await expect(page.getByTestId('inspection')).toContainText('Lowry Hill East');
+  await expect(page.locator('.map-links a').first()).toHaveAttribute('href',/\?day=3#focus-dashboard$/);
+  await expect(page.getByRole('button',{name:'Share',exact:true})).toHaveAttribute('aria-pressed','true');
+});
+
+for(const file of ['snow-emergencies.json','neighborhoods.geojson','water.geojson']){
+  test('3D data retry recovers '+file,async({page})=>{
+    await page.route('**/data/'+file,route=>route.abort(),{times:1});
+    await page.goto('/');
+    await expect(page.getByRole('button',{name:'Retry data'})).toBeVisible();
+    await expect(page.locator('.opening-caption,.scale-note')).toHaveCount(0);
+    if(file!=='snow-emergencies.json')await expect(page.locator('.selected-count b')).toHaveText('62');
+    await page.getByRole('button',{name:'Retry data'}).click();
+    await expect(page.locator('.city-stage canvas')).toHaveCount(1);
+    await expect(page.locator('.selected-count b')).toHaveText('62');
+    await expect(page.locator('.retry-map')).toHaveCount(0);
+  });
+}
+
+test('a lost WebGL context removes camera-only controls and keeps record inspection',async({page})=>{
+  await ready(page);
+  await page.getByRole('button',{name:'Unfold three days'}).click();
+  await page.locator('canvas').evaluate(c=>c.dispatchEvent(new Event('webglcontextlost',{cancelable:true})));
+  await expect(page.locator('.map-fallback')).toBeVisible();
+  await expect(page.locator('.view-controls,.scale-note,.camera-reset,.open-comparison,.opening-caption')).toHaveCount(0);
+  await page.getByTestId('day-3').click();
+  await expect(page.locator('.selected-count b')).toHaveText('1');
+});
+
+test('phone widths retain the page title and non-overlapping ruler labels',async({page})=>{
+  await ready(page);
+  await page.getByRole('button',{name:'Share',exact:true}).click();
+  await page.evaluate(()=>document.fonts.ready);
+  for(const width of [320,360,390,768]){
+    await page.setViewportSize({width,height:810});
+    await expect(page.locator('.map-label.selected')).toBeVisible();
+    await expect.poll(()=>page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+    await expect.poll(()=>page.evaluate(()=>{
+      const visible=selector=>[...document.querySelectorAll(selector)].filter(n=>getComputedStyle(n).visibility==='visible').map(n=>n.getBoundingClientRect());
+      const ticks=visible('.map-label.ruler');
+      return ticks.length>0 && visible('.map-label.water').every(a=>ticks.every(b=>a.left>=b.right||b.left>=a.right||a.top>=b.bottom||b.top>=a.bottom));
+    })).toBe(true);
+  }
+});

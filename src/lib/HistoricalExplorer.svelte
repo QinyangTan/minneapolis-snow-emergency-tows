@@ -11,7 +11,10 @@
  function syncEvent(id:string){if(id&&winter!=='all'&&events.find((e:any)=>e.id===id)?.winter!==winter)winter='all';}
  $: syncEvent(eventId);
  $: current=events.find((e:any)=>e.id===eventId)??events[0];
- $: if(!comparisonId&&events.length)comparisonId=events.at(-1).id;
+ $: alternatives=events.filter((e:any)=>e.id!==current.id);
+ $: if(!alternatives.some((e:any)=>e.id===comparisonId))comparisonId=alternatives.at(-1)?.id??'';
+ $: if(!alternatives.length)compare=false;
+ function eventLabel(event:any){return event.name+' · '+event.start;}
  $: other=events.find((e:any)=>e.id===comparisonId);
  $: index=filtered.findIndex((e:any)=>e.id===current.id);
  $: rows=eventRows(current,day,metric);
@@ -34,8 +37,9 @@
  <p>Explore {events.length} selected historical storms: {events.filter((e:any)=>e.available).length} pass the spatial coverage checks. This explorer is separate from the fixed nine-event dashboard and its ACS comparisons.</p>
  <div class="controls"><label>Winter<select bind:value={winter} on:change={changeWinter}><option value="all">All available winters</option>{#each winters as w}<option value={w}>{w}</option>{/each}</select></label><label>Historical event<select bind:value={eventId} on:change={stop}>{#each filtered as e}<option value={e.id}>{e.name} · {e.start}{e.available?'':' · map unavailable'}</option>{/each}</select></label><label>Rule day<select bind:value={day} on:change={stop}><option value={0}>All three days</option>{#each [1,2,3] as d}<option value={d}>Day {d}</option>{/each}</select></label><label>Map measure<select bind:value={metric} on:change={stop}><option value="count">Recorded tows</option><option value="share">Share of mapped records (%)</option></select></label></div>
  <div class="playback"><button on:click={()=>move(-1)} disabled={index<=0}>Previous event</button><button on:click={play} disabled={reduced||nextPlayable(filtered,index)<0&&!playing}>{playing?'Pause playback':'Play events'}</button><button on:click={()=>move(1)} disabled={index>=filtered.length-1}>Next event</button><span>{playing?'Playing mapped events only.':reduced?'Reduced motion: use Previous / Next.':'Playback skips unavailable maps and stops at the end.'}</span></div>
- <label class="compare-toggle"><input type="checkbox" bind:checked={compare} on:change={stop}/> Compare two historical events</label>
- {#if compare}<label>Comparison event<select bind:value={comparisonId} on:change={stop}>{#each events as e}<option value={e.id}>{e.name} · {e.start}{e.available?'':' · map unavailable'}</option>{/each}</select></label><p>Each event has its own mapped-count denominator. Use shares to compare spatial composition when event sizes differ. This comparison does not establish a time trend or individual risk.</p>{/if}
+ <label class="compare-toggle"><input type="checkbox" bind:checked={compare} disabled={!alternatives.length} on:change={stop}/> Compare two historical events</label>
+ {#if !alternatives.length}<p>Another event is needed to compare maps.</p>{/if}
+ {#if compare}<label>Comparison event<select bind:value={comparisonId} on:change={stop}>{#each alternatives as e}<option value={e.id}>{e.name} · {e.start}{e.available?'':' · map unavailable'}</option>{/each}</select></label><p>Each event has its own mapped-count denominator. Use shares to compare spatial composition when event sizes differ. This comparison does not establish a time trend or individual risk.</p>{/if}
  <div class="shared-scale"><strong>Shared linear color scale · {metric==='count'?'records':'% of mapped records'} · {day?`Day ${day}`:'all days'}</strong><div class="ramp"></div><div class="scale-ticks"><span>0</span><span>{fmt(maximum/2)}</span><span>{fmt(maximum)}</span></div><small>The domain covers every eligible historical event for this rule day and measure; selecting a winter or playing events does not rescale it.</small></div>
  <div class="maps" class:comparing={compare}>
  {#each compare?[current,other]:[current] as event,i}
@@ -45,10 +49,10 @@
  {/each}
  </div>
  <label>Inspect a neighborhood<select value={selected} on:change={e=>onselect(e.currentTarget.value)}><option value="">Choose a neighborhood</option>{#each geography.features as f}<option value={f.properties.name}>{f.properties.name}</option>{/each}</select></label>
- {#if selected}<p class="selected-history" aria-live="polite"><strong>{selected}</strong> · {current.name}: {fmt(selectedRow?.value)} {metric==='share'?'%':'records'}{#if compare} · {other.name}: {fmt(selectedOther?.value)} {metric==='share'?'%':'records'}{/if}</p>{/if}
+ {#if selected}<p class="selected-history" aria-live="polite"><strong>{selected}</strong> · {eventLabel(current)}: {fmt(selectedRow?.value)} {metric==='share'?'%':'records'}{#if compare} · {eventLabel(other)}: {fmt(selectedOther?.value)} {metric==='share'?'%':'records'}{/if}</p>{/if}
  <details><summary>Read neighborhood rankings and exact values</summary><p>Ranks use the selected measure. Ties are ordered by neighborhood name.</p>
  <!-- svelte-ignore a11y_no_noninteractive_tabindex (Wide comparison tables need keyboard scrolling.) -->
- <div class="table-scroll" tabindex="0" role="group" aria-label="Historical neighborhood values"><table><thead><tr><th>Neighborhood</th><th>{current.name} records</th><th>{metric==='share'?'Mapped share (%)':'Selected value'}</th>{#if compare}<th>{other.name} value</th>{/if}</tr></thead><tbody>{#each rows as row}<tr><th><button on:click={()=>onselect(row.name)}>{row.name}</button></th><td>{row.count}</td><td>{fmt(row.value)}</td>{#if compare}<td>{fmt(otherValues[row.name])}</td>{/if}</tr>{/each}</tbody></table>{#if !current.available}<p>Neighborhood rankings unavailable for this event.</p>{/if}</div></details>
+ <div class="table-scroll" tabindex="0" role="group" aria-label="Historical neighborhood values"><table><thead><tr><th>Neighborhood</th><th>{eventLabel(current)} records</th><th>{metric==='share'?'Mapped share (%)':'Selected value'}</th>{#if compare}<th>{eventLabel(other)} value</th>{/if}</tr></thead><tbody>{#each rows as row}<tr><th><button on:click={()=>onselect(row.name)}>{row.name}</button></th><td>{row.count}</td><td>{fmt(row.value)}</td>{#if compare}<td>{fmt(otherValues[row.name])}</td>{/if}</tr>{/each}</tbody></table>{#if !current.available}<p>Neighborhood rankings unavailable for this event.</p>{/if}</div></details>
  <details><summary>Coverage policy and historical limitations</summary><p>{history.method}</p><p>Mapping requires valid record identifiers, complete published three-day counts and at least {history.minimumMappedFraction*100}% matched locations. This is an explicit coverage threshold, not an estimate of location accuracy. The selected archive is not a complete calendar of emergencies. Current neighborhood boundaries are used for all years.</p></details>
 </section>
 <style>

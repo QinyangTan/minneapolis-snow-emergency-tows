@@ -234,3 +234,10 @@ footer span:first-child{color:#fff;font-weight:500;letter-spacing:.04em}
 .brand .brand-flake{color:#2f7db8;font-weight:400}
 
 .data-content[hidden]{display:none!important}
+
+.focus-stats span{text-transform:uppercase}
+.focus-stats>div>small{white-space:normal;overflow-wrap:anywhere}
+@media(max-width:374px){
+  .focus-event-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .focus-event-list button span{white-space:normal;overflow-wrap:anywhere}
+}
