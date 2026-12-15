@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '24'
       - name: Install packages
         run: npm ci --no-audit --no-fund
       - name: Svelte checks
@@ -36,6 +36,14 @@ jobs:
         run: npm run qa:research
       - name: Build for the project subpath
         run: npm run build
+      - name: Build the 3D map from the same commit
+        working-directory: demo
+        run: |
+          npm ci --no-audit --no-fund
+          npm run check
+          npm run build
+          node scripts/check_release.mjs
+          cp -R dist ../build/3d
       - name: Validate the static artifact
         run: npm run qa:pages
       - run: touch build/.nojekyll

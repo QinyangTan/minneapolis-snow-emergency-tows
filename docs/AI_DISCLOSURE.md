@@ -1,4 +1,4 @@
-# AI/Codex contribution disclosure — COURSE-SPECIFIC DRAFT
+# AI and Codex assistance
 
 Checked the CSCI 5609 Canvas page [Using Coding Agents](https://canvas.umn.edu/courses/579493/pages/using-coding-agents) on October 7, 2026. The team must edit and approve this document before submission.
 
@@ -17,4 +17,8 @@ Codex assisted with source discovery and snapshots, schema/period validation, pr
 
 ### FP4 interface and narrative work, December 2026
 
-Codex assisted with opt-in local camera motion controls, shared map scales, mobile data readouts, story navigation and replay, sample-scope explanations, qualified narrative wording, resource citations and automated verification. Team member names, individual contribution allocation and personal acknowledgments were explicitly deferred by the user; no new human authorship or evaluation claims were added. These sessions are not evidence of course-funded key usage.
+Codex assisted with opt-in local camera motion controls, shared map scales, mobile data readouts, story navigation and replay, sample-scope explanations, qualified narrative wording, resource citations and automated verification. [Team roles](TEAM_CONTRIBUTIONS.md) follow the FP4 presentation. These sessions are not evidence of course-funded key usage.
+
+### FP4 release checks
+
+Codex helped align the public links, adapt the 3D build for project paths, display the team credits supplied in slide 12, correct star chart scales and test the release.

@@ -1,6 +1,8 @@
 # Three Days, Three Rules
 
-**[▶ OPEN LIVE INTERACTIVE PUBLIC DEMO](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/)**  ·  [Compiled public release repository](https://github.com/QinyangTan/minneapolis-snow-emergency-tows-demo)
+**[Open the FP4 interactive story](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/)** · **[Explore in 3D](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/)** · [Team and sources](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#sources-credits)
+
+Start with the 29-event timeline, compare the historical maps, or go directly to the [linked dashboard](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#focus-dashboard). The dashboard covers nine emergencies. The 3D view includes a tenth event, Omega.
 
 **Visualizing Minneapolis Snow Emergency Tows** · CSCI 5609 Final Project
 
@@ -24,7 +26,7 @@ The new `/fp2/` explorer links a neighborhood map, socioeconomic scatterplot and
 
 **A genuine Chromium recording of the working website** (not a generated mockup or stitched static screenshots). The site loads the processed official Minneapolis City data.
 
-**[▶ Try the dashboard yourself](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/)**
+**[Try the linked dashboard](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#focus-dashboard)**
 
 | Try this | What links together |
 |---|---|
@@ -37,7 +39,7 @@ The default view is a compact workspace rather than nine long sections. Blue / o
 
 **Scope:** 5,423 City tow records from nine historical emergencies, with 87 neighborhood polygons and 68 records without a matched map neighborhood. **Citywide totals and mapped counts have different denominators.** Brushing is an event-selection highlight, not a causality, significance, or individual towing-risk claim.
 
-**Verified:** [22/22 Chromium end-to-end cases plus a Pages-subpath smoke test](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/runs/38190904017), with a static production build and data integrity checks. The new GIF is captured from real browser interactions and validated in [the dedicated recording workflow](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/runs/38192041066). **Still outstanding:** real participant evaluation, manual screenreader review, team sign-off and course reports.
+**Verified:** [22/22 Chromium end-to-end cases plus a Pages-subpath smoke test](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/runs/38190904017), with a static production build and data integrity checks. The new GIF is captured from real browser interactions and validated in [the dedicated recording workflow](https://github.com/QinyangTan/minneapolis-snow-emergency-tows/actions/runs/38192041066).
 
 [Interaction design rationale](docs/VISUAL_STORY_REDESIGN.md) · [Data limitations](docs/FINDINGS.md) · [Course rubric alignment](docs/RUBRIC_TRACEABILITY.md)
 
@@ -56,21 +58,21 @@ For a larger team, maintain [verifiable contribution records](docs/TEAM_CONTRIBU
 <details>
 <summary>Watch the separate Google Maps extension running on the real Google Maps website</summary>
 
-**Watch the extension run directly on the real Google Maps website:** observed tow-count choropleth, Day 1–3 comparisons, neighborhood recurrence and interactive map navigation. This is a Chrome/Edge extension demo; the separate [live project website](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/) remains accessible without an extension.
+**Watch the extension run directly on the real Google Maps website:** observed tow-count choropleth, Day 1–3 comparisons, neighborhood recurrence and interactive map navigation. This is a Chrome/Edge extension demo; the separate [live project website](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/) remains accessible without an extension.
 
 ![Animated real-browser Google Maps extension demo: 87 neighborhood tow overlays, Bridge Day 2, Marcy Holmes inspection, recurring hotspots, Top-10 prominence, event fingerprints, native zoom and pan](docs/demos/google-maps-extension-demo.gif)
 
-**Captured from actual `google.com/maps` with the Chrome MV3 extension loaded (no substituted map pages).** The GIF shows count colors and legend, Day 2 event filtering, neighborhood inspection, cross-event recurrence/Top K, nine-event fingerprints, and native Google Maps zoom/pan. Short cuts between genuine captured UI states are video editing, not simulated map data. [Installation & methodology](extension/README.md) · [Run the standalone interactive story](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/).
+**Captured from actual `google.com/maps` with the Chrome MV3 extension loaded (no substituted map pages).** The GIF shows count colors and legend, Day 2 event filtering, neighborhood inspection, cross-event recurrence/Top K, nine-event fingerprints, and native Google Maps zoom/pan. Short cuts between genuine captured UI states are video editing, not simulated map data. [Installation & methodology](extension/README.md) · [Run the standalone interactive story](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/).
 
 </details>
 
 A new [Chrome/Edge Manifest V3 extension](extension/README.md) can show the project's observed tow-count choropleth **on top of the desktop Google Maps website**, together with an event/day selection panel. It bundles our own 87-neighborhood City GeoJSON offline and requests only `activeTab` + `storage`; it does not require a Google Maps API key.
 
-**Alignment is a preview, not a guarantee:** the overlay projects from the map's visible URL camera, not an official Google Maps extension projection API. It automatically hides polygons when camera coordinates, north-up 2D orientation, or map bounds are unavailable. See [installation and QA limitations](extension/README.md); the [standalone story](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/) remains the authoritative geographically self-contained visualization. Browser-extension source is independent of the course's FP1 PDF submission.
+**Alignment is a preview, not a guarantee:** the overlay projects from the map's visible URL camera, not an official Google Maps extension projection API. It automatically hides polygons when camera coordinates, north-up 2D orientation, or map bounds are unavailable. See [installation and QA limitations](extension/README.md); the [standalone story](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/) remains the authoritative geographically self-contained visualization. Browser-extension source is independent of the course's FP1 PDF submission.
 
 ## Official course milestones
 
-The Canvas connector was restored October 7, 2026 and the **actual Fall 2026 FP1–FP4 rubrics** were checked. See [milestone scores and deadlines](docs/RUBRIC_TRACEABILITY.md). FP1 requires a **7–10-minute PDF slide presentation by October 12**, while FP3 explicitly awards **2 points for a public GitHub Pages site**. The private source repo need not itself become public if an approved static demo is deployed separately. The [registered five-person team](docs/TEAM_CONTRIBUTIONS.md) must verify contribution ownership and [Codex/ChatGPT disclosures](docs/AI_DISCLOSURE.md). ChatGPT/GitHub commits are NOT course-funded Codex sessions.
+See the [milestone requirements](docs/RUBRIC_TRACEABILITY.md), [team roles](docs/TEAM_CONTRIBUTIONS.md) and [AI assistance disclosure](docs/AI_DISCLOSURE.md).
 
 ## Editorial visualization gallery (current website)
 
@@ -82,13 +84,13 @@ The design decisions, alternatives, quantitative encodings, interactions, keyboa
 
 The new **Event Constellation** is a four-channel analytical plot developed after reading the CSCI 5609 lecture slides: quantitative x-position (Day 2's share of each event's *citywide* records), quantitative y-position (top-five neighborhood concentration among *mapped* records), proportional bubble area (event total), and hue (peak day). An equal-size mode reconfigures the encoding without changing the data; accessible event buttons link directly into all existing filters. The explicit citywide/mapped denominators prevent an especially tempting interpretation error. No population-level inference is made from nine selected emergencies.
 
-The separate [lecture-by-lecture course alignment audit](docs/COURSE_ALIGNMENT_AUDIT.md) compares the authenticated Fall 2026 Canvas modules and real FP1–FP4 rubrics with concrete source/test evidence, marking gaps rather than claiming every lecture technique is implemented. It does **not** republish instructor slides. Real study outcomes, alternative sketches, team ownership confirmation and AI/Codex record requirements remain outstanding.
+The [course alignment audit](docs/COURSE_ALIGNMENT_AUDIT.md) records how the project applied lecture concepts at each milestone.
 
 ## Interpretable event comparisons and deployment readiness
 
 The event JSD matrix now has a paired distribution view. Two colored points and an aligned axis show the actual **Day 1–3 shares**, or the **eight mapped-neighborhood shares with the largest percentage-point differences** between selected events. Each comparison displays its two denominators, the sign of the percentage-point change, and the citywide-vs-mapped scope — this makes the abstract similarity measure inspectable.
 
-The [public GitHub Pages demo](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/) is now live; it is published from a separate repo containing **only compiled HTML/CSS/JS and City aggregates**, with a [verified project-path build and release checklist](docs/PAGES_RELEASE_READINESS.md). This development/source repo remains **Private**. A [real human usability/screenreader evaluation protocol](docs/USER_EVALUATION_PROTOCOL.md) is ready, but participation has **not yet been conducted**.
+The [FP4 website](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/) and its [3D view](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/) are published together from this repository. The [earlier dashboard build](https://github.com/QinyangTan/minneapolis-snow-emergency-tows-demo) is a historical release. See the [evaluation protocol](docs/USER_EVALUATION_PROTOCOL.md) for usability tasks.
 
 ## Animated demos
 
@@ -155,7 +157,7 @@ Nine complete three-day emergencies: Dover, Jane, Lourdes, Northrop, Victory 1 (
 
 ## Application
 
-- **SvelteKit + D3**, deployed as a [public GitHub Pages static app](https://qinyangtan.github.io/minneapolis-snow-emergency-tows-demo/).
+- **SvelteKit + D3**, deployed as a [public GitHub Pages static app](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/).
 - **Python + requests + Shapely** data preparation; historical records are fetched from official ArcGIS FeatureServer endpoints, spatially joined to one neighborhood boundary definition, and exported as versionable summary JSON + GeoJSON.
 
 ### Run locally
@@ -211,9 +213,9 @@ The primary design authority is the team's *CSCI5609 FP1 Snow Emergency Proposal
 
 Do not publish false-precision dot maps, mislabel observed counts as risk, silently discard unmatched records, or claim an FP1 preliminary count has been independently revalidated. Always show source, unit of analysis, time coverage, and limitations. No raw address-level export in the public app.
 
-## Alternative winter 3D demo
+## Interactive 3D map
 
-**[▶ EXPLORE THE LIVE 3D WINTER CITY](https://minneapolis-snow-emergency-demo.vercel.app)** · [Standalone data story source](demo/README.md)
+**[▶ EXPLORE THE LIVE 3D WINTER CITY](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/)** · [Standalone data story source](demo/README.md)
 
 This separate Three.js visualization uses a **ten-event / 6,118-record** collection, *not* the nine-event / 5,423-record sample of the main SvelteKit story. It adds an audited Omega event; do not combine counts from the two views without making the event selection explicit. Needle height represents observed Count or within-neighborhood day Share, not snow depth or per-vehicle towing risk.
 
@@ -231,5 +233,5 @@ This separate Three.js visualization uses a **ten-event / 6,118-record** collect
 
 ![Actual Chromium GIF: compare City event counts and shares side by side in 3D](docs/demos/winter-3d-event-comparison.gif)
 
-[Live 3D demo](https://minneapolis-snow-emergency-demo.vercel.app) · [Run locally](demo/README.md) · [Mobile screenshot](docs/screenshots/winter/mobile.jpg) · [Design review](docs/winter-design-review.md)
+[Live 3D demo](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/) · [Run locally](demo/README.md) · [Mobile screenshot](docs/screenshots/winter/mobile.jpg) · [Design review](docs/winter-design-review.md)
 

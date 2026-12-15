@@ -13,6 +13,8 @@ test('live City collection, day changes and geographic counts are inspectable', 
   await ready(page);
   const event = page.getByRole('combobox', {name:'Snow Emergency event'});
   await expect(event.locator('option')).toHaveCount(10);
+  await expect(page.locator('.sample-note')).toContainText('6,118 records, 6,050 are mapped and 68');
+  await expect(page.locator('.sample-note a')).toHaveAttribute('href','https://qinyangtan.github.io/minneapolis-snow-emergency-tows/#focus-dashboard');
   await expect(page.getByTestId('day-1')).toContainText('86 records');
   await expect(page.getByTestId('day-2')).toContainText('418 records');
   await expect(page.getByTestId('day-3')).toContainText('348 records');

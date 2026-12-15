@@ -153,7 +153,7 @@
     <a href="#home" class="brand"><span class="brand-flake" aria-hidden="true">❄︎</span> MINNEAPOLIS <span>/ DATA STORIES</span></a>
     <nav aria-label="Main navigation">
       <a href="#story">Story</a>
-      <a class="explore-3d" href="https://minneapolis-snow-emergency-demo.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Explore in 3D (opens in a new tab)">Explore in 3D <span aria-hidden="true">↗</span></a>
+      <a class="explore-3d" href="https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/" target="_blank" rel="noopener noreferrer" aria-label="Explore in 3D (opens in a new tab)">Explore in 3D <span aria-hidden="true">↗</span></a>
       <a href="#sources-credits">Sources &amp; Credits</a>
       <a href={`${base}/fp2/`}>FP2 · Neighborhoods</a>
       <a href="#history-explorer">Historical maps</a>

@@ -29,6 +29,20 @@ const manifest=JSON.parse(readFileSync(path.join(root,'data/dataset-manifest.jso
 const bundle={};
 for(const file of DATA_FILES){const bytes=readFileSync(path.join(root,'data',file));if(createHash('sha256').update(bytes).digest('hex')!==manifest.files[file]?.sha256)throw Error('Built data fingerprint mismatch: '+file);bundle[file]=JSON.parse(bytes.toString('utf8'));}
 validateBundle(bundle);
+// The production site ships the 3D app under its project path.
+if (base === '/minneapolis-snow-emergency-tows') {
+  const demo = path.join(root, '3d');
+  const shell = readFileSync(path.join(demo, 'index.html'), 'utf8');
+  if (!shell.includes('./assets/') || /(?:src|href)="\//.test(shell)) {
+    throw Error('The 3D asset links must resolve relative to the 3D directory');
+  }
+  for (const name of ['snow-emergencies.json', 'neighborhoods.geojson', 'water.geojson']) {
+    const file = path.join('data', name);
+    if (!readFileSync(path.join(demo, file)).equals(readFileSync(path.join('demo/public', file)))) {
+      throw Error('3D data mismatch: ' + name);
+    }
+  }
+}
 const items=[];
 function visit(dir) {
   for(const entry of readdirSync(dir,{withFileTypes:true})) {

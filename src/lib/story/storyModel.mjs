@@ -100,18 +100,27 @@ export function pieSlices(values, cx, cy, r) {
   });
 }
 
-/** Star glyph: one spoke per trait, value already scaled to [0,1]. */
-export const STAR_AXES = [
-  { key: 'renters', label: 'Renters', max: 100 },
-  { key: 'noVehicle', label: 'No car', max: 40 },
-  { key: 'poverty', label: 'Poverty', max: 40 },
-  { key: 'age1824', label: 'Age 18–24', max: 60 },
-  { key: 'perStreetKm', label: 'Tows/km', max: 8 }
+// Every group uses the same five scales. Round up across groups, never per row.
+const STAR_SPOKES = [
+  { key: 'renters', label: 'Renters', step: 10 },
+  { key: 'noVehicle', label: 'No car', step: 10 },
+  { key: 'poverty', label: 'Poverty', step: 10 },
+  { key: 'age1824', label: 'Age 18–24', step: 10 },
+  { key: 'perStreetKm', label: 'Tows/km', step: 2 }
 ];
-export function starPoints(row, cx, cy, r) {
-  return STAR_AXES.map((a, i) => {
-    const t = Math.min(1, Math.max(0, (row[a.key] ?? 0) / a.max));
-    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / STAR_AXES.length;
+
+export function starAxes(groups) {
+  return STAR_SPOKES.map(({key, label, step}) => {
+    const peak = Math.max(step, ...groups.map(row => row[key] ?? 0));
+    const max = Math.ceil(peak / step) * step;
+    return { key, label, max, unit: key === 'perStreetKm' ? '' : '%' };
+  });
+}
+
+export function starPoints(row, cx, cy, r, axes = starAxes([row])) {
+  return axes.map((a, i) => {
+    const t = (row[a.key] ?? 0) / a.max;
+    const ang = -Math.PI / 2 + (i * 2 * Math.PI) / axes.length;
     return { x: cx + r * t * Math.cos(ang), y: cy + r * t * Math.sin(ang), ax: cx + r * Math.cos(ang), ay: cy + r * Math.sin(ang), label: a.label };
   });
 }

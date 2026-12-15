@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { steps, stormLayout, scatterLayout, placeLabels, topMovers, gapCategory, diverging, firstHoursShare, pieSlices, starPoints, HOUR_ORDER, TYPE_ORDER } from '../src/lib/story/storyModel.mjs';
+import { steps, stormLayout, scatterLayout, placeLabels, topMovers, gapCategory, diverging, firstHoursShare, pieSlices, starAxes, starPoints, HOUR_ORDER, TYPE_ORDER } from '../src/lib/story/storyModel.mjs';
 
 const story = JSON.parse(readFileSync(new URL('../static/data/story.json', import.meta.url)));
 
@@ -107,9 +107,26 @@ test('neighborhood types partition the city and keep the headline contrast', () 
   }
 });
 
-test('glyph helpers produce one slice per value and spokes inside the radius', () => {
+test('pie glyphs produce one slice per value', () => {
   const slices = pieSlices([1, 2, 1], 0, 0, 10);
   assert.equal(slices.length, 3);
   assert.equal(pieSlices([0, 0, 0], 0, 0, 10).length, 0);
-  for (const p of starPoints({ renters: 200, noVehicle: 20 }, 0, 0, 30)) assert.ok(Math.hypot(p.x, p.y) <= 30.0001);
+});
+
+test('star radii use shared scales covering the full sample without clipping', () => {
+  const groups = story.neighborhoodTypes;
+  const axes = starAxes(groups);
+  assert.deepEqual(starAxes([...groups].reverse()), axes);
+  for (const row of groups) {
+    const points = starPoints(row, 64, 34, 30, axes);
+    axes.forEach(({key, max}, i) => {
+      assert.ok(max >= row[key] && max > 0, row.type + ' / ' + key);
+      const radius = Math.hypot(points[i].x - 64, points[i].y - 34);
+      assert.ok(Math.abs(radius / 30 - row[key] / max) < 1e-9);
+    });
+  }
+  const expanded = starAxes([...groups, {poverty: 62, perStreetKm: 13}]);
+  assert.equal(expanded.find(a => a.key === 'poverty').max, 70);
+  assert.equal(expanded.find(a => a.key === 'perStreetKm').max, 14);
+  assert.ok(starAxes([]).every(a => a.max > 0));
 });

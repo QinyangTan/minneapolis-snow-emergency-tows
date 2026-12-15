@@ -2,7 +2,7 @@
 
 An interactive data story about Snow Emergency days and neighborhood tow patterns.
 
-**[Open the live demo](https://minneapolis-snow-emergency-demo.vercel.app)**
+**[Open the live demo](https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/)**
 
 ![Snow in Minneapolis: interactive neighborhood map](../docs/screenshots/winter/desktop.jpg)
 

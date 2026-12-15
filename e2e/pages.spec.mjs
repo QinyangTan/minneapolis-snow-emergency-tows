@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('3D map link is visible without scrolling on desktop and mobile',async ({page})=>{
   await page.goto('./');
   const link=page.getByRole('navigation',{name:'Main navigation'}).getByRole('link',{name:'Explore in 3D'});
-  await expect(link).toHaveAttribute('href','https://minneapolis-snow-emergency-demo.vercel.app/');
+  await expect(link).toHaveAttribute('href','https://qinyangtan.github.io/minneapolis-snow-emergency-tows/3d/');
   await expect(link).toHaveAttribute('target','_blank');
   for(const width of [1440,390,320]){
     await page.setViewportSize({width,height:800});
@@ -32,4 +32,20 @@ test('static project-path preview loads the official City data and maps',async (
     expect(data.status).toBe(200);
   }
   await expect(page.locator('.pair-evidence .pair-row')).toHaveCount(3);
+});
+test('FP4 credits display the five team roles at mobile width', async ({page}) => {
+  await page.setViewportSize({width:390, height:844});
+  await page.goto('./');
+  await page.getByRole('navigation', {name:'Main navigation'}).getByRole('link', {name:'Sources & Credits'}).click();
+  const credits = page.locator('#sources-credits');
+  await expect(credits.locator('.team dt')).toHaveText(['Kun Chen', 'Yiming Chen', 'Kaiyi Guo', 'QinYang Tan', 'Tianlin Lu']);
+  await expect(credits.locator('.team dd')).toHaveText([
+    'Tow records and missing location checks',
+    'User testing and the evaluation report',
+    'Neighborhood analysis and charts for the story',
+    'Linked dashboard and website deployment',
+    'Camera controls and tests for day selection',
+  ]);
+  await expect(credits).toContainText('Professor Qianwen Wang');
+  expect(await credits.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
 });

@@ -3,6 +3,13 @@
   export let summary:any;
   const arc='https://services.arcgis.com/afSMGVsC7QlRK1kZ/arcgis/rest/services';
   const repo='https://github.com/QinyangTan/minneapolis-snow-emergency-tows';
+  const team = [
+    { name: 'Kun Chen', role: 'Tow records and missing location checks' },
+    { name: 'Yiming Chen', role: 'User testing and the evaluation report' },
+    { name: 'Kaiyi Guo', role: 'Neighborhood analysis and charts for the story' },
+    { name: 'QinYang Tan', role: 'Linked dashboard and website deployment' },
+    { name: 'Tianlin Lu', role: 'Camera controls and tests for day selection' },
+  ];
   const sources=[
     {name:'City of Minneapolis · Snow Emergency tows and neighborhoods',url:arc+'?f=json',note:'Official published ArcGIS layers and neighborhood geometry. Event-level source links are listed below; matched and unmatched records use separate denominators.'},
     {name:'City of Minneapolis · Police Stop Data',url:arc+'/Police_Stop_Data/FeatureServer/0',note:'Calls with tow dispositions, filtered to November–March outside 37 known emergency windows through December 2025. This is not a general parking-enforcement log.'},
@@ -16,6 +23,16 @@
 <section id="sources-credits" class="credits" aria-labelledby="credits-title">
   <h2 id="credits-title">Sources &amp; Credits</h2>
   <p>Data providers, tools and design references used in this project. Linked metadata and processing code document how the displayed aggregates were prepared.</p>
+  <h3>Brushing &amp; Linking · Team contributions</h3>
+  <dl class="team">
+    {#each team as member}
+      <div>
+        <dt>{member.name}</dt>
+        <dd>{member.role}</dd>
+      </div>
+    {/each}
+  </dl>
+  <p>We thank Professor Qianwen Wang, the TAs and our classmates for their feedback.</p>
   <h3>Data and processing</h3>
   <ul class="source-list">{#each sources as source}<li><a href={source.url} target="_blank" rel="noreferrer">{source.name}</a><p>{source.note}</p></li>{/each}</ul>
   {#if summary}<details><summary>Individual dashboard event sources and boundaries</summary><ul>{#each Object.entries(summary.sources) as [name,url]}<li><a href={String(url)} target="_blank" rel="noreferrer">{name}</a></li>{/each}</ul></details>{/if}
@@ -30,8 +47,13 @@
     <li>Charts and map marks are generated from data with SVG; the separate 3D scene uses City geometry. No third-party character model is used in these views.</li>
   </ul>
   <h3>AI assistance</h3>
-  <p>ChatGPT and Codex assisted with code, data preparation, tests and documentation. This does not establish individual teammate authorship or course-funded session participation. See the <a href={`${repo}/blob/main/docs/AI_DISCLOSURE.md`}>AI contribution record</a>.</p>
+  <p>ChatGPT and Codex assisted with code, data preparation, tests and documentation. See the <a href={`${repo}/blob/main/docs/AI_DISCLOSURE.md`}>AI contribution record</a>.</p>
 </section>
 <style>
+  .team { max-width: 54rem; margin: 12px 0; font-size: 15px; line-height: 1.5; }
+  .team div { display: grid; grid-template-columns: 10rem 1fr; gap: 0 1rem; padding: 10px 0; border-bottom: 1px solid #c3d4df; }
+  .team dt { font-weight: 700; }
+  .team dd { margin: 0; }
+  @media (max-width: 560px) { .team div { grid-template-columns: 1fr; } }
   .credits{padding:48px 5%;background:#edf4f9;color:#173449;scroll-margin-top:20px;overflow-wrap:anywhere}.credits h2{font-size:30px;margin:0 0 12px}.credits h3{font-size:20px;margin-top:26px}.credits p,.credits li{font-size:15px;line-height:1.7}.credits ul{padding-left:22px}.credits li{margin:12px 0}.source-list li p{margin:4px 0}.credits a{text-decoration:underline;text-underline-offset:3px}.credits a:focus-visible,.credits summary:focus-visible{outline:3px solid #a8343e;outline-offset:3px}.credits summary{cursor:pointer;font-weight:700;padding:12px 0;min-height:44px}.links{max-width:90ch}
 </style>

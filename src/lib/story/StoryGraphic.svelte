@@ -6,7 +6,7 @@
   import {
     W, H, DAY_COLORS, PHILLIPS, stormLayout, mean, snowColor, gapCategory, ramp, diverging,
     scatterLayout, placeLabels, topMovers, linear, fmt, fmt0, X_ATTRIBUTES,
-    TYPE_ORDER, TYPE_COLORS, HOUR_ORDER, hourLabel, firstHoursShare, pieSlices, STAR_AXES, starPoints
+    TYPE_ORDER, TYPE_COLORS, HOUR_ORDER, hourLabel, firstHoursShare, pieSlices, starAxes, starPoints
   } from './storyModel.mjs';
   import { arrowNav } from '../roving.mjs';
 
@@ -163,9 +163,10 @@
   const viewBox = $derived(!zoomed ? `0 0 ${W} ${H}` : isMap ? '0 24 480 512' : isScatter ? `44 48 548 ${sb + 6}` : `24 52 536 ${gb - 4}`);
 
   const hourMax = $derived(Math.max(...Object.values(story.hours.byDay as Record<string, number[]>).flat()));
+  const typeAxes = $derived(starAxes(story.neighborhoodTypes));
   const tx = linear(0, 50, 330, 690);
   function typeReadout(t: any) {
-    return `${t.type} · ${t.neighborhoods} neighborhoods · ${fmt.format(t.streetShare)}% of streets · ${fmt.format(t.snowShare)}% of snow tows · ${fmt.format(t.ordinaryShare)}% of police-stop tows · renters ${fmt0.format(t.renters)}%, no car ${fmt0.format(t.noVehicle)}%, poverty ${fmt0.format(t.poverty)}%, age 18–24 ${fmt0.format(t.age1824)}%`;
+    return `${t.type} · ${t.neighborhoods} neighborhoods · ${fmt.format(t.streetShare)}% of streets · ${fmt.format(t.snowShare)}% of snow tows · ${fmt.format(t.ordinaryShare)}% of police-stop tows · renters ${fmt0.format(t.renters)}%, no car ${fmt0.format(t.noVehicle)}%, poverty ${fmt.format(t.poverty)}%, age 18–24 ${fmt.format(t.age1824)}%, ${fmt.format(t.perStreetKm)} snow tows per street-km`;
   }
   function readoutFor(name: string) {
     const h: any = byName.get(name);
@@ -362,7 +363,7 @@
       <g role="list" aria-label="Five neighborhood types">
       {#each story.neighborhoodTypes as t, i (t.type)}
         {@const rowY = 112 + i * 80}
-        {@const pts = starPoints(t, 64, rowY + 34, 30)}
+        {@const pts = starPoints(t, 64, rowY + 34, 30, typeAxes)}
         <g role="listitem" aria-label={typeReadout(t)} onmouseenter={() => hover = typeReadout(t)}>
           <rect x="30" y={rowY - 4} width="710" height="76" fill="transparent" />
           {#each pts as p}<line x1="64" y1={rowY + 34} x2={p.ax} y2={p.ay} stroke="#dbe6ee" />{/each}
@@ -378,7 +379,7 @@
         </g>
       {/each}
       </g>
-      <text x="40" y="536" class="note">Star spokes (clockwise from top): {STAR_AXES.map((a) => a.label).join(' · ')}</text>
+      <text x="40" y="536" class="note">Outer limits clockwise from top · {typeAxes.map((a) => `${a.label} ${a.max}${a.unit}`).join(' · ')}</text>
     </g>
 
     <!-- DUMBBELL -->
